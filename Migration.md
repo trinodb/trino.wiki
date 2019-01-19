@@ -17,7 +17,7 @@ upstream	git@github.com:prestodb/presto.git (fetch)
 upstream	git@github.com:prestodb/presto.git (push)
 ```
 
-The first is normally named `origin` and tracks your fork of Presto.  The second is normally named `upstream` and tracks the master Presto repository.
+The first is normally named `origin` and tracks your fork of Presto.  The second is normally named `upstream` and tracks the master Presto repository.  If you do not have an `upstream` remote, skip this section.
 
 To update the URL for the master Presto repository run the following:
 ```
