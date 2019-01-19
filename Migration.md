@@ -30,8 +30,8 @@ git remote -v
 ```
 ```
 git remote -v
-origin	git@github.com:dain/presto.git (fetch)
-origin	git@github.com:dain/presto.git (push)
+origin	git@github.com:YOUR_GITHUB_ID/presto.git (fetch)
+origin	git@github.com:YOUR_GITHUB_ID/presto.git (push)
 upstream	git@github.com:prestosql/presto.git (fetch)
 upstream	git@github.com:prestosql/presto.git (push)
 ```
