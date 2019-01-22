@@ -41,7 +41,7 @@ Alternatively, without presto-admin, add the above line to `etc/log.properties` 
 If you see the following error with the JDBC driver, you probably have an issue with SSL:
 `[Simba][Presto](100073) Error fetching JSON content: No content to map due to end-of-input at [Source: ; line: 1, column: 1]`
 
-If you get the following exception, you probably have a problem with SSL: 
+If you get the following exception, you probably have a problem with SSL:
 `java.net.ssl.SSLHandshakeException: General SSLEngine problem`
 
 If it fails with a 404 “cannot connect” error, you have an SSL issue (or maybe the Presto server isn't started).
@@ -68,7 +68,7 @@ NOTE: If you would like to be able to connect either via hostname or via IP, you
 If unsuccessful, collect a verification of the above steps and include it with the information specified in the top section when asking for further assistance.
 
 ## Troubleshooting Kerberos issues
-First, see the documentation for Kerberos: https://prestodb.io/docs/current/security/server.html, https://prestodb.io/docs/current/security/cli.html, and https://prestodb.io/docs/current/connector/hive-security.html#kerberos-support.
+First, see the documentation for Kerberos: https://prestosql.io/docs/current/security/server.html, https://prestosql.io/docs/current/security/cli.html, and https://prestosql.io/docs/current/connector/hive-security.html#kerberos-support.
 If that doesn't help, proceed step-by-step through verifying that SSL, frontend Kerberos and Kerberos for the Hive connector are all functioning properly.
 
 ### Common stacktraces
@@ -78,11 +78,11 @@ Error starting query at https://severname.company.com:7778/v1/statement returned
 ```
 
 ### Kerberos Debugging
-If you are able to connect with just SSL, the issue lies with Kerberos. Make sure the Kerberos configuration is correct on all Presto and worker nodes. For an explanation of the properties, refer to  https://prestodb.io/docs/current/security/server.html, https://prestodb.io/docs/current/security/cli.html, and https://prestodb.io/docs/current/connector/hive-security.html#kerberos-support.
+If you are able to connect with just SSL, the issue lies with Kerberos. Make sure the Kerberos configuration is correct on all Presto and worker nodes. For an explanation of the properties, refer to  https://prestosql.io/docs/current/security/server.html, https://prestosql.io/docs/current/security/cli.html, and https://prestosql.io/docs/current/connector/hive-security.html#kerberos-support.
 
 Next, try querying the system connector in Presto via the Presto CLI, to determine whether the issue is with the Presto client/Presto server Kerberos or the Hive Kerberos.
 
-First, create a CLI script to connect to your Kerberized Presto server (a sample CLI script can be found here: https://prestodb.io/docs/current/security/cli.html#presto-cli-execution).
+First, create a CLI script to connect to your Kerberized Presto server (a sample CLI script can be found here: https://prestosql.io/docs/current/security/cli.html#presto-cli-execution).
 
 Then run the following query on that CLI:
 ```
@@ -104,7 +104,7 @@ You can verify this with the following set of commands:
     04/05/17 08:04:55  04/06/17 08:04:54  krbtgt/EXAMPLE@EXAMPLE
     	renew until 04/05/17 08:04:55
 ```
-3. Turn on Kerberos debugging by adding the following configs to Presto’s jvm.config (and restart Presto) and to the CLI command you’re running (see https://prestodb.io/docs/current/security/server.html#troubleshooting):
+3. Turn on Kerberos debugging by adding the following configs to Presto’s jvm.config (and restart Presto) and to the CLI command you’re running (see https://prestosql.io/docs/current/security/server.html#troubleshooting):
 ```
     -Dsun.security.krb5.debug=true
     -Dlog.enable-console=true
@@ -114,7 +114,7 @@ You can verify this with the following set of commands:
     telnet kdc.example.com 88
 ```
 5. Ensure that the `/etc/krb5.conf` file is the same on all of the nodes, and that it contains the same realm that you are using for the principals.
-6. You have either installed the Java Cryptography Extension Policy Files (https://prestodb.io/docs/current/security/server.html#java-cryptography-extension-policy-files, where <presto-version> is substituted with the version of Presto being used) or configured your `/etc/krb5.conf` file to use less secure keys.
+6. You have either installed the Java Cryptography Extension Policy Files (https://prestosql.io/docs/current/security/server.html#java-cryptography-extension-policy-files, where <presto-version> is substituted with the version of Presto being used) or configured your `/etc/krb5.conf` file to use less secure keys.
 7. Kerberos relies heavily on DNS resolution, so make sure that a) DNS is set up correctly for your cluster or b) your /etc/hosts file is configured properly, in the form:
 ```
 <ip address> <fqdn> <optional alias>
@@ -157,10 +157,10 @@ So, to do this, `kinit` as the client user (in this case, prestoclient) and then
 You should use the second keytab file (http.keytab) in config.properties for the server, because the kvno is 5, matching the output from the kvno command.
 
 ### Hive Kerberos Debugging
-Ensure that each hive-related keytab specifies the same principal as in the config file. 
+Ensure that each hive-related keytab specifies the same principal as in the config file.
 
-e.g. `hive.metastore.presto.principal` should match `hive.metastore.presto.keytab`, 
-`hive.hdfs.presto.principal` should match `hive.hdfs.presto.keytab`, etc.. 
+e.g. `hive.metastore.presto.principal` should match `hive.metastore.presto.keytab`,
+`hive.hdfs.presto.principal` should match `hive.hdfs.presto.keytab`, etc..
 
 Then, verify that the keytab file can successfully be used to obtain a ticket for that principal (see the `General Kerberos Debugging` section on how to do that).
 
@@ -169,11 +169,11 @@ Then, verify that the keytab file can successfully be used to obtain a ticket fo
 In Presto versions <= `157-t`,  it's necessary to specify a different config file on each node, if your principals contain hostnames, each with the proper host for the principal (e.g. `hive.metastore.presto.principal=hive/node-1@REALM on node-1`, `hive.metastore.presto.principal=hive/node-2@REALM` on node-2)
 
 ## Troubleshooting LDAP issues
-First, see the documentation for LDAP: https://prestodb.io/docs/current/security/ldap.html/ldap.html.
+First, see the documentation for LDAP: https://prestosql.io/docs/current/security/ldap.html.
 If that doesn't help, proceed step-by-step through verifying that SSL (See “Troubleshooting SSL section), LDAP are all functioning properly.
 
 ### LDAP Debugging
-If you are able to connect with just SSL, the issue lies with LDAP. Make sure the LDAP configuration is correct on the coordinator node. For an explanation of the properties, refer to  https://prestodb.io/docs/current/security/ldap.html.
+If you are able to connect with just SSL, the issue lies with LDAP. Make sure the LDAP configuration is correct on the coordinator node. For an explanation of the properties, refer to  https://prestosql.io/docs/current/security/ldap.html.
 Common errors
 1.	If Presto server refuses to start with error: Connection refused/timeout. Solution: Make sure the LDAP Server is reachable (value set for authentication.ldap.url in config.properties)
 2.	If Presto server refuses to start with error: LDAP without SSL/TLS unsupported. Expected ldaps:// Solution: authentication.ldap.url property must start with ‘ldaps://’
@@ -188,7 +188,7 @@ Error starting query at https://server.company.com:8443/v1/statement returned HT
 Response info:
 JsonResponse{statusCode=401, statusMessage=Invalid credentials: [LDAP: error code 49 - Invalid Credentials], headers={Cache-Control=[must-revalidate,no-cache,no-store], Content-Length=[354], Date=[Thu, 06 Apr 2017 21:59:14 GMT], WWW-Authenticate=[Basic realm="presto"], Content-Type=[text/html;charset=ISO-8859-1]}, hasValue=false, value=null}
 ```
-This can also happen, if the authentication.ldap.user-bind-pattern property is incorrect. For example, if the LDAP user object looks like the following in the Active Directory: 
+This can also happen, if the authentication.ldap.user-bind-pattern property is incorrect. For example, if the LDAP user object looks like the following in the Active Directory:
 ```
 # Authorized User, Asia, presto.testldap.com **
 dn: CN=Authorized User,OU=Asia,DC=presto,DC=testldap,DC=com
@@ -237,6 +237,6 @@ For example, to return all user objects in OrgUnit=Asia:
 
     ldapsearch -H ldap://<ldap_server_ip> -x -b "OU=Asia,DC=presto,DC=testldap,DC=com" “(objectClass=person)”
 
-Another example where you can verify if the LDAP group authorization passed (to check if authentication.ldap.group-auth-pattern and authentication.ldap.user-base-dn are valid): 
+Another example where you can verify if the LDAP group authorization passed (to check if authentication.ldap.group-auth-pattern and authentication.ldap.user-base-dn are valid):
 ldapsearch -H ldap://<ldap_server_ip> -x -b "OU=Asia,DC=presto,DC=testldap,DC=com" "(&(objectClass=person)(samAccountName=AuthorizedUser)(memberof=CN=AuthorizedGroup,OU=America,DC=presto,DC=testldap,DC=com))"
 The above query returns an entry if the ONLY if the user AuthorizedUser (with user-base-dn OU=Asia,DC=presto,DC=testldap,DC=com) is a member of the group AuthorizedGroup
