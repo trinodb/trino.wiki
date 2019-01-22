@@ -108,7 +108,7 @@ Alternatively, you can have Git automatically pick changes from `prestosql-first
 git cherry-pick --strategy-option ours commit_id
 ```
 
-WARNING: we haven't tested the `ours` strategy for commits that rename or remove files. Please be 
+WARNING: we haven't tested the `ours` strategy for commits that rename or remove files. Please be careful and pay extra attention to these commits.
 
 After migrating each commit, build on the command line using Maven. Since there are only import changes, you should not need to run the tests:
 
