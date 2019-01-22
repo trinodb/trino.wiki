@@ -1,6 +1,6 @@
 ## Overview
 
-[Release notes](https://prestodb.io/docs/current/release.html) describe user-impacting changes coming with a specific Presto version.
+[Release notes](https://prestosql.io/docs/current/release.html) describe user-impacting changes coming with a specific Presto version.
 
 ## Order of sections
 
