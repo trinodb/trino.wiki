@@ -1,3 +1,5 @@
+# Update GitHub and local clone
+
 ### 1. Rename your existing fork of Presto
 In the settings tab (e.g., `https://github.com/YOUR_GITHUB_ID/presto/settings`) of your existing of Presto fork, change the `Repository name` from `presto` to `facebook-presto` and click `Rename`.
 [[/images/ChangeRepositoryName.png|Change Repository Name]]
@@ -48,3 +50,74 @@ git push --set-upstream origin feature_branch
 
 ### 5. Create pull requests
 Once your branches have been pushed, you can create pull requests from the branches tab in your fork (e.g, `https://github.com/YOUR_GITHUB_ID/presto/branches`).
+
+
+# Rebase Branch
+
+### Overview
+
+When Presto was moved from the `com.facebook.presto` Java package to the `io.prestosql` package, all files had to be moved, and all import statements updated.  When rebasing a change that was originally created against the `com.facebook.presto` package, the rebase will result in conflicts for all `import` declarations.  To simplify this process we recommend that you take a multi-step approach to rebasing your work.
+
+High level summary:
+
+1. First, rebase the change onto the last commit using the `com.facebook.presto` package (before the repackaging). This eliminates any conflicts that may have occurred before the code was repackaged.
+2. Next, rebase the change onto the first commit using the `io.prestosql` package.  This ensures that conflicts are limited to only moved files and `import` changes.
+3. Finally, rebase the change onto the current master commit.
+
+### 1. Rebase on last `com.facebook.presto` commit
+
+Rebase your existing branch on the last `com.facebook.presto` commit:
+```
+git rebase facebook-last
+```
+
+Build the branch to verify that there are no existing problems.
+
+### 2. Rename existing branch
+
+```
+git branch -m your_branch fb_your_branch
+```
+
+### 3. Get list of commits to cherry pick
+
+Record the list of commits that need to be migrated (save this list somewhere):
+```
+git log --oneline fb_your_branch...facebook-last
+```
+
+### 4. Checkout a new branch
+
+Create a new empty branch for your commits.
+```
+git checkout -b your_branch prestosql-first
+```
+
+## 5. Migrate commits to new branch one-at-a-time
+
+We will move each commit one at a time to reduce conflicts. This will reduce conflicts and allows you to throw away and redo the rebase of a single commit, or stop in the middle of the process, if necessary.
+
+Basic cherry pick performs a normal merge, which may work, but can result in many conflicts on import statements:
+```
+git cherry-pick commit_id
+```
+
+Alternatively, you can have Git automatically pick changes from `prestosql-first` on a conflict.  What typically happens is your changes to the imports are ignored, so you have to adjust them by hand. The easiest way is to open IntelliJ and build the project, which will find all the errors.
+
+```
+git cherry-pick --strategy-option ours commit_id
+```
+
+WARNING: we haven't tested the `ours` strategy for commits that rename or remove files. Please be 
+
+After migrating each commit, build on the command line using Maven. Since there are only import changes, you should not need to run the tests:
+
+```
+./mvnw clean install -DskipTests
+```
+
+Things that will cause problems:
+
+* `pom.xml` changes that add dependencies on `com.facebook.presto` artifacts
+* Renamed or deleted files
+
