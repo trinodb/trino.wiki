@@ -1,5 +1,5 @@
 ### 1. Rename your existing fork of Presto
-In the settings tab (e.g., `https://github.com/YOUR_GITHUB_ID/facebook-presto/settings`) of your existing of Presto fork, change the `Repository name` from `presto` to `facebook-presto` and click `Rename`.
+In the settings tab (e.g., `https://github.com/YOUR_GITHUB_ID/presto/settings`) of your existing of Presto fork, change the `Repository name` from `presto` to `facebook-presto` and click `Rename`.
 [[/images/ChangeRepositoryName.png|Change Repository Name]]
 
 ### 2. Create a fork the new Presto repository
