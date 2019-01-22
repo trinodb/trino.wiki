@@ -20,7 +20,7 @@ If possible, please also give the output from the following command, to allow de
 First, ensure that the cluster has the config that you think it has, and enable debug logging.
 1. Enable debug logging on the Presto server. Create ~/.prestoadmin/coordinator/log.properties with following line:
 ```
-    com.facebook.presto.server.security=DEBUG
+    io.prestosql.server.security=DEBUG
 ```
 2. Re-deploy the Presto configuration to ensure that all of the config properties in ~/.prestoadmin are in effect:
 ```
