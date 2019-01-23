@@ -2,6 +2,19 @@
 
 This is a draft proposal and will change without notice. Do not implement clients against this protocol. Continue to use the [v1 protocol](https://github.com/prestosql/presto/wiki/HTTP-Protocol) .
 
+# Considerations
+
+- Ability to get progress independently from data
+- Binary format for payload
+- Parallel reads from client
+- Reads from multiple clients
+- Generalized types
+- Authentication (username+password, kerberos, etc)
+- Transport encryption
+- Column and row oriented formats (or a format that is easy to pivot)
+- Multiple representations of a value (e.g. HyperLogLog could have cardinality as an integer, a description of the struct as a string and the full data structure as binary)
+- Multiple result sets?
+
 # Key differences between v1 (current) and v2 (new) client protocols:
 * Control information, like properties, prepared statements, etc is now passed as part of json request. Previously it was passed in http headers which imposed size limits.
 * Query stats and data are now coming through different endpoints, possibly on different nodes (see next point). Previously, they were part of the same json response sent from a coordinator.
