@@ -126,7 +126,7 @@ Things that will cause problems:
 
 ### 6. Rebase the branch onto master
 
-Rebase onto `master, as usual:
+Rebase onto `master`, as usual:
 
 ```
 git rebase master
