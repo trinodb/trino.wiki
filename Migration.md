@@ -124,3 +124,4 @@ Things that will cause problems:
 * `pom.xml` changes that add dependencies on `com.facebook.presto` artifacts
 * Renamed or deleted files
 
+6. Rebase the branch onto master
