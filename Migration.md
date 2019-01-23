@@ -81,10 +81,13 @@ git branch -m your_branch fb_your_branch
 
 ### 3. Get list of commits to cherry pick
 
-Record the list of commits that need to be migrated (save this list somewhere):
+Record the list of commits that need to be migrated:
+
 ```
 git log --oneline fb_your_branch...facebook-last
 ```
+
+Save list somewhere. Note that they are in reverse order, so you will need to cherry pick starting from the last one.
 
 ### 4. Checkout a new branch
 
