@@ -1,6 +1,6 @@
 # WARNING! THIS IS A DRAFT.
 
-This is a draft proposal and will change without notice. Do not implement clients against this protocol. Continue to use the [v1 protocol](https://github.com/prestodb/presto/wiki/HTTP-Protocol).
+This is a draft proposal and will change without notice. Do not implement clients against this protocol. Continue to use the [v1 protocol](https://github.com/prestosql/presto/wiki/HTTP-Protocol) .
 
 # Key differences between v1 (current) and v2 (new) client protocols:
 * Control information, like properties, prepared statements, etc is now passed as part of json request. Previously it was passed in http headers which imposed size limits.
