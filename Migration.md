@@ -96,7 +96,7 @@ Create a new empty branch for your commits.
 git checkout -b your_branch prestosql-first
 ```
 
-## 5. Migrate commits to new branch one-at-a-time
+### 5. Migrate commits to new branch one-at-a-time
 
 We will move each commit one at a time to reduce conflicts. This will reduce conflicts and allows you to throw away and redo the rebase of a single commit, or stop in the middle of the process, if necessary.
 
@@ -124,4 +124,10 @@ Things that will cause problems:
 * `pom.xml` changes that add dependencies on `com.facebook.presto` artifacts
 * Renamed or deleted files
 
-6. Rebase the branch onto master
+### 6. Rebase the branch onto master
+
+Rebase onto `master, as usual:
+
+```
+git rebase master
+```
