@@ -124,7 +124,7 @@ Alternatively, you can have Git automatically pick changes from `prestosql-first
 git cherry-pick --strategy-option ours commit_id
 ```
 
-WARNING: we haven't tested the `ours` strategy for commits that rename or remove files. Please be careful and pay extra attention to these commits.
+If you have deleted or renamed a file in the commit, the `cherry-pick` will stop with a conflict warning for these files.  Typically, this can simply resolved by use `git rm` to remove the deleted file, or the source of the file rename.
 
 After migrating each commit, build on the command line using Maven. Since there are only import changes, you should not need to run the tests:
 
