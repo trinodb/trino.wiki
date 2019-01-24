@@ -72,6 +72,11 @@ Configure `git` to detect file renames when many files are changed within single
 git config merge.renameLimit 0
 ```
 
+Once all of your work is rebased to `io.prestosql`, you should unset this property, to improve merge speed:
+```
+git config --unset merge.renameLimit
+```
+
 ### 2. Rebase on last `com.facebook.presto` commit
 
 Rebase your existing branch on the last `com.facebook.presto` commit:
