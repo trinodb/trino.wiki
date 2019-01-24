@@ -64,7 +64,15 @@ High level summary:
 2. Next, rebase the change onto the first commit using the `io.prestosql` package.  This ensures that conflicts are limited to only moved files and `import` changes.
 3. Finally, rebase the change onto the current master commit.
 
-### 1. Rebase on last `com.facebook.presto` commit
+### 1. Configure Git
+
+Since Java package rename involved moving all the files, `git` will not detect cherry pick/rebase changes correctly by default.
+Configure `git` to detect file renames when many files are changed within single commit:
+```
+git config merge.renameLimit 0
+```
+
+### 2. Rebase on last `com.facebook.presto` commit
 
 Rebase your existing branch on the last `com.facebook.presto` commit:
 ```
@@ -73,13 +81,13 @@ git rebase facebook-last
 
 Build the branch to verify that there are no existing problems.
 
-### 2. Rename existing branch
+### 3. Rename existing branch
 
 ```
 git branch -m your_branch fb_your_branch
 ```
 
-### 3. Get list of commits to cherry pick
+### 4. Get list of commits to cherry pick
 
 Record the list of commits that need to be migrated:
 
@@ -89,14 +97,14 @@ git log --oneline fb_your_branch...facebook-last
 
 Save list somewhere. Note that they are in reverse order, so you will need to cherry pick starting from the last one.
 
-### 4. Checkout a new branch
+### 5. Checkout a new branch
 
 Create a new empty branch for your commits.
 ```
 git checkout -b your_branch prestosql-first
 ```
 
-### 5. Migrate commits to new branch one-at-a-time
+### 6. Migrate commits to new branch one-at-a-time
 
 We will move each commit one at a time to reduce conflicts. This will reduce conflicts and allows you to throw away and redo the rebase of a single commit, or stop in the middle of the process, if necessary.
 
@@ -124,7 +132,7 @@ Things that will cause problems:
 * `pom.xml` changes that add dependencies on `com.facebook.presto` artifacts
 * Renamed or deleted files
 
-### 6. Rebase the branch onto master
+### 7. Rebase the branch onto master
 
 Rebase onto `master`, as usual:
 
