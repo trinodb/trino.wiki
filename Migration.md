@@ -54,7 +54,7 @@ Once your branches have been pushed, you can create pull requests from the branc
 
 # Rebase Branch
 
-### Overview
+## Overview
 
 When Presto was moved from the `com.facebook.presto` Java package to the `io.prestosql` package, all files had to be moved, and all import statements updated.  When rebasing a change that was originally created against the `com.facebook.presto` package, the rebase will result in conflicts for all `import` declarations.  To simplify this process we recommend that you take a multi-step approach to rebasing your work.
 
@@ -64,7 +64,7 @@ High level summary:
 2. Next, rebase the change onto the first commit using the `io.prestosql` package.  This ensures that conflicts are limited to only moved files and `import` changes.
 3. Finally, rebase the change onto the current master commit.
 
-### 1. Configure Git
+### Git Configuration
 
 Since Java package rename involved moving all the files, `git` will not detect cherry pick/rebase changes correctly by default.
 Configure `git` to detect file renames when many files are changed within single commit:
@@ -77,22 +77,76 @@ Once all of your work is rebased to `io.prestosql`, you should unset this proper
 git config --unset merge.renameLimit
 ```
 
-### 2. Rebase on last `com.facebook.presto` commit
+### Backup your branch
+
+Always create a backup branch before starting this process.  That way if the rebase goes really wrong, or you type the wrong command you can always start over.
+
+Create a backup branch:
+```
+git branch your_branch_backup your_branch
+```
+This will create a branch named `your_branch_backup` containing your existing work.
+
+
+## Rebase simple branch
+
+If you have a small change, or a change containing a single commit, we recommend you use the following simple three step approach.
+
+### 1. Rebase on last `com.facebook.presto` commit
 
 Rebase your existing branch on the last `com.facebook.presto` commit:
 ```
 git rebase facebook-last
 ```
 
-Build the branch to verify that there are no existing problems.
+Build the branch to verify that there are no existing problems.  You may want to run the tests to verify that everything is working before continuing.
 
-### 3. Rename existing branch
+### 2. Rebase on first `io.prestosql` commit
+
+Rebase your existing branch on the last `com.facebook.presto` commit:
+```
+git rebase prestosql-first
+```
+
+Build the branch to verify that there are no existing problems. Since there are only import changes, you should not need to run the tests:
+
+```
+./mvnw clean install -DskipTests
+```
+
+### 3. Rebase the branch onto current master
+
+Rebase onto `master`, as usual:
+
+```
+git rebase master
+```
+
+Build the branch to verify that there are no existing problems.  Run the tests to verify everything is still working.
+
+
+## Rebase complex branch
+
+For large changes, with many commits, file renames, or import changes, rebasing the work one commit at a time will simplify the work.  Since each commit is moved one at a time,
+if there is a problem you simply backup one commit and try again.  This also allows you to pause the rebase work to do something else.
+
+
+### 1. Rebase on last `com.facebook.presto` commit
+
+Rebase your existing branch on the last `com.facebook.presto` commit:
+```
+git rebase facebook-last
+```
+
+Build the branch to verify that there are no existing problems.  You may want to run the tests to verify that everything is working before continuing.
+
+### 2. Rename existing branch
 
 ```
 git branch -m your_branch fb_your_branch
 ```
 
-### 4. Get list of commits to cherry pick
+### 3. Get list of commits to cherry pick
 
 Record the list of commits that need to be migrated:
 
@@ -102,14 +156,14 @@ git log --oneline fb_your_branch...facebook-last
 
 Save list somewhere. Note that they are in reverse order, so you will need to cherry pick starting from the last one.
 
-### 5. Checkout a new branch
+### 4. Checkout a new branch
 
 Create a new empty branch for your commits.
 ```
 git checkout -b your_branch prestosql-first
 ```
 
-### 6. Migrate commits to new branch one-at-a-time
+### 5. Migrate commits to new branch one-at-a-time
 
 We will move each commit one at a time to reduce conflicts. This will reduce conflicts and allows you to throw away and redo the rebase of a single commit, or stop in the middle of the process, if necessary.
 
@@ -144,3 +198,5 @@ Rebase onto `master`, as usual:
 ```
 git rebase master
 ```
+
+Build the branch to verify that there are no existing problems.  Run the tests to verify everything is still working.
