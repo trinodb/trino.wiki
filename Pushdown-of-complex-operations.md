@@ -1,5 +1,3 @@
-# Pushdown of complex operations
-
 The intent of this document is to capture high-level thoughts and ideas about how to add support for pushing down complex operations (filters, projections, aggregations, joins, etc) into connectors and allowing connectors to surface additional filters (for row-level security) or projections (for masking) during query planning.
 
 ## Goals and non-goals:
