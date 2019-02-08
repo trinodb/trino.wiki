@@ -4,7 +4,7 @@ The intent of this document is to capture high-level thoughts and ideas about ho
 - This is *explicitly* a short-term solution. In the long term, we want connectors to be able to provide transformation rules that get evaluated during the optimization loop.
 - It's not a goal to build a generic mechanism to support every operation.
 - We need to be able to start simple and improve iteratively (near-term improvements should, ideally, be additive).
-- It should be implemented using the existing `Rule`/`Iterative` optimizer framework instead of visitor-based `PlanOptimizer `s.
+- It should be implemented using the existing `Rule`/`Iterative` optimizer framework instead of visitor-based `PlanOptimizer`s.
 
 ## Approach
 
