@@ -95,3 +95,13 @@ We should deprecate `TableLayout`s. They complicate the optimizer and can be rep
 ```
 Metadata.getProperties(TableHandle)
 ```
+
+# Open questions
+
+* How to handle a plan like this one when the filter cannot be pushed into the connector? The generalized predicate pushdown rules moves filters below projections, so adding a rule that moves a projection below a filter would result in non-converging optimization under the IterativeOptimizer. In the long term, it won't be an issue since the optimizer will be able to consider multiple plans simultaneously. One option in the short term is to have specialized rules that match "project(filter(tablescan)))" and handle that specific scenario.
+
+```
+- Project (a.x)
+  - Filter (f(b))
+    - TableScan (TH(0))
+```
