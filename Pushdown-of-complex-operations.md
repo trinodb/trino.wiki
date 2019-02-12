@@ -115,7 +115,7 @@ Metadata.pushAggregation(TableHandle, partial?, <group-by columns>, <aggregates>
 Given this initial plan fragment:
 
 ```
-- Aggregation[SingleStep] :: (k bigint, x bigint, y double)
+- Aggregation[SingleStep] :: (k varchar, x bigint, y double)
     group by: [k]
     aggregates: [x = sum(a), y = avg(b)]
   - TableScan(TH(0)) :: (k varchar, a bigint, b bigint)
@@ -146,7 +146,7 @@ new column handles for aggregates: [CH(3), CH(4)]
 The fragment is rewritten to:
 
 ```
-- TableScan(TH(0')) :: (k bigint, x bigint, y double)
+- TableScan(TH(0')) :: (k varchar, x bigint, y double)
    k = CH(0)
    x = CH(3)
    z = CH(4)
