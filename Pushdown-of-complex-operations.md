@@ -133,7 +133,8 @@ Metadata.pushAggregation(
   [CH(0)],
   [ 
     aggregate("sum", CH(1)), 
-    aggregate("avg", CH(2)) ])
+    aggregate("avg", CH(2)) 
+  ])
 ```
 
 which returns:
