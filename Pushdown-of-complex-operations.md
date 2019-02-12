@@ -6,15 +6,14 @@ The intent of this document is to capture high-level thoughts and ideas about ho
 - We need to be able to start simple and improve iteratively (near-term improvements should, ideally, be additive).
 - It should be implemented using the existing `Rule`/`Iterative` optimizer framework instead of visitor-based `PlanOptimizer`s.
 
-## Approach
+## Pushdown
 
-### Pushdown
 The general idea is to introduce a new set of transformation rules, each of which fires on patterns such as `filter(tableScan(...))`, `project(tableScan(...))`, etc. Each rule would be responsible for pushing down the corresponding type of operation into the table scan. Examples (names TBD) would be: `PushFilterIntoConnector`,
 `PushProjectionIntoConnector`, `PushAggregationIntoConnector`, `PushJoinIntoConnector`.
 
 These rules interact with connectors via a set of specialized metadata calls. Below is a straw-man for what they might look like (names and concrete signatures TBD). If a connector doesn't support or understand the action, result of the call would indicate so. The language to express filters, projections, aggregates, join criteria, etc. is also TBD.
 
-#### Filter pushdown
+### Filter pushdown
 ```
 Metadata.pushFilter(TableHandle, Filter) => TableHandle + remaining Filter
 ```
@@ -22,7 +21,7 @@ Returns a new table handle and any part of the filter that the connector doesn't
 
 The optimization rule uses this method to transform `filter(f1, tablescan(th1))` into `filter(f2, tablescan(th2))`.
 
-Example:
+#### Example
 
 Let's say a connector knows how to handle LIKE expressions. Given the following plan fragment,
 
@@ -59,7 +58,7 @@ The rule would then replace the original fragment with:
     b = CH(1)
 ```
 
-#### Projection pushdown
+### Projection pushdown
 
 ```
 Metadata.pushProjection(TableHandle, Projections) -> TableHandle + new projections
@@ -67,19 +66,19 @@ Metadata.pushProjection(TableHandle, Projections) -> TableHandle + new projectio
 
 Returns a new table handle and a new set of projections that include any projection that aren't supported by the connector.
 
-#### Aggregation pushdown
+### Aggregation pushdown
 TODO
 ```
 Metadata.pushAggregation(TableHandle, Aggregates) -> TableHandle + ???
 ```
 
-#### Join pushdown
+### Join pushdown
 TODO
 ```
 Metadata.pushJoin(TableHandle, TableHandle, JoinType, Criteria) -> TableHandle + ???
 ```
 
-### Exposing filter/projections for security-based filtering and masking
+## Exposing filter/projections for security-based filtering and masking
 
 During analysis and initial query planning, connectors can provide additional filters or projections to evaluate immediately after the data is produced during query execution. This can be used to implement row-level filtering based on security rules or masking for sensitive data.
 
@@ -88,7 +87,7 @@ Metadata.getAdditionalFilter(TableHandle) -> Filter
 ```
 TODO: projections for masking
 
-# Miscellaneous
+## Miscellaneous
 
 We should deprecate `TableLayout`s. They complicate the optimizer and can be replaced by a combination of "pushFilter" above plus a an API to obtain (physical) properties of a table during query optimization. E.g.,
 
@@ -96,7 +95,7 @@ We should deprecate `TableLayout`s. They complicate the optimizer and can be rep
 Metadata.getProperties(TableHandle)
 ```
 
-# Open questions
+## Open questions
 
 * How to handle a plan like this one when the filter cannot be pushed into the connector? The generalized predicate pushdown rules moves filters below projections, so adding a rule that moves a projection below a filter would result in non-converging optimization under the IterativeOptimizer. In the long term, it won't be an issue since the optimizer will be able to consider multiple plans simultaneously. One option in the short term is to have specialized rules that match "project(filter(tablescan)))" and handle that specific scenario.
 
