@@ -22,6 +22,43 @@ Returns a new table handle and any part of the filter that the connector doesn't
 
 The optimization rule uses this method to transform `filter(f1, tablescan(th1))` into `filter(f2, tablescan(th2))`.
 
+Example:
+
+Let's say a connector knows how to handle LIKE expressions. Given the following plan fragment,
+
+```
+- Filter (a like 'xy%z%' AND f(b)) :: (a varchar, b bigint)
+  - TableScan (TH(0)) :: (a varchar, b bigint)
+    a = CH(0)
+    b = CH(1)
+```
+
+`PushFilterIntoTableScan` would call:
+
+```
+Metadata.pushFilter(
+  TH(0), 
+  call("and", 
+      call("like", CH(0), 'xy%z%'), 
+      call("f", CH(1))))
+```
+
+which would return
+
+```
+new table handle: TH(0')
+remaining filter: call("f", CH(1))
+```
+
+The rule would then replace the original fragment with:
+
+```
+- Filter (f(b)) :: (a varchar, b bigint)
+  - TableScan (TH(0')) :: (a varchar, b bigint)
+    a = CH(0)
+    b = CH(1)
+```
+
 #### Projection pushdown
 
 ```
