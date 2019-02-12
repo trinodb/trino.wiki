@@ -106,9 +106,50 @@ The rule would then replace the original fragment with:
 ```
 
 ### Aggregation pushdown
-TODO
 ```
-Metadata.pushAggregation(TableHandle, Aggregates) -> TableHandle + ???
+Metadata.pushAggregation(TableHandle, partial?, <group-by columns>, <aggregates>) -> TableHandle + new column handles for aggregates
+```
+
+#### Example
+
+Given this initial plan fragment:
+
+```
+- Aggregation[SingleStep] :: (k bigint, x bigint, y double)
+    group by: [k]
+    aggregates: [x = sum(a), y = avg(b)]
+  - TableScan(TH(0)) :: (k varchar, a bigint, b bigint)
+     k = CH(0)
+     a = CH(1)
+     b = CH(2)
+```
+
+The rule calls:
+
+```
+Metadata.pushAggregation(
+  TH(0),
+  false
+  [CH(0)],
+  [ 
+    aggregate("sum", CH(1)), 
+    aggregate("avg", CH(2)) ])
+```
+
+which returns:
+
+```
+new table handle: TH(0')
+new column handles for aggregates: [CH(3), CH(4)]
+```
+
+The fragment is rewritten to:
+
+```
+- TableScan(TH(0')) :: (k bigint, x bigint, y double)
+   k = CH(0)
+   x = CH(3)
+   z = CH(4)
 ```
 
 ### Join pushdown
