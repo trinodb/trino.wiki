@@ -66,6 +66,45 @@ Metadata.pushProjection(TableHandle, Projections) -> TableHandle + new projectio
 
 Returns a new table handle and a new set of projections that include any projection that aren't supported by the connector.
 
+Let's say a connector knows how to handle dereference expressions. Given the following plan fragment,
+
+```
+- Project [a.x, b + 1] :: (r varchar, s bigint)
+  - TableScan (TH(0)) :: (a row(x bigint, y bigint), b bigint)
+    a = CH(0)
+    b = CH(1)
+```
+
+`PushProjectIntoTableScan` would call:
+
+```
+Metadata.pushProjection(
+  TH(0), 
+  [ 
+     dereference(CH(0), "x"),
+     add(CH(1), 1)
+  ])
+```
+
+which would return
+
+```
+new table handle: TH(0')
+new projections: [
+    CH(0'),
+    add(CH(1), 1)
+]
+```
+
+The rule would then replace the original fragment with:
+
+```
+- Project [c, b + 1] :: (r varchar, s bigint)
+  - TableScan (TH(0')) :: (c bigint, b bigint)
+    c = CH(0')
+    b = CH(1)
+```
+
 ### Aggregation pushdown
 TODO
 ```
