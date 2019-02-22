@@ -170,11 +170,13 @@ TODO: projections for masking
 
 ## Miscellaneous
 
-We should deprecate `TableLayout`s. They complicate the optimizer and can be replaced by a combination of "pushFilter" above plus a an API to obtain (physical) properties of a table during query optimization. E.g.,
+* We should deprecate `TableLayout`s. They complicate the optimizer and can be replaced by a combination of "pushFilter" above plus a an API to obtain (physical) properties of a table during query optimization. E.g.,
 
 ```
 Metadata.getProperties(TableHandle)
 ```
+
+* `TupleDomain` is an abstraction we added to deal with the limitation of not being able to communicate more complex expressions to connectors. With these new APIs, `TupleDomain` is no longer necessary and we can remove it from the APIs. We'll need to add utility libraries or a toolkit for connector writers to manipulate and extract features out of the expressions.
 
 ## Open questions
 
