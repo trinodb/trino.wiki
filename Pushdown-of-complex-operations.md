@@ -15,13 +15,13 @@ These rules interact with connectors via a set of specialized metadata calls. Be
 
 ### Filter pushdown
 ```
-Metadata.pushFilter(TableHandle, Filter) => TableHandle + remaining Filter
+Metadata.pushFilter(TableHandle, Filter) => TableHandle + remaining filter + new projections
 ```
 Returns a new table handle and any part of the filter that the connector doesn't understand or support. The result TableHandle represents a table with the same schema as the input TableHandle.
 
 The optimization rule uses this method to transform `filter(f1, tablescan(th1))` into `filter(f2, tablescan(th2))`.
 
-#### Example
+#### Example 1
 
 Let's say a connector knows how to handle LIKE expressions. Given the following plan fragment,
 
@@ -58,6 +58,44 @@ The rule would then replace the original fragment with:
     b = CH(1)
 ```
 
+#### Example 2
+
+Connector knows how to handle sub-expression in filter.
+
+```
+- Filter (a.x > 10) :: (a row(x bigint, y bigint))
+  - TableScan (TH(0)) :: (a row(x bigint, y bigint))
+    a = CH(0)
+```
+
+`PushFilterIntoTableScan` would call:
+
+```
+Metadata.pushFilter(
+  TH(0), 
+  call(">", 
+      dereference(CH(0), "x"), 
+      10)
+```
+
+which would return
+
+```
+new table handle: TH(0')
+remaining filter: call(">", CH(1), 10)
+new projections: [ CH(1) :: bigint ]
+```
+
+The rule would then replace the original fragment with:
+
+```
+- Project [a] :: (a row(x bigint, y bigint))
+  - Filter (s > 10) :: (a row(x bigint, y bigint), s bigint)
+    - TableScan (TH(0')) :: (a row(x bigint, y bigint), s bigint)
+      a = CH(0)
+      s = CH(1)
+```
+
 ### Projection pushdown
 
 ```
@@ -70,7 +108,7 @@ Let's say a connector knows how to handle dereference expressions. Given the fol
 
 ```
 - Project [a.x, b + 1] :: (r varchar, s bigint)
-  - TableScan (TH(0)) :: (a row(x bigint, y bigint), b bigint)
+  - TableScan (TH(0)) :: (a row(x varchar, y bigint), b bigint)
     a = CH(0)
     b = CH(1)
 ```
@@ -91,8 +129,8 @@ which would return
 ```
 new table handle: TH(0')
 new projections: [
-    CH(0'),
-    add(CH(1), 1)
+    CH(0') :: varchar,
+    add(CH(1), 1) :: bigint
 ]
 ```
 
@@ -100,7 +138,7 @@ The rule would then replace the original fragment with:
 
 ```
 - Project [c, b + 1] :: (r varchar, s bigint)
-  - TableScan (TH(0')) :: (c bigint, b bigint)
+  - TableScan (TH(0')) :: (c varchar, b bigint)
     c = CH(0')
     b = CH(1)
 ```
