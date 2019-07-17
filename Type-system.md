@@ -6,10 +6,10 @@ A type expression can be described by the following language:
 
 ```
 TypeExpression
- : Constant
- | TypeConstructorInvocation
- | Variable
- | Tuple
+ : CONSTANT Constant
+ | TYPE TypeConstructorInvocation
+ | VARIABLE Variable
+ ;
    
 Constant
  : Integer
@@ -22,10 +22,7 @@ TypeName
   : IDENTIFIER
 
 Variable
-  : IDENTIFIER   # TODO: solve ambiguity with TypeName
-
-Tuple
-  : '{' (TypeExpression (',' TypeExpression)*)? '}
+  : IDENTIFIER
 ```
 
 Some examples are:
