@@ -131,7 +131,7 @@ SELECT * FROM some_table
 ```
 
 The syntax tree contains an `Identifier("some_table", NON-DELIMITED)` for the table reference. During analysis, the engine calls
-`connectorMetadata.canonicalize("some_table", false)` to obtain "SOME_TABLE" in the case of a SQL-compliant connector. This
+`connectorMetadata.canonicalize("some_table", false)` to obtain `SOME_TABLE` in the case of a SQL-compliant connector. This
 name is then used to fetch table metadata via `connectorMetadata.getTableHandle()`.
 
 ## (in progress)
