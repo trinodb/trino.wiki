@@ -1,4 +1,4 @@
-The intent of this document is to capture the high-level thoughts and ideas about how to add support for case sensitive identifiers. 
+The intent of this document is to capture the high-level thoughts and ideas about how to add support for case sensitive identifiers.
 
 ## Specification
 ```
@@ -24,23 +24,23 @@ The intent of this document is to capture the high-level thoughts and ideas abou
 
 ```
 24) For every <identifier body> IB there is exactly one corresponding case-normal form CNF. CNF is an <identifier body> derived from IB as follows:
-Let n be the number of characters in IB. For i ranging from 1 (one) to n, the i-th character Mi of IB is transliterated into the corresponding character 
+Let n be the number of characters in IB. For i ranging from 1 (one) to n, the i-th character Mi of IB is transliterated into the corresponding character
 or characters of CNF as follows:
 Case:
    a) If Mi is a lower case character or a title case character for which an equivalent upper case sequence U is de ned by Unicode, then let j be th
        e number of characters in U; the next j characters of CNF are U.
    b) Otherwise, the next character of CNF is Mi.
-25) The case-normal form of the <identifier body> of a <regular identifier> is used for purposes such as and including determination of identifier 
+25) The case-normal form of the <identifier body> of a <regular identifier> is used for purposes such as and including determination of identifier
       equivalence, representation in the Definition and Information Schemas, and representation in diagnostics areas.
 
 ...
 
-27) Two <regular identifier>s are equivalent if the case-normal forms of their <identifier body>s, considered as the repetition of a <character string literal> 
-that specifies a <character set specification> of SQL_IDENTIFIER and an implementation-defined collation IDC that is sensitive to case, compare equally 
+27) Two <regular identifier>s are equivalent if the case-normal forms of their <identifier body>s, considered as the repetition of a <character string literal>
+that specifies a <character set specification> of SQL_IDENTIFIER and an implementation-defined collation IDC that is sensitive to case, compare equally
 according to the comparison rules in Subclause 8.2, “<comparison predicate>”.
 
-28) A <regular identifier> and a <delimited identifier> are equivalent if the case-normal form of the <identifier body> of the <regular identifier> and the 
-<delimited identifier body> of the <delimited identifier> (with all occurrences of <quote> replaced by <quote symbol> and all occurrences of 
+28) A <regular identifier> and a <delimited identifier> are equivalent if the case-normal form of the <identifier body> of the <regular identifier> and the
+<delimited identifier body> of the <delimited identifier> (with all occurrences of <quote> replaced by <quote symbol> and all occurrences of
 <doublequote symbol> replaced by <double quote>), considered as the repetition of a <character string literal> that specifies a <character set specification>
  of SQL_IDENTIFIER and IDC, compare equally according to the comparison rules in Subclause 8.2, “<comparison predicate>”.
 
@@ -53,17 +53,17 @@ according to the comparison rules in Subclause 8.2, “<comparison predicate>”
  specifies a <character set specification> of SQL_IDENTIFIER and an implementation-defined collation that is sensitive to case, compare equally according
  to the comparison rules in Subclause 8.2, “<comparison predicate>”.
 
-31) A <Unicode delimited identifier> and a <delimited identifier> are equivalent if their <Unicode delimiter body> and <delimited identifier body>, 
-respectively, each considered as the repetition of a <character string literal> that specifies a <character set specification> of SQL_IDENTIFIER and 
+31) A <Unicode delimited identifier> and a <delimited identifier> are equivalent if their <Unicode delimiter body> and <delimited identifier body>,
+respectively, each considered as the repetition of a <character string literal> that specifies a <character set specification> of SQL_IDENTIFIER and
 an implementation-defined collation that is sensitive to case, compare equally according to the comparison rules in Subclause 8.2, “<comparison predicate>”.
 
-32) A <regular identifier> and a <Unicode delimited identifier> are equivalent if the case-normal form of the <identifier body> of the <regular identifier> 
+32) A <regular identifier> and a <Unicode delimited identifier> are equivalent if the case-normal form of the <identifier body> of the <regular identifier>
 and the <Unicode delimiter body> of the <Unicode delimited identifier> considered as the repetition of a <character string literal>, each specifying a
- <character set specification> of SQL_IDENTIFIER and an implementation-defined collation that is sensitive to case, compare equally according to the 
+ <character set specification> of SQL_IDENTIFIER and an implementation-defined collation that is sensitive to case, compare equally according to the
 comparison rules in Subclause 8.2, “<comparison predicate>”.
 ```
 
-In a nutshell, when comparing identifiers, if any of the identifiers is non-delimited it needs to be canonicalized (upper case) and then compared 
+In a nutshell, when comparing identifiers, if any of the identifiers is non-delimited it needs to be canonicalized (upper case) and then compared
 using regular string comparison operations.
 
 The book "SQL: 1999: Understanding Relational Language Components" by Jim Melton, one of the editors of the SQL spec says:
@@ -72,9 +72,11 @@ The book "SQL: 1999: Understanding Relational Language Components" by Jim Melton
 > [...]
 > When a delimited identifier is stored into the views of the Information Schema, the double quotes are not stored, but all the other characters are, just as they appeared in the delimited identifier. Therefore, the regular identifier TITLES and the delimited identifier "TITLES" are stored identically and are therefore completely equivalent.
 
-## Goals 
-* This should allow us to capture the case sensitive identifiers (schemaName, tableName, functions, type etc) to the connector. 
-* For connector which doesn't comes under this specification (like Hive) we should do a case insensitive matching.(including legacy connectors).
+## Goals
+
+Presto currently does case-insensitive matching of identifiers. The goal of this project is to bring Presto closer to the SQL standard by doing
+SQL-compatible identifier matching wherever possible and to improve interoperability with storage engines that are not SQL-compliant. Ideally,
+the change should be made in such a way to minimize backward-compatibility breaking changes to the SPI.
 
 ## Considerations
 
@@ -82,7 +84,7 @@ Connectors can be classified in one of these categories:
 * SQL compliant (e.g., Oracle, DB2)
    * Delimited identifiers are significant
    * Normalizes to upper case
-* Non-compliant 
+* Non-compliant
    * Case-sensitive (E.g., PostgreSQL)
        * Delimited identifiers are significant
        * Normalizes to something other than upper-case
@@ -96,13 +98,88 @@ Presto interacts with identifiers in a few different ways:
 - Providing identifiers to connectors when creating entities
 - Presenting and processing entity names returned by connectors, such as in column resolution or any of the metadata introspection commands (SHOW, DESCRIBE, etc).
 
-## Approaches
+## Approach
 
-### Approach 1
-These specifications can be applied at the SQL language level so after the query has been parsed we can capture the normalized value (as per the spec) in a plain `String` and pass it to the connector. This approach requires to remove the check and transformation of the input String to lower case irrespective whether it is delimited or not.
+### Proposal
 
-### Approach 2
-Similar to an `Identifier` in AST we can create an object `Name` which maintains the raw string and a boolean to represent whether it is delimited or not and we pass this object to the connector. This approach involves changing all the APIs to move from String to this new object (for Metadata, AccessControl APIs)
+New API in ConnectorMetadata:
 
-### Column Matching
-Table and Schemas are matched by the connector whereas the column matching is performed by the query engine. So now matching of columns should be performed as per the spec instead of the legacy way. We need to add a session property to maintain the legacy way of matching the column. 
+```java
+/**
+ * Canonicalizes the provided SQL identifier according to connector-specific rules
+ * for the purpose of providing the name in metadata APIs
+ */
+default String canonicalize(String identifier, boolean delimited) {
+    // default implementation normalizes according to standard SQL rules
+    ...
+}
+```
+
+The default implementation follows standard SQL rules for canonicalizing identifiers, but can be overridden
+by connectors that don't follow standard semantics. The engine calls this API to convert identifiers present
+in a SQL query into names that can be interpreted by connectors.
+
+**Note**: we can consider making the default implementation
+normalize using current rules (i.e., `identifier.toLowerCase(ENGLISH)`) to preserve backward compatibility,
+but that comes at the expense of additional work for SQL-compatible connectors and supporting a behavior we
+don't want in the long term).
+
+As an example, for the following query:
+
+```sql
+SELECT * FROM some_table
+```
+
+The syntax tree contains an `Identifier("some_table", NON-DELIMITED)` for the table reference. During analysis, the engine calls
+`connectorMetadata.canonicalize("some_table", false)` to obtain "SOME_TABLE" in the case of a SQL-compliant connector. This
+name is then used to fetch table metadata via `connectorMetadata.getTableHandle()`.
+
+## (in progress)
+
+* How does normalization play into column and row field resolution? (tentatively: they are matched in the engine using standard SQL rules)
+* Do names returned from metadata APIs get normalized in any way (tentatively: no)
+
+## Other approaches
+
+Previous (partial) ideas and why they are not appropriate or sufficient.
+
+### Normalize all identifiers within the engine using standard SQL rules
+
+Connectors are not aware of the notion of delimited vs non-delimited identifiers. All they see is identifiers after they've been normalized.
+It can be trivially shown why this is problematic. Consider the following query against a table named `some_table` in PostgreSQL:
+
+```sql
+SELECT * FROM some_table (...)
+```
+
+Depending on whether the connector uses delimited identifiers in the synthesized query it sends to the PostgreSQL instance, a few behaviors
+are possible. If it delimits identifiers, the query will be:
+
+```sql
+-- PostgreSQL query
+SELECT * FROM "SOME_TABLE"
+```
+
+Since the name of the table in the PostgreSQL database is `some_table`, the identifier won't match and the query will fail.
+
+If it uses non-delimited identifiers, the query will be:
+
+```sql
+-- PostgreSQL query
+SELECT * FROM SOME_TABLE
+```
+
+Since PostgreSQL normalizes names to lower-case, the `SOME_TABLE` identifier will match against the database table `some_table`. It would seem
+like the answer is for the connector to not use delimited identifiers against the backend PostgreSQL instance, but that would be a mistake, as
+it would become impossible to query any table containing mixed case characters.
+
+This leaves us with requiring *users* to delimit identifiers when querying PostgreSQL tables, which is cumbersome and confusing:
+
+```sql
+SELECT * FROM "some_table" (...)
+```
+
+### Introduce an `Identifier`-like metadata object to communicate whether a name is delimited or not in every object resolution API.
+
+This is conceptually equivalent to the approach above, but it pushes any required normalization into every connector API. The change would have a large
+surface area and would require considerable work to adapt connectors to the new APIs.
