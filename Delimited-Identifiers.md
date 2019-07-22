@@ -63,9 +63,40 @@ and the <Unicode delimiter body> of the <Unicode delimited identifier> considere
 comparison rules in Subclause 8.2, “<comparison predicate>”.
 ```
 
+In a nutshell, when comparing identifiers, if any of the identifiers is non-delimited it needs to be canonicalized (upper case) and then compared 
+using regular string comparison operations.
+
+The book "SQL: 1999: Understanding Relational Language Components" by Jim Melton, one of the editors of the SQL spec says:
+
+> In effect, SQL:1999 changes all lowercase letters in regular identifiers to their uppercase-equivalent letters. This is especially important for identifiers that are stored as data values in the views of the Information Schema.
+> [...]
+> When a delimited identifier is stored into the views of the Information Schema, the double quotes are not stored, but all the other characters are, just as they appeared in the delimited identifier. Therefore, the regular identifier TITLES and the delimited identifier "TITLES" are stored identically and are therefore completely equivalent.
+
 ## Goals 
 * This should allow us to capture the case sensitive identifiers (schemaName, tableName, functions, type etc) to the connector. 
 * For connector which doesn't comes under this specification (like Hive) we should do a case insensitive matching.(including legacy connectors).
+
+## Considerations
+
+Connectors can be classified in one of these categories:
+* SQL compliant (e.g., Oracle, DB2)
+   * Delimited identifiers are significant
+   * Normalizes to upper case
+* Non-compliant 
+   * Case-sensitive (E.g., PostgreSQL)
+       * Delimited identifiers are significant
+       * Normalizes to something other than upper-case
+   * Case-insensitive (e.g., Hive)
+       * Delimited identifiers behave as un-delimited
+       * May normalize identifiers
+
+Presto interacts with identifiers in a few different ways:
+- Matching for the purpose of looking up entities (catalogs, schemas, tables, views, users, roles, session properties)
+    - Columns are a special case, since they are resolved by the engine based on table metadata provided by connectors
+- Providing identifiers to connectors when creating entities
+- Presenting and processing entity names returned by connectors, such as in column resolution or any of the metadata introspection commands (SHOW, DESCRIBE, etc).
+
+## Approaches
 
 ### Approach 1
 These specifications can be applied at the SQL language level so after the query has been parsed we can capture the normalized value (as per the spec) in a plain `String` and pass it to the connector. This approach requires to remove the check and transformation of the input String to lower case irrespective whether it is delimited or not.
