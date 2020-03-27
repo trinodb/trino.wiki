@@ -13,6 +13,7 @@ In alphabetical order:
 * Cuebiq.com
 * Dropbox
 * [ELE.COM](https://www.ele.me) 
+* Electronic Arts
 * Eventbrite
 * Facebook
 * FINRA
