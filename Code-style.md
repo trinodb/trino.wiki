@@ -1,3 +1,9 @@
+# General rules
+
+Please follow:
+ - https://github.com/prestosql/presto#code-style
+ - https://github.com/airlift/codestyle
+
 # Access
 ## Should/can private inner class have public members?
 
