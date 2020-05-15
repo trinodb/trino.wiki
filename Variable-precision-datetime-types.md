@@ -19,7 +19,7 @@ The SQL specification defines
 * For TIMESTAMP(p) (both variants), default precision is 6
 * For TIME(p) (both variants), default precision is 0
 
-The range of values for TIMESTAMP is 0001-01-01 to 9999-12-31 
+The range of values for TIMESTAMP defined by the SQL spec is 0001-01-01 to 9999-12-31 
    => ~10000 * 365 days (+/- leap days)
 
 TODO: survey of common values of `p` in other DBs and connectors
