@@ -121,6 +121,8 @@ TODO
 * Usages of `x instanceof TimestampType`
 * Usages of `x.equals(TimestampType.TIMESTAMP)`
 * Usages of `x == TimestampType.TIMESTAMP`
+* ConnectorSession.getStartTime() currently returns a long with number of milliseconds since epoch.
+* SqlTimestamp is based on milliseconds since epoch.
 
 # Rejected options
 
