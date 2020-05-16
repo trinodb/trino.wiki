@@ -121,7 +121,7 @@ TODO
 * Usages of `x instanceof TimestampType`
 * Usages of `x.equals(TimestampType.TIMESTAMP)`
 * [ ] Usages of `x == TimestampType.TIMESTAMP`: https://github.com/prestosql/presto/pull/3759
-* ConnectorSession.getStartTime() currently returns a long with number of milliseconds since epoch.
+* [ ] ConnectorSession.getStartTime() currently returns a long with number of milliseconds since epoch: https://github.com/prestosql/presto/pull/3761
 * SqlTimestamp is based on milliseconds since epoch.
 
 # Rejected options
