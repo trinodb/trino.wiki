@@ -124,6 +124,12 @@ TODO
 * [x] ConnectorSession.getStartTime() currently returns a long with number of milliseconds since epoch: https://github.com/prestosql/presto/pull/3761
 * SqlTimestamp is based on milliseconds since epoch.
 
+# Backward-compatibility issues
+
+1. Currently, the inferred type of a literal like `TIMESTAMP '2020-05-20 12:34:56` is `timestamp(3)`. Per the SQL spec, it should be `timestamp(0)`. This will cause problems for connectors that don’t support variable-precision timestamps (i.e., anything other than `timestamp(3)`) for queries such as `CREATE TABLE t(x) AS (VALUES TIMESTAMP '2020-05-20 12:34:56')`
+
+2. The JDBC driver expects all timestamps to be formatted as `yyyy-mm-dd hh:mm:ss.SSS` (3 mandatory digits for the fractional second part). This will cause older versions of the driver to fail whenever a query produces a column of type other than `timestamp(3)`. In particular, similar to the case above, a query such as `VALUES TIMESTAMP '2020-05-20 12:34:56'` will fail for older drivers.
+
 # Rejected options
 
 * Scale-aware representation: store the number of 10^-p seconds. This form makes the representation compatible with the current representation when p = 3, but:
