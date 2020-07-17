@@ -34,6 +34,7 @@ In alphabetical order:
 * [Mercado Libre](http://www.mercadolibre.com/)
 * NASDAQ
 * Netflix
+* Nielsen
 * OpenSpan
 * Pinterest
 * [Qunar](https://www.qunar.com/)
