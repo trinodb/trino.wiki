@@ -14,6 +14,7 @@ In alphabetical order:
 * Dropbox
 * [ELE.COM](https://www.ele.me) 
 * Electronic Arts
+* [Etermax](https://www.etermax.com)
 * Eventbrite
 * Facebook
 * FINRA
@@ -39,6 +40,7 @@ In alphabetical order:
 * Pinterest
 * [Qunar](https://www.qunar.com/)
 * Qubole
+* [Roblox](https://www.roblox.com)
 * Schibsted
 * Shazam
 * [Shopify](https://engineering.shopify.com/)
@@ -53,6 +55,7 @@ In alphabetical order:
 * [VIP.COM](http://VIP.COM) 
 * Walmart
 * Warner Brothers
+* [Wildlife Studios](https://wildlifestudios.com/)
 * Wix.com
 * Yahoo! Japan
 * Zillow Group
