@@ -74,7 +74,7 @@ The book "SQL: 1999: Understanding Relational Language Components" by Jim Melton
 
 ## Goals
 
-Presto currently does case-insensitive matching of identifiers. The goal of this project is to bring Presto closer to the SQL standard by doing
+Trino currently does case-insensitive matching of identifiers. The goal of this project is to bring Trino closer to the SQL standard by doing
 SQL-compatible identifier matching wherever possible and to improve interoperability with storage engines that are not SQL-compliant. Ideally,
 the change should be made in such a way to minimize backward-compatibility breaking changes to the SPI.
 
@@ -92,7 +92,7 @@ Connectors can be classified in one of these categories:
        * Delimited identifiers behave as un-delimited
        * May normalize identifiers
 
-Presto interacts with identifiers in a few different ways:
+Trino interacts with identifiers in a few different ways:
 - Matching for the purpose of looking up entities (catalogs, schemas, tables, views, users, roles, session properties)
     - Columns are a special case, since they are resolved by the engine based on table metadata provided by connectors
 - Providing identifiers to connectors when creating entities
