@@ -103,13 +103,13 @@ When issuing `GET` request to data url the client must set `Accept` header to `a
 Next uri will be set in `X-Presto-Data-Next-Uri` header. The client must follow the next uri until it becomes unavailable.
 Note, that no special handling is necessary to close data download. Once all data is downloaded next uri will point the client to a closing url which is protocol implementation detail.
 
-# Usage in Presto CLI
+# Usage in Trino CLI
 
-In order to use v2 protocol in Presto the following config property needs to be set:
+In order to use v2 protocol in Trino the following config property needs to be set:
 ```
 experimental.enable-client-protocol-v2=true
 ```
 When launching CLI pass the following command line argument:
 ```
-presto —protocol-version v2
+trino —protocol-version v2
 ```
