@@ -1,4 +1,4 @@
-In addition to providing named error strings, Presto maps error codes onto integers for use with APIs like JDBC's `SQLException` that require an integer.
+In addition to providing named error strings, Trino maps error codes onto integers for use with APIs like JDBC's `SQLException` that require an integer.
 
 Each connector is allocated its own 16-bit range of error codes, indicated in the table below. New allocations may be reserved by adding them to the table. In this document, a range such as `0x1234` represents `0x12340000` to `0x1234FFFF`.
 
