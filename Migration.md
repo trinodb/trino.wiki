@@ -1,13 +1,14 @@
+# Star the Trino repo
+
+Click the star button at the top of this page!
+
 # Update GitHub and local clone
 
-### 1. Rename your existing fork of Presto
-In the settings tab (e.g., `https://github.com/YOUR_GITHUB_ID/presto/settings`) of your existing of Presto fork, change the `Repository name` from `presto` to `facebook-presto` and click `Rename`.
+### 1. Rename your fork of PrestoSQL to Trino
+In the settings tab (e.g., `https://github.com/YOUR_GITHUB_ID/presto/settings`) of your existing Presto fork, change the `Repository name` from `presto` to `trino` and click `Rename`.
 [[/images/ChangeRepositoryName.png|Change Repository Name]]
 
-### 2. Create a fork the new Presto repository
-You can fork at https://github.com/prestosql/presto/fork.  Since you renamed your existing Presto fork, the new fork should be named `presto`.  This way you will not need to update the URL to your fork in Git client software.
-
-### 3. Update `upstream` git remote URL
+### 2. Update `upstream` git remote URL
 In the existing clone of your git repository, you should have two remote repositories.  You can see remotes by running the following:
 ```
 git remote -v
@@ -15,18 +16,18 @@ git remote -v
 ```
 origin	git@github.com:YOUR_GITHUB_ID/presto.git (fetch)
 origin	git@github.com:YOUR_GITHUB_ID/presto.git (push)
-upstream	git@github.com:prestodb/presto.git (fetch)
-upstream	git@github.com:prestodb/presto.git (push)
+upstream	git@github.com:prestosql/presto.git (fetch)
+upstream	git@github.com:prestosql/presto.git (push)
 ```
 
 The first is normally named `origin` and tracks your fork of Presto.  The second is normally named `upstream` and tracks the master Presto repository.  If you do not have an `upstream` remote, skip this section.
 
 To update the URL for the master Presto repository run the following:
 ```
-git remote set-url upstream git@github.com:prestosql/presto.git
+git remote set-url upstream git@github.trinodb/trino.git
 ```
 
-Finally, verify the URL was successfully changed from `prestodb` to `prestosql`:
+Finally, verify the URL was successfully changed from `prestosql` to `trino`:
 ```
 git remote -v
 ```
@@ -34,34 +35,20 @@ git remote -v
 git remote -v
 origin	git@github.com:YOUR_GITHUB_ID/presto.git (fetch)
 origin	git@github.com:YOUR_GITHUB_ID/presto.git (push)
-upstream	git@github.com:prestosql/presto.git (fetch)
-upstream	git@github.com:prestosql/presto.git (push)
+upstream	git@github.com:trinodb/trino.git (fetch)
+upstream	git@github.com:trinodb/trino.git (push)
 ```
-
-### 4. Push your existing branches to your new fork
-Checkout your existing `feature_branch`.
-```
-git checkout feature_branch
-```
-Push the branch to your new fork.
-```
-git push --set-upstream origin feature_branch
-```
-
-### 5. Create pull requests
-Once your branches have been pushed, you can create pull requests from the branches tab in your fork (e.g, `https://github.com/YOUR_GITHUB_ID/presto/branches`).
-
 
 # Rebase Branch
 
 ## Overview
 
-When Presto was moved from the `com.facebook.presto` Java package to the `io.prestosql` package, all files had to be moved, and all import statements updated.  When rebasing a change that was originally created against the `com.facebook.presto` package, the rebase will result in conflicts for all `import` declarations.  To simplify this process we recommend that you take a multi-step approach to rebasing your work.
+When Presto was moved from the `io.prestosql` Java package to the `io.trino` package, all files had to be moved, and all import statements updated.  When rebasing a change that was originally created against the `io.presto` package, the rebase will result in conflicts for all `import` declarations.  To simplify this process we recommend that you take a multi-step approach to rebasing your work.
 
 High level summary:
 
-1. First, rebase the change onto the last commit using the `com.facebook.presto` package (before the repackaging). This eliminates any conflicts that may have occurred before the code was repackaged.
-2. Next, rebase the change onto the first commit using the `io.prestosql` package.  This ensures that conflicts are limited to only moved files and `import` changes.
+1. First, rebase the change onto the last commit using the `io.prestosql` package (before the repackaging). This eliminates any conflicts that may have occurred before the code was repackaged.
+2. Next, rebase the change onto the first commit using the `io.trino` package.  This ensures that conflicts are limited to only moved files and `import` changes.
 3. Finally, rebase the change onto the current master commit.
 
 ### Git Configuration
@@ -72,7 +59,7 @@ Configure `git` to detect file renames when many files are changed within single
 git config merge.renameLimit 0
 ```
 
-Once all of your work is rebased to `io.prestosql`, you should unset this property, to improve merge speed:
+Once all of your work is rebased to `io.trino`, you should unset this property, to improve merge speed:
 ```
 git config --unset merge.renameLimit
 ```
@@ -92,20 +79,20 @@ This will create a branch named `your_branch_backup` containing your existing wo
 
 If you have a small change, or a change containing a single commit, we recommend you use the following simple three step approach.
 
-### 1. Rebase on last `com.facebook.presto` commit
+### 1. Rebase on last `io.prestosql` commit
 
-Rebase your existing branch on the last `com.facebook.presto` commit:
+Rebase your existing branch on the last `io.prestosql` commit:
 ```
-git rebase facebook-last
+git rebase prestosql-last
 ```
 
 Build the branch to verify that there are no existing problems.  You may want to run the tests to verify that everything is working before continuing.
 
-### 2. Rebase on first `io.prestosql` commit
+### 2. Rebase on first `io.trino` commit
 
-Rebase your existing branch on the last `com.facebook.presto` commit:
+Rebase your existing branch on the first `io.trino` commit:
 ```
-git rebase prestosql-first
+git rebase trino-first
 ```
 
 Build the branch to verify that there are no existing problems. Since there are only import changes, you should not need to run the tests:
@@ -131,11 +118,11 @@ For large changes, with many commits, file renames, or import changes, rebasing 
 if there is a problem you simply backup one commit and try again.  This also allows you to pause the rebase work to do something else.
 
 
-### 1. Rebase on last `com.facebook.presto` commit
+### 1. Rebase on last `io.prestosql` commit
 
-Rebase your existing branch on the last `com.facebook.presto` commit:
+Rebase your existing branch on the last `io.prestosql` commit:
 ```
-git rebase facebook-last
+git rebase prestosql-last
 ```
 
 Build the branch to verify that there are no existing problems.  You may want to run the tests to verify that everything is working before continuing.
@@ -143,7 +130,7 @@ Build the branch to verify that there are no existing problems.  You may want to
 ### 2. Rename existing branch
 
 ```
-git branch -m your_branch fb_your_branch
+git branch -m your_branch old_your_branch
 ```
 
 ### 3. Get list of commits to cherry pick
@@ -151,7 +138,7 @@ git branch -m your_branch fb_your_branch
 Record the list of commits that need to be migrated:
 
 ```
-git log --oneline fb_your_branch...facebook-last
+git log --oneline old_your_branch...prestosql-last
 ```
 
 Save list somewhere. Note that they are in reverse order, so you will need to cherry pick starting from the last one.
@@ -160,7 +147,7 @@ Save list somewhere. Note that they are in reverse order, so you will need to ch
 
 Create a new empty branch for your commits.
 ```
-git checkout -b your_branch prestosql-first
+git checkout -b your_branch trino-first
 ```
 
 ### 5. Migrate commits to new branch one-at-a-time
@@ -172,7 +159,7 @@ Basic cherry pick performs a normal merge, which may work, but can result in man
 git cherry-pick commit_id
 ```
 
-Alternatively, you can have Git automatically pick changes from `prestosql-first` on a conflict.  What typically happens is your changes to the imports are ignored, so you have to adjust them by hand. The easiest way is to open IntelliJ and build the project, which will find all the errors.
+Alternatively, you can have Git automatically pick changes from `trino-first` on a conflict.  What typically happens is your changes to the imports are ignored, so you have to adjust them by hand. The easiest way is to open IntelliJ and build the project, which will find all the errors.
 
 ```
 git cherry-pick --strategy-option ours commit_id
@@ -188,7 +175,7 @@ After migrating each commit, build on the command line using Maven. Since there 
 
 Things that will cause problems:
 
-* `pom.xml` changes that add dependencies on `com.facebook.presto` artifacts
+* `pom.xml` changes that add dependencies on `io.prestosql` artifacts
 * Renamed or deleted files
 
 ### 7. Rebase the branch onto master
