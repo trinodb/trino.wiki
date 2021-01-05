@@ -114,7 +114,8 @@ Build the branch to verify that there are no existing problems. Since there are 
 Rebase onto `master`, as usual:
 
 ```
-git rebase master
+git fetch upstream master
+git rebase upstream/master
 ```
 
 Build the branch to verify that there are no existing problems.  Run the tests for any modules you changed to verify everything is still working. If you have an existing Pull Request for the branch, you can force push your branch, which will update the PR and re-run the CI tests.
@@ -200,7 +201,8 @@ Things that will cause problems:
 Rebase onto `master`, as usual:
 
 ```
-git rebase master
+git fetch upstream master
+git rebase upstream/master
 ```
 
 Build the branch to verify that there are no existing problems.  Run the tests to verify everything is still working.
