@@ -121,43 +121,53 @@ Build the branch to verify that there are no existing problems.  Run the tests f
 
 ## Rebase complex branch
 
-For large changes, with many commits, file renames, or import changes, rebasing the work one commit at a time will simplify the work.  Since each commit is moved one at a time,
-if there is a problem you simply backup one commit and try again.  This also allows you to pause the rebase work to do something else.
+For large changes, with many commits, file renames, or import changes, rebasing the work one commit at a time will simplify the work.  Since each commit is moved one at a time, if there is a problem, you simply back up one commit and try again.  This also allows you to pause the rebase work to do something else.
 
+If you have multiple branches to rebase, start with the simplest one first, in order to get a feel for the process.
 
-### 1. Rebase on last `io.prestosql` commit
+### 1. Backup your branch
+
+Very important, especially for complex changes. See instructions above.
+
+### 2. Rebase on last `io.prestosql` commit
 
 Rebase your existing branch on the last `io.prestosql` commit:
 ```
 git rebase prestosql-last
 ```
 
-Build the branch to verify that there are no existing problems.  You may want to run the tests to verify that everything is working before continuing.
+Build the branch to verify that there are no existing problems:
+```
+./mvnw clean install -DskipTests
+```
+You may want to run the tests for any modules you changed to verify that everything is working before continuing.
 
-### 2. Rename existing branch
+### 3. Rename existing branch
+
+Rename your `work` branch to `work-old`:
 
 ```
-git branch -m your_branch old_your_branch
+git branch --move work work-old
 ```
 
-### 3. Get list of commits to cherry pick
+### 4. Get list of commits to cherry pick
 
 Record the list of commits that need to be migrated:
 
 ```
-git log --oneline old_your_branch...prestosql-last
+git log --oneline work-old...prestosql-last
 ```
 
 Save list somewhere. Note that they are in reverse order, so you will need to cherry pick starting from the last one.
 
-### 4. Checkout a new branch
+### 5. Checkout a new branch
 
 Create a new empty branch for your commits.
 ```
-git checkout -b your_branch trino-first
+git checkout -b work-new trino-first
 ```
 
-### 5. Migrate commits to new branch one-at-a-time
+### 6. Migrate commits to new branch one-at-a-time
 
 We will move each commit one at a time to reduce conflicts. This will reduce conflicts and allows you to throw away and redo the rebase of a single commit, or stop in the middle of the process, if necessary.
 
@@ -174,7 +184,7 @@ git cherry-pick --strategy-option ours commit_id
 
 If you have deleted or renamed a file in the commit, the `cherry-pick` will stop with a conflict warning for these files.  Typically, this can simply resolved by use `git rm` to remove the deleted file, or the source of the file rename.
 
-After migrating each commit, build on the command line using Maven. Since there are only import changes, you should not need to run the tests:
+After migrating each commit, build on the command line using Maven. Since there are only import changes, you should not need to run any tests:
 
 ```
 ./mvnw clean install -DskipTests
