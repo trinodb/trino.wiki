@@ -49,65 +49,67 @@ upstream	git@github.com:trinodb/trino.git (push)
 
 ## Overview
 
-When Presto was moved from the `io.prestosql` Java package to the `io.trino` package, all files had to be moved, and all import statements updated.  When rebasing a change that was originally created against the `io.presto` package, the rebase will result in conflicts for all `import` declarations.  To simplify this process we recommend that you take a multi-step approach to rebasing your work.
+When Presto was moved from the `io.prestosql` Java package to the `io.trino` package, all files had to be moved, and all import statements updated. The modules were also organized into subdirectories. For example, `trino-main` is now in the `core` directory, and `trino-hive` is in the `plugin` directory.
 
-High level summary:
+When rebasing a change that was originally created against the `io.prestosql` package, the rebase will result in conflicts for all the `import` declarations.  To simplify this process, we recommend that you take a multi-step approach to rebasing your work.
 
-1. First, rebase the change onto the last commit using the `io.prestosql` package (before the repackaging). This eliminates any conflicts that may have occurred before the code was repackaged.
-2. Next, rebase the change onto the first commit using the `io.trino` package.  This ensures that conflicts are limited to only moved files and `import` changes.
-3. Finally, rebase the change onto the current master commit.
+### High level summary
+
+1. First, rebase the change onto the [last commit](https://github.com/trinodb/trino/releases/tag/prestosql-last) using the `io.prestosql` package (before the repackaging). This eliminates any conflicts that may have occurred before the code was repackaged.
+2. Next, rebase the change onto the [first commit](https://github.com/trinodb/trino/releases/tag/trino-first) using the `io.trino` package.  This ensures that conflicts are limited to only moved files and `import` changes.
+3. Finally, rebase the change onto the current `master` branch commit.
 
 ### Git Configuration
 
-Since Java package rename involved moving all the files, `git` will not detect cherry pick/rebase changes correctly by default.
+Since the Java package rename involved moving all the files, `git` will not detect cherry pick/rebase changes correctly by default.
 Configure `git` to detect file renames when many files are changed within single commit:
 ```
 git config merge.renameLimit 0
 ```
 
-Once all of your work is rebased to `io.trino`, you should unset this property, to improve merge speed:
+Once all of your work is rebased to `io.trino`, you may wish to unset this property:
 ```
 git config --unset merge.renameLimit
 ```
-
-### Backup your branch
-
-Always create a backup branch before starting this process.  That way if the rebase goes really wrong, or you type the wrong command you can always start over.
-
-Create a backup branch:
-```
-git branch your_branch_backup your_branch
-```
-This will create a branch named `your_branch_backup` containing your existing work.
-
 
 ## Rebase simple branch
 
 If you have a small change, or a change containing a single commit, we recommend you use the following simple three step approach.
 
-### 1. Rebase on last `io.prestosql` commit
+### 1. Backup your branch
+
+Always create a backup branch before starting this process. That way if the rebase goes really wrong, or you type the wrong command, you can start over.
+
+Checkout the `work` containing your existing work, then create a copy of it named `work-backup`:
+```
+git checkout work
+git branch --copy work work-backup
+```
+
+### 2. Rebase on last `io.prestosql` commit
 
 Rebase your existing branch on the last `io.prestosql` commit:
 ```
 git rebase prestosql-last
 ```
 
-Build the branch to verify that there are no existing problems.  You may want to run the tests to verify that everything is working before continuing.
-
-### 2. Rebase on first `io.trino` commit
-
-Rebase your existing branch on the first `io.trino` commit:
-```
-git rebase trino-first
-```
-
-Build the branch to verify that there are no existing problems. Since there are only import changes, you should not need to run the tests:
-
+Build the branch to verify that there are no existing problems:
 ```
 ./mvnw clean install -DskipTests
 ```
 
-### 3. Rebase the branch onto current master
+You may want to run the tests for any modules you changed to verify that everything is working before continuing.
+
+### 3. Rebase on first `io.trino` commit
+
+Rebase your existing branch named `work` on the first `io.trino` commit:
+```
+git rebase trino-first
+```
+
+Build the branch to verify that there are no existing problems. Since there are only import changes, you should not need to run any tests.
+
+### 4. Rebase the branch onto current `master`
 
 Rebase onto `master`, as usual:
 
@@ -115,8 +117,7 @@ Rebase onto `master`, as usual:
 git rebase master
 ```
 
-Build the branch to verify that there are no existing problems.  Run the tests to verify everything is still working.
-
+Build the branch to verify that there are no existing problems.  Run the tests for any modules you changed to verify everything is still working. If you have an existing Pull Request for the branch, you can force push your branch, which will update the PR and re-run the CI tests.
 
 ## Rebase complex branch
 
