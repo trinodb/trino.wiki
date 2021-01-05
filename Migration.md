@@ -8,11 +8,13 @@ Click the star button at the top of this page!
 In the settings tab (e.g., `https://github.com/YOUR_GITHUB_ID/presto/settings`) of your existing Presto fork, change the `Repository name` from `presto` to `trino` and click `Rename`.
 [[/images/ChangeRepositoryName.png|Change Repository Name]]
 
-### 2. Update `upstream` git remote URL
-In the existing clone of your git repository, you should have two remote repositories.  You can see remotes by running the following:
+### 2. Update Git remote URLs
+
+In the existing clone of your Git repository, you should have two remote repositories, one for your fork and one for the upstream.  You can see remotes by running the following:
 ```
 git remote -v
 ```
+
 ```
 origin	git@github.com:YOUR_GITHUB_ID/presto.git (fetch)
 origin	git@github.com:YOUR_GITHUB_ID/presto.git (push)
@@ -20,21 +22,25 @@ upstream	git@github.com:prestosql/presto.git (fetch)
 upstream	git@github.com:prestosql/presto.git (push)
 ```
 
-The first is normally named `origin` and tracks your fork of Presto.  The second is normally named `upstream` and tracks the master Presto repository.  If you do not have an `upstream` remote, skip this section.
+The first is normally named `origin` and tracks your fork of Trino.  The second is normally named `upstream` and tracks the master Trino repository.
 
-To update the URL for the master Presto repository run the following:
+To update the URL for your fork of the Trino repository, run the following:
 ```
-git remote set-url upstream git@github.trinodb/trino.git
+git remote set-url origin git@github.com:YOUR_GITHUB_ID/trino.git
 ```
 
-Finally, verify the URL was successfully changed from `prestosql` to `trino`:
+To update the URL for the master Trino repository, run the following:
+```
+git remote set-url upstream git@github.com:trinodb/trino.git
+```
+
+Finally, verify the URL was successfully changed from `prestosql` to `trino`, that `origin` points to your GitHub user ID, and that `upstream` points to `trinodb`:
 ```
 git remote -v
 ```
 ```
-git remote -v
-origin	git@github.com:YOUR_GITHUB_ID/presto.git (fetch)
-origin	git@github.com:YOUR_GITHUB_ID/presto.git (push)
+origin	git@github.com:YOUR_GITHUB_ID/trino.git (fetch)
+origin	git@github.com:YOUR_GITHUB_ID/trino.git (push)
 upstream	git@github.com:trinodb/trino.git (fetch)
 upstream	git@github.com:trinodb/trino.git (push)
 ```
