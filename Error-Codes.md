@@ -23,6 +23,7 @@ Additionally, the range `0x7F00` to `0x7FFF` is reserved for private connectors.
 <tr><td>Local File</td><td><tt>0x0501</tt></td></tr>
 <tr><td>Elasticsearch</td><td><tt>0x0503</tt></td></tr>
 <tr><td>Iceberg</td><td><tt>0x0504</tt></td></tr>
+<tr><td>Pinot</td><td><tt>0x0505</tt></td></tr>
 <tr><td>Google Sheets</td><td><tt>0x0508</tt></td></tr>
 <tr><td>BigQuery</td><td><tt>0x0509</tt></td></tr>
 </table>
