@@ -25,10 +25,10 @@
 
 The top level JSON document returned is `QueryResults`. You can find the structure of this and related documents here:
 
-* [QueryResults](https://github.com/prestosql/presto/blob/master/presto-client/src/main/java/io/prestosql/client/QueryResults.java)
-* [StatementStats](https://github.com/prestosql/presto/blob/master/presto-client/src/main/java/io/prestosql/client/StatementStats.java)
-* [StageStats](https://github.com/prestosql/presto/blob/master/presto-client/src/main/java/io/prestosql/client/StageStats.java)
-* [QueryError](https://github.com/prestosql/presto/blob/master/presto-client/src/main/java/io/prestosql/client/QueryError.java)
-* [ErrorLocation](https://github.com/prestosql/presto/blob/master/presto-client/src/main/java/io/prestosql/client/ErrorLocation.java)
-* [FailureInfo](https://github.com/prestosql/presto/blob/master/presto-client/src/main/java/io/prestosql/client/FailureInfo.java)
-* [PrestoHeaders](https://github.com/prestosql/presto/blob/master/presto-client/src/main/java/io/prestosql/client/PrestoHeaders.java)
+* [QueryResults](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/QueryResults.java)
+* [StatementStats](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/StatementStats.java)
+* [StageStats](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/StageStats.java)
+* [QueryError](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/QueryError.java)
+* [ErrorLocation](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/ErrorLocation.java)
+* [FailureInfo](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/FailureInfo.java)
+* [PrestoHeaders](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/PrestoHeaders.java)
