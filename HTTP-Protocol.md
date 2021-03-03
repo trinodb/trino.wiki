@@ -31,4 +31,4 @@ The top level JSON document returned is `QueryResults`. You can find the structu
 * [QueryError](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/QueryError.java)
 * [ErrorLocation](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/ErrorLocation.java)
 * [FailureInfo](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/FailureInfo.java)
-* [PrestoHeaders](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/PrestoHeaders.java)
+* [ProtocolHeaders](https://github.com/trinodb/trino/tree/master/client/trino-client/src/main/java/io/trino/client/ProtocolHeaders.java)
