@@ -1,5 +1,5 @@
 * Make a `POST` to `/v1/statement` with the query
-* The `POST` will require the header `X-Presto-User` (generally populated with username)
+* The `POST` will require the header `X-Trino-User` (generally populated with username)
 * You get back a JSON document that might contain a `nextUri` link
 * The document will contain `columns` if available
 * The document will contain `data` if available
@@ -13,12 +13,12 @@
 * The document format is exactly the same for the POST response and the `nextUri` link response -- you might get `data` immediately as a response to the `POST`, or it might take many requests for a longer query
 * `SET SESSION` statements 
    * Will return an `updateType` (top-level key of the returned JSON) of "SET SESSION", and a single "true" in the data list
-   * Will return the key-value pair in the header `X-Presto-Set-Session` in the format `key=value`
+   * Will return the key-value pair in the header `X-Trino-Set-Session` in the format `key=value`
    * The `updateType` and header may exist in the first response, or a subsequent response from a `nextUri`
-* Statements submitted following `SET SESSION` statements should include any key-value pairs (returned by the servers `X-Presto-Set-Session`) in the header `X-Presto-Session`. Multiple pairs can be comma-separated and included in a single header.
+* Statements submitted following `SET SESSION` statements should include any key-value pairs (returned by the servers `X-Trino-Set-Session`) in the header `X-Trino-Session`. Multiple pairs can be comma-separated and included in a single header.
 * `RESET SESSION` statements
     * Will return an `updateType` (top-level key of the returned JSON) of "RESET SESSION", and a single "true" in the data list
-   * Will return the session key in the header `X-Presto-Clear-Session`
+   * Will return the session key in the header `X-Trino-Clear-Session`
    * The `updateType` and header may exist in the first response, or a subsequent response from a `nextUri`
 * Statements submitted following `RESET SESSION` statements should no longer include any key-value pairs previously added by SET SESSION statements.
 * Cancel a running query with a `DELETE` to `/v1/query/<query-id>`
