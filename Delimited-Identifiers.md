@@ -134,6 +134,31 @@ The syntax tree contains an `Identifier("some_table", NON-DELIMITED)` for the ta
 `connectorMetadata.canonicalize("some_table", false)` to obtain `SOME_TABLE` in the case of a SQL-compliant connector. This
 name is then used to fetch table metadata via `connectorMetadata.getTableHandle()`.
 
+Other principles:
+* All names returned by connectors (via INFORMATION_SCHEMA tables, table and column metadata, etc), are considered already canonicalized per to connector rules.
+* The approach does not require changing existing APIs. Any connector APIs that take names continue to use strings, but the values that are passed in are pre-canonicalize using the API. In a way, the canonicalization API is equivalent to modifying all the existing APIs to take identifier-like objects. The only difference is whether the connector has flexibility to pick different canonicalization rules for each API call
+
+### Use cases 
+
+* Resolving a table name
+    * SQL identifier is canonicalized via connector.canonicalize()
+    * Canonicalized name is used to do a lookup against connector
+
+* Resolving a column name
+    * Column name from SQL query is canonicalized via connector.canonicalize()
+    * Lookup is performed against table metadata
+    * Question: how do we evolve the analyzer to do this?
+
+* Resolving a ROW field
+
+* Resolving a user or role
+
+* Resolving a type
+
+* SHOW CREATE ...
+
+* INFORMATION_SCHEMA tables
+
 ## (in progress)
 
 * How does normalization play into column and row field resolution? (tentatively: they are matched in the engine using standard SQL rules)
