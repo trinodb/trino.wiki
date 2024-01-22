@@ -1,0 +1,26 @@
+The Trino project organizes regular meetings with contributors to improve collaboration with maintainers and among contributors. This space acts is used to plan upcoming meetings and provide meeting minutes after the event.
+
+# General information
+
+* Trino Contributor Congregations are in-person meetings. 
+* Trino Contributor Calls are virtual events. 
+* Anyone can attend. 
+* Attendees can request invites from the Trino dev rel team (Manfred Moser, Cole Bowden, Brian Olsen) on slack. 
+* Events are announced on [slack](https://trino.io/slack), [LinkedIn](https://www.linkedin.com/company/18987599/admin/feed/posts/), and added to the [Trino events calendar](https://trino.io/community#events).
+* Topics can be suggested prior to the event by updating this page or during the meeting
+
+# Trino Contributor Call, 1 Feb 2024
+
+## Topics
+
+* Upgrade to Java 21 with Trino 436
+* Test improvements initiative and testing developer guide
+* Trino Gateway progress update
+
+## Attendees
+
+## Notes and action items
+
+
+# Prior events
+Prior events include various call and the first Trino Contributor Congregation at Trino Summit 2022.
