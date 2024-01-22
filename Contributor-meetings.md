@@ -12,6 +12,8 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 1 Feb 2024
 
+9am PST
+
 **Topics**
 
 * Upgrade to Java 21 with Trino 436
