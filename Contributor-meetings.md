@@ -6,9 +6,9 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Trino Contributor Calls are virtual events. 
 * Anyone can attend. 
 * Attendees can request invites from the Trino dev rel team (Manfred Moser, Cole Bowden, Brian Olsen) on slack. 
-* Attendees can also just join on the day, connections details will be announced just prior to the event on slack
+* Attendees can also just join on the day, connections details will be announced just prior to the event on slack.
 * Event dates are announced on [slack](https://trino.io/slack), [LinkedIn](https://www.linkedin.com/company/18987599/admin/feed/posts/), and added to the [Trino events calendar](https://trino.io/community#events).
-* Topics can be suggested prior to the event by updating this page or during the meeting
+* Topics can be suggested prior to the event by updating this page or during the meeting.
 
 # Trino Contributor Call, 1 Feb 2024
 
