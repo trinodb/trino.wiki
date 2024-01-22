@@ -11,15 +11,15 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 1 Feb 2024
 
-## Topics
+**Topics**
 
 * Upgrade to Java 21 with Trino 436
 * Test improvements initiative and testing developer guide
 * Trino Gateway progress update
 
-## Attendees
+**Attendees**
 
-## Notes and action items
+**Notes and action items**
 
 
 # Prior events
