@@ -19,6 +19,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Upgrade to Java 21 with Trino 436
 * Test improvements initiative and [developer guide for testing](https://github.com/trinodb/trino/pull/19854)
 * Trino Gateway progress update
+* Trino Kubernetes Operator
 
 **Attendees**
 
