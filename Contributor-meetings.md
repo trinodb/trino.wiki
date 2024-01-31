@@ -20,8 +20,12 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Test improvements initiative and [developer guide for testing](https://github.com/trinodb/trino/pull/19854)
 * Trino Gateway progress update
 * Trino Kubernetes Operator
+* Default precision switch to 6 https://github.com/trinodb/trino/pull/20290
+* Parallel data transfer (aka V2 protocol) between clients and coordinator (+workers) in JDBC/CLI/other client interfaces.
+* Parquet column encryption support
 
 **Attendees**
+
 
 **Notes and action items**
 
