@@ -27,6 +27,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Attendees**
 
+[martint](https://github.com/martint), [electrum](https://github.com/electrum), [dain](https://github.com/dain), [mosabua](https://github.com/mosabua), [sajjoseph](https://github.com/sajjoseph), [rice668](https://github.com/rice668), alok, [i-93](https://github.com/i-93), [colebow](https://github.com/colebow), [jkylling](https://github.com/jkylling), [amoghmargoor](https://github.com/amoghmargoor), [marton-bod](https://github.com/marton-bod), [vgankidi](https://github.com/vgankidi), [osscm](https://github.com/osscm)
 
 **Notes and action items**
 
