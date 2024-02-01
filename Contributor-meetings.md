@@ -23,6 +23,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Default precision switch to 6 https://github.com/trinodb/trino/pull/20290
 * Parallel data transfer (aka V2 protocol) between clients and coordinator (+workers) in JDBC/CLI/other client interfaces.
 * Parquet column encryption support
+* [#18384 Rewrite partial top-n node to LimitNode or LastNNode](https://github.com/trinodb/trino/pull/18384)
 
 **Attendees**
 
