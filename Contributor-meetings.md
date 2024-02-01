@@ -20,7 +20,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Test improvements initiative and [developer guide for testing](https://github.com/trinodb/trino/pull/19854)
 * Trino Gateway progress update
 * Trino Kubernetes Operator
-* Default precision switch to 6 https://github.com/trinodb/trino/pull/20290
+* Default time precision switch to 6 https://github.com/trinodb/trino/pull/20290
 * Parallel data transfer (aka V2 protocol) between clients and coordinator (+workers) in JDBC/CLI/other client interfaces.
 * Parquet column encryption support
 * [#18384 Rewrite partial top-n node to LimitNode or LastNNode](https://github.com/trinodb/trino/pull/18384)
@@ -31,6 +31,55 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Notes and action items**
 
+* Update on Java 21 provided, all done, no negative feedback from community
+* Test improvements initiative and [developer guide for testing](https://github.com/trinodb/trino/pull/19854) is in progress and living document for further improvements
+* Trino Gateway completed release 5, lots more improvements and progress ongoing, dev sync every second Wednesday, release 6 coming soon
+* Trino Kubernetes operator - mosabua to start conversation to move forward similar to Trino Gateway subproject, looking for initial code contributions and then ongoing support and maintenance
+* Default time precision change to 6
+  * PR https://github.com/trinodb/trino/pull/20290
+  * amoghmargoor will link to github issue
+  * mosabua to update to roadmap issue and add tasks with martint and others
+  * feature will need a switch since this will be NOT be backwards compatible
+  * lots of impact on connectors, functions, and so on
+  * testing need will be significant
+* Client protocol
+  * no active work going on according to dain
+  * parallel transfer to clients probably best to use object storage filesystem as proxy, parallel write by trino, parallel read by client
+  * mostly aimed at python and related workloads
+  * streaming in parallel from memory is not restartable
+  * lots of discussion about Arrow/ADBC, not suitable as protocol for Trino since has limited scope below what Trino offers in terms of data types and such, also tightly tied to Spark only, very limited interoperability, security issues
+  * in the long run Trino might end up with arrow support for import/export or so, only for interoperability due to problems of Arrow, 
+  * Arrow not suitable for native use in Trino
+* Separate aspect is trino to trino cluster communication
+  * jdbc just a current approach
+  * potential to create separate protocol for trino to trino
+  * communication in cluster is implementation details, arrow not suitable at all, no benefits
+* Parquet column encryption
+  * in progress with amoghmargoor, 
+  * blocked by hadoop dependency, 
+  * trino filesystem no longer uses hadoop deps
+  * amoghmargoor will reimplement in collab with electrum
+* Alluxio caching
+  * PR for Delta Lake from jkylling is ready for merge
+  * PR for docs in progress with mosabua
+  * Iceberg and Hive support coming in quick follow up PRs
+  * Rubix removal PR is ready as well
+  * Potential for everything to land together in 439
+  * mosabua to follow up on coordination 
+* Iceberg agg pushdown
+  * osscm working with findepi on multiple PRs
+  * including work in Iceberg project, and ideas for future PRs
+  * electrum to help
+* Secondary index and aggregate index, Iceberg
+  * osscm working with Iceberg and Trino community
+  * rice668 working on another(?) implementation
+  * mosabua to connect and start thread with electrum and findepi
+* Rewrite partial top-n node to LimitNode or LastNNode
+  * PR from rice668
+  * Assumption of all files being sorted and having correct ordering might be problematic
+  * martint to chime in with input and potential ideas, https://github.com/trinodb/trino/pull/18384 
+  * mosabua to help coordinate meeting / sync
 
 # Prior events
-Prior events include various call and the first Trino Contributor Congregation at Trino Summit 2022.
+
+Prior events include various calls and the first Trino Contributor Congregation at Trino Summit 2022.
