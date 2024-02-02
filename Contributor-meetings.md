@@ -59,6 +59,7 @@ The Trino project organizes regular meetings with contributors to improve collab
   * blocked by hadoop dependency, 
   * trino filesystem no longer uses hadoop deps
   * amoghmargoor will reimplement in collab with electrum
+  * mosabua followed up - details at https://github.com/trinodb/trino/pull/20069
 * Alluxio caching
   * PR for Delta Lake from jkylling is ready for merge
   * PR for docs in progress with mosabua
