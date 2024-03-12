@@ -19,6 +19,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Topics, notes and action items**
 
 * Request for speaker submissions for Trino Fest
+* Trino Contributor Congregation after Trino Fest in person in Boston
 * Discuss plans to move to Java 22
 * Update on file system lead and related work
 * Call for reviewers, contributors, and maintainers
