@@ -12,7 +12,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 21 Mar 2024
 
-9am PST
+9am PST, contact Manfred Moser for invite or use https://starburstdata.zoom.us/j/97118763478?pwd=UU9KRmF6NmpXa0dWTUlXM282WEV1UT09
 
 **Attendees**
 
