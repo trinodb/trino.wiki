@@ -22,6 +22,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Trino Contributor Congregation after Trino Fest in person in Boston
 * Discuss plans to move to Java 22
 * Update on file system lead and related work
+* Merged separation of IR and AST
 * Call for reviewers, contributors, and maintainers
 
 # Trino Contributor Call, 1 Feb 2024
