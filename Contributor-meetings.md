@@ -24,6 +24,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Update on file system lead and related work
 * Merged separation of IR and AST
 * Call for reviewers, contributors, and maintainers
+* Iceberg Aggregate Pushdown
 
 # Trino Contributor Call, 1 Feb 2024
 
