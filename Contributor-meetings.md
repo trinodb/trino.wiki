@@ -23,6 +23,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Discuss plans to move to Java 22
 * Update on file system lead and related work
 * Merged separation of IR and AST
+* Discuss OkHTTP related regression - https://github.com/trinodb/trino/issues/21026
 * Call for reviewers, contributors, and maintainers
 * Iceberg Aggregate Pushdown
 
