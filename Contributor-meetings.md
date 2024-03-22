@@ -16,7 +16,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Attendees**
 
-[martint](https://github.com/martint), [electrum](https://github.com/electrum), [dain](https://github.com/dain), [mosabua](https://github.com/mosabua), [sajjoseph](https://github.com/sajjoseph), [jkylling](https://github.com/jkylling), [amoghmargoor](https://github.com/amoghmargoor), [marton-bod](https://github.com/marton-bod), [vgankidi](https://github.com/vgankidi), [osscm](https://github.com/osscm), [wendigo](https://github.com/wendigo), [monimiller](https://github.com/monimiller), [oneonestar](https://github.com/oneonestar), [oneonestar](https://github.com/oneonestar), [alprusty](https://github.com/alprusty), [nineinchnick](https://github.com/nineinchnick), [Praveen2112](https://github.com/Praveen2112), xingyuanlin, brian munz,  yathi, manoj narayanan, kasun indrasiri and others
+[martint](https://github.com/martint), [electrum](https://github.com/electrum), [dain](https://github.com/dain), [mosabua](https://github.com/mosabua), [sajjoseph](https://github.com/sajjoseph), [jkylling](https://github.com/jkylling), [amoghmargoor](https://github.com/amoghmargoor), [marton-bod](https://github.com/marton-bod), [vgankidi](https://github.com/vgankidi), [osscm](https://github.com/osscm), [wendigo](https://github.com/wendigo), [monimiller](https://github.com/monimiller), [oneonestar](https://github.com/oneonestar), [oneonestar](https://github.com/oneonestar), [alprusty](https://github.com/alprusty), [nineinchnick](https://github.com/nineinchnick), [Praveen2112](https://github.com/Praveen2112), [brianwmunz](https://github.com/brianwmunz), xingyuanlin, yathi, manoj narayanan, kasun indrasiri and others
 
 **Topics, notes and action items**
 
@@ -24,12 +24,56 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Trino Contributor Congregation after Trino Fest in person in Boston - call out to contact mosabua about attedance
 * Discuss plans to move to Java 22, explained by mosabua, wendigo, martint, dain:
   * https://trino.io/blog/2024/03/13/java-22
-  * 
-* Update on file system lead and related work
-* Merged separation of IR and AST
-* Discuss OkHTTP related regression - https://github.com/trinodb/trino/issues/21026
-* Call for reviewers, contributors, and maintainers
-* Iceberg Aggregate Pushdown
+  * https://github.com/trinodb/trino/issues/20980
+  * Build and runtime already work with Java 22
+  * One of next release will ship docker container with Java 22
+  * A few releases later we will switch to Java 22 as requirement, looking for feedback and testers
+  * going to include native code via aircompressor using foreign function support
+  * Java 22 should reduce locking problems from gzip
+  * JDBC driver and CLI will continue to stay with Java 8
+  * various other code base segments will see new language and library feature adoption
+  * V2 protocol might see adoption of new language and library features
+  * preview features will only be adopted if we see significant benefits
+  * we will also adopt Java 23, 24, 25 and so on soon after they are released
+* Update on file system lead and related work - update from electrum
+  * removal of Hadoop/Hive library usage completed in new native file system support, massive project and refactor
+  * new FileSystemAPI is well designed, simple, clean, tested, no unneeded complexity
+  * electrum acts as lead 
+  * not all legacy features moved
+  * looking for feedback from testing
+  * docs will be updated more by mosabua
+  * see https://trino.io/docs/current/object-storage.html
+  * old hdfs code will only be for HDFS, other object storage usage will use new
+  * currently planning to have all system disabled by default and require manual activation, looking for feedback on that behavior
+  * s3 security mapping and other improvements in progress or based on input
+* OpenTelemetry
+  * proven to be VERY useful
+  * great TCB episode, https://trino.io/episodes/57
+  * looking for practical experience and PRs to add in other important places
+* Merged separation of IR and AST - discussed by martint
+  * separation of IR (internal representation) and AST (abstract syntax tree)
+  * massive internal refactor
+  * fixed many latent, dormant bugs
+  * brings numerous performance improvements
+  * great code simplification and improvement
+  * separated as of 442 release, after series of very large PR, 
+  * more cleanup work still ongoing, opportunity for future changes on IR, brings performance improvement, 
+  * avoids lots of duplicate transforms, 
+  * also removes internal caching needs, 
+  * still a month or two of work ongoing, looking for feedback after that in terms of people working on separate forks and so on
+* Discuss OkHTTP related regression around redirect - mosabua, electrum and wendigo
+  * https://github.com/trinodb/trino/issues/21026 
+  * Brought issue in Trino Gateway sync
+  * Two separate fixes now available
+  * electrum and mosabua to follow up and sync and help with review and decision making, 
+  * redirect with auth can be considered a security risk, might want to restore old behavior, 
+  * might also have to go through clients and update them if possible, needs to potentially be made explicit, 
+  * also chat about http client in jdbc driver and other clients,
+  * jetty client is too heavy, jdbc driver should probably use jvm http client
+* Iceberg Aggregate Pushdown - mosabua and osscm will lead discussion to establish approach and then drive into more features and other connectors
+* Call for reviewers, contributors, and maintainers - from mosabua, contact for guidance
+* mosabua to plan next call in a few weeks
+* next call will be recorded and available on youtube channel
 
 # Trino Contributor Call, 1 Feb 2024
 
