@@ -20,9 +20,11 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics, notes and action items**
 
-* Request for speaker submissions for Trino Fest
-* Trino Contributor Congregation after Trino Fest in person in Boston
-* Discuss plans to move to Java 22
+* Request for speaker submissions for Trino Fest - call out by mosabua
+* Trino Contributor Congregation after Trino Fest in person in Boston - call out to contact mosabua about attedance
+* Discuss plans to move to Java 22, explained by mosabua, wendigo, martint, dain:
+  * https://trino.io/blog/2024/03/13/java-22
+  * 
 * Update on file system lead and related work
 * Merged separation of IR and AST
 * Discuss OkHTTP related regression - https://github.com/trinodb/trino/issues/21026
