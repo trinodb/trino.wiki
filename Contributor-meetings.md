@@ -2,13 +2,26 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # General information
 
-* Trino Contributor Congregations are in-person meetings. 
-* Trino Contributor Calls are virtual events. 
+* Trino Contributor Congregations are in-person meetings, typically run the day after Trino Fest or Trino Summit.
+* Trino Contributor Calls are virtual events, typically scheduled for every third Thursday of the month.
 * Anyone can attend. 
-* Attendees can request invites from the Trino dev rel team (Manfred Moser, Cole Bowden, Brian Olsen) on slack. 
-* Attendees can also just join on the day, connections details will be announced just prior to the event on slack.
+* Attendees can request invites from the Trino dev rel team (Manfred Moser (@mosabua), Cole Bowden (@colebow), Brian Olsen (@bitsondatadev)) on slack. 
+* Attendees can also just join on the day, connections details are announced just prior to the event on slack or on this page.
 * Event dates are announced on [slack](https://trino.io/slack), [LinkedIn](https://www.linkedin.com/company/18987599/admin/feed/posts/), and added to the [Trino events calendar](https://trino.io/community#events).
 * Topics can be suggested prior to the event by updating this page or during the meeting.
+* Video recordings are posted on a dedicated youtube playlist starting with the April 2024 call.
+* Meeting notes and other details are captured on this page. 
+
+# Trino Contributor Call, 18 Apr 2024
+
+9am PST, contact Manfred Moser for invite or use https://starburstdata.zoom.us/j/97118763478?pwd=UU9KRmF6NmpXa0dWTUlXM282WEV1UT09
+
+**Attendees**
+
+
+**Topics, notes and action items**
+
+* Java 22 usage status
 
 # Trino Contributor Call, 21 Mar 2024
 
@@ -73,7 +86,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Iceberg Aggregate Pushdown - mosabua and osscm will lead discussion to establish approach and then drive into more features and other connectors
 * Call for reviewers, contributors, and maintainers - from mosabua, contact for guidance
 * mosabua to plan next call in a few weeks
-* next call will be recorded and available on youtube channel
+* Next call will be recorded and available on youtube channel
 
 # Trino Contributor Call, 1 Feb 2024
 
