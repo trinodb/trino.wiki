@@ -22,6 +22,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Topics, notes and action items**
 
 * Java 22 usage status
+* Call for Phoenix users, potential contributors to connector, or removal of connector
 
 # Trino Contributor Call, 21 Mar 2024
 
