@@ -22,7 +22,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Topics, notes and action items**
 
 * Java 22 usage status
-* Discuss Phoenix connector usage, help with updates, potential removal
+* Discuss Phoenix connector usage, help with updates, potential removal or partial removal, also see https://github.com/trinodb/trino/pull/20739
 
 # Trino Contributor Call, 21 Mar 2024
 
