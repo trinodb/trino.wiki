@@ -12,6 +12,10 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Video recordings are posted on a dedicated youtube playlist starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
+# Trino Contributor Congregation, 14 June 2024
+
+In person event in Boston following Trino Fest. Contact Manfred Moser for invite and registration info.
+
 # Trino Contributor Call, 18 Apr 2024
 
 9am PST, contact Manfred Moser for invite or use https://starburstdata.zoom.us/j/97118763478?pwd=UU9KRmF6NmpXa0dWTUlXM282WEV1UT09
