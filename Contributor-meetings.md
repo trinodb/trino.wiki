@@ -18,7 +18,7 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 
 **Topics, notes and action items**
 
-* Iceberg aggregation pushdown presented and discussed by @osscm
+* Iceberg aggregation pushdown presented and discussed by [osscm](https://github.com/osscm)
 
 
 # Trino Contributor Call, 18 Apr 2024
@@ -33,7 +33,7 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 * Java 22 usage status
 * Discuss Phoenix connector usage, help with updates, potential removal or partial removal, also see https://github.com/trinodb/trino/pull/20739
 * Incremental refresh materialized views ([#18673](https://github.com/trinodb/trino/issues/18673), [#20959](https://github.com/trinodb/trino/pull/20959))
-* Discuss approach to implement lateral column alias support, topic raised by @kmurra
+* Discuss approach to implement lateral column alias support, topic raised by [kmurra](https://github.com/kmurra)
 
 # Trino Contributor Call, 21 Mar 2024
 
