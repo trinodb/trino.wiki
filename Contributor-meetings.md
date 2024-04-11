@@ -16,6 +16,8 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 In person only event in Boston following Trino Fest. Contact Manfred Moser for invite and registration info.
 
+**Topics, notes and action items**
+
 * Iceberg aggregation pushdown presented and discussed by @osscm
 
 
