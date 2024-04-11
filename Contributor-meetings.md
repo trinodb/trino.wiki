@@ -14,7 +14,10 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Congregation, 14 June 2024
 
-In person event in Boston following Trino Fest. Contact Manfred Moser for invite and registration info.
+In person only event in Boston following Trino Fest. Contact Manfred Moser for invite and registration info.
+
+* Iceberg aggregation pushdown presented and discussed by @osscm
+
 
 # Trino Contributor Call, 18 Apr 2024
 
@@ -27,7 +30,8 @@ In person event in Boston following Trino Fest. Contact Manfred Moser for invite
 
 * Java 22 usage status
 * Discuss Phoenix connector usage, help with updates, potential removal or partial removal, also see https://github.com/trinodb/trino/pull/20739
-* Incremental refresh materialized views ([#18673](https://github.com/trinodb/trino/issues/18673), [#20959](https://github.com/trinodb/trino/pull/20959) )
+* Incremental refresh materialized views ([#18673](https://github.com/trinodb/trino/issues/18673), [#20959](https://github.com/trinodb/trino/pull/20959))
+* Discuss approach to implement lateral column alias support, topic raised by @kmurra
 
 # Trino Contributor Call, 21 Mar 2024
 
