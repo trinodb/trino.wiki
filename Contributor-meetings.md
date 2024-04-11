@@ -19,7 +19,7 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 **Topics, notes and action items**
 
 * Iceberg aggregation pushdown presented and discussed by [osscm](https://github.com/osscm)
-
+* Incremental refresh on materialized views in Iceberg and beyond [osscm](https://github.com/osscm)
 
 # Trino Contributor Call, 18 Apr 2024
 
