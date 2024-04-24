@@ -24,14 +24,20 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 
 # Trino Contributor Call, 24 Apr 2024
 
-10am PST, contact Manfred Moser for invite or use https://starburstdata.zoom.us/j/97118763478?pwd=UU9KRmF6NmpXa0dWTUlXM282WEV1UT09
-
 **Attendees**
 
+[martint](https://github.com/martint), [mosabua](https://github.com/mosabua), [sajjoseph](https://github.com/sajjoseph),  [wendigo](https://github.com/wendigo), [nineinchnick](https://github.com/nineinchnick), [brianwmunz](https://github.com/brianwmunz), [bitsondatadev](https://github.com/bitsondatadev), [xkrogen](https://github.com/xkrogen), [virajjasani](https://github.com/virajjasani), [stoty](https://github.com/stoty)
 
 **Topics, notes and action items**
 
-* Java 22 usage status
+[Video recording with time stamps on YouTube](https://youtu.be/k_6A0eOUv10)
+
+* Status of upgrade to required Java 22
+   * Trino works with Java 22
+   * Trino 444 uses Java 22 in docker container
+   * Requirement for Java 22 in general to follow in 446, 447, or 448
+   * Java 23 also used in testing
+   * No issues reports so far
 * Discuss Phoenix connector usage, help with updates, potential removal or partial removal, also see https://github.com/trinodb/trino/pull/20739
 * Incremental refresh materialized views ([#18673](https://github.com/trinodb/trino/issues/18673), [#20959](https://github.com/trinodb/trino/pull/20959))
 * Discuss approach to implement lateral column alias support, topic raised by [kmurra](https://github.com/kmurra)
@@ -42,7 +48,7 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 
 **Attendees**
 
-[martint](https://github.com/martint), [electrum](https://github.com/electrum), [dain](https://github.com/dain), [mosabua](https://github.com/mosabua), [sajjoseph](https://github.com/sajjoseph), [jkylling](https://github.com/jkylling), [amoghmargoor](https://github.com/amoghmargoor), [marton-bod](https://github.com/marton-bod), [vgankidi](https://github.com/vgankidi), [osscm](https://github.com/osscm), [wendigo](https://github.com/wendigo), [monimiller](https://github.com/monimiller), [oneonestar](https://github.com/oneonestar), [oneonestar](https://github.com/oneonestar), [alprusty](https://github.com/alprusty), [nineinchnick](https://github.com/nineinchnick), [Praveen2112](https://github.com/Praveen2112), [brianwmunz](https://github.com/brianwmunz), xingyuanlin, yathi, manoj narayanan, kasun indrasiri and others
+[martint](https://github.com/martint), [electrum](https://github.com/electrum), [dain](https://github.com/dain), [mosabua](https://github.com/mosabua), [sajjoseph](https://github.com/sajjoseph), [jkylling](https://github.com/jkylling), [amoghmargoor](https://github.com/amoghmargoor), [marton-bod](https://github.com/marton-bod), [vgankidi](https://github.com/vgankidi), [osscm](https://github.com/osscm), [wendigo](https://github.com/wendigo), [monimiller](https://github.com/monimiller), [oneonestar](https://github.com/oneonestar), [alprusty](https://github.com/alprusty), [nineinchnick](https://github.com/nineinchnick), [Praveen2112](https://github.com/Praveen2112), [brianwmunz](https://github.com/brianwmunz), xingyuanlin, yathi, manoj narayanan, kasun indrasiri and others
 
 **Topics, notes and action items**
 
