@@ -26,7 +26,7 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 
 **Attendees**
 
-[martint](https://github.com/martint), [mosabua](https://github.com/mosabua), [sajjoseph](https://github.com/sajjoseph),  [wendigo](https://github.com/wendigo), [nineinchnick](https://github.com/nineinchnick), [brianwmunz](https://github.com/brianwmunz), [bitsondatadev](https://github.com/bitsondatadev), [xkrogen](https://github.com/xkrogen), [virajjasani](https://github.com/virajjasani), [stoty](https://github.com/stoty)
+[martint](https://github.com/martint), [mosabua](https://github.com/mosabua), [sajjoseph](https://github.com/sajjoseph),  [wendigo](https://github.com/wendigo), [nineinchnick](https://github.com/nineinchnick), [brianwmunz](https://github.com/brianwmunz), [bitsondatadev](https://github.com/bitsondatadev), [xkrogen](https://github.com/xkrogen), [virajjasani](https://github.com/virajjasani), [stoty](https://github.com/stoty), [kmurra](https://github.com/kmurra)
 
 **Topics, notes and action items**
 
@@ -38,9 +38,27 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
    * Requirement for Java 22 in general to follow in 446, 447, or 448
    * Java 23 also used in testing
    * No issues reports so far
-* Discuss Phoenix connector usage, help with updates, potential removal or partial removal, also see https://github.com/trinodb/trino/pull/20739
+* Discuss Phoenix connector usage
+   * Security issue cause Trino project to contemplate removal
+   * martint, mosabua and bitsondatadev discuss options about deprecating, reducing impact or removing connector
+   * wendigo explain current and past approaches and issues, looking for help
+   * stoty and virajjasani explain options and offer to help
+   * see https://github.com/trinodb/trino/pull/20739 and others
+   * mosabua to follow up on how to proceed with wendigo and martint
+   * we are looking for people to help and people who use the connector
+   * reasonable for connector to require phoenix 5.2.0 and explicitly declare and manage dependencies for newer hadoop, phoenix and hbase
 * Incremental refresh materialized views ([#18673](https://github.com/trinodb/trino/issues/18673), [#20959](https://github.com/trinodb/trino/pull/20959))
-* Discuss approach to implement lateral column alias support, topic raised by [kmurra](https://github.com/kmurra)
+  * mosabua explains that work is ongoing but nothing is there to report
+* Lateral column alias support
+   * kmurra explains proposal and discusses with martint
+   * various complications such as shadowing aliases, usage in aggregation and window functions, and more
+   * kmurra will file issue with research on how it works on other engines and more
+   * kmurra to reach out to SQL spec workgroup
+   * martint will help with input and eventually review of PR for planner and parser
+* Trino REST API improvement
+  * sajjoseph explains nextURI data in HTTP header values for usage with blue/green deployment and more behind load balancer or Trino Gateway
+  * he will file issue to discuss more and probably send a PR 
+  * same for some performance improvements
 
 # Trino Contributor Call, 21 Mar 2024
 
