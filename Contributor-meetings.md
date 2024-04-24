@@ -9,7 +9,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Attendees can also just join on the day, connections details are announced just prior to the event on slack or on this page.
 * Event dates are announced on [slack](https://trino.io/slack), [LinkedIn](https://www.linkedin.com/company/18987599/admin/feed/posts/), and added to the [Trino events calendar](https://trino.io/community#events).
 * Topics can be suggested prior to the event by updating this page or during the meeting.
-* Video recordings are posted on a dedicated youtube playlist starting with the April 2024 call.
+* [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
 # Trino Contributor Congregation, 14 June 2024
@@ -30,7 +30,7 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 
 **Topics, notes and action items**
 
-[Video recording with time stamps on YouTube](https://youtu.be/k_6A0eOUv10)
+[📹 Video recording with time stamps on YouTube](https://youtu.be/k_6A0eOUv10)
 
 * Status of upgrade to required Java 22
    * Trino works with Java 22
