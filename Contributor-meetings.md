@@ -3,7 +3,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 # General information
 
 * Trino Contributor Congregations are in-person meetings, typically run the day after Trino Fest or Trino Summit.
-* Trino Contributor Calls are virtual events, typically scheduled for every third Thursday of the month.
+* Trino Contributor Calls are virtual events, typically scheduled for every fourth Thursday of the month.
 * Anyone can attend. 
 * Attendees can request invites from the Trino dev rel team (Manfred Moser (@mosabua), Cole Bowden (@colebow), Brian Olsen (@bitsondatadev)) on slack. 
 * Attendees can also just join on the day, connections details are announced just prior to the event on slack or on this page.
@@ -23,6 +23,8 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 * Open Policy Agent standard policies for relational data domain, related tooling and more [vagaerg](https://github.com/vagaerg), [dprophet](https://github.com/dprophet)
 
 # Trino Contributor Call, 23 May 2024
+
+9:00am - 10:00am PST
 
 **Attendees**
 
