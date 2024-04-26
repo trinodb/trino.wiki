@@ -22,6 +22,12 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 * Incremental refresh on materialized views in Iceberg and beyond [osscm](https://github.com/osscm)
 * Open Policy Agent standard policies for relational data domain, related tooling and more [vagaerg](https://github.com/vagaerg), [dprophet](https://github.com/dprophet)
 
+# Trino Contributor Call, 23 May 2024
+
+**Attendees**
+
+**Topics, notes and action items**
+
 # Trino Contributor Call, 24 Apr 2024
 
 **Attendees**
