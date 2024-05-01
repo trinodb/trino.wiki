@@ -30,6 +30,8 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 
 **Topics, notes and action items**
 
+* Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
+
 # Trino Contributor Call, 24 Apr 2024
 
 **Attendees**
