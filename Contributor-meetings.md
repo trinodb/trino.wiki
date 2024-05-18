@@ -15,6 +15,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 # Trino Contributor Congregation, 14 June 2024
 
 In person only event in Boston following Trino Fest. Contact Manfred Moser for invite and registration info.
+9:00 - 14:00 EST
 
 **Topics, notes and action items**
 
