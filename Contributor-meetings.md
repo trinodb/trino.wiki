@@ -37,7 +37,7 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 * Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
 * Jan Was as new subproject maintainer
 * Trino Fest and Trino Contributor Congregation in June - next Trino Contributor Call in July
-* Trino OpenLineage integration PR finalization discussion
+* Trino OpenLineage integration PR finalization discussion - https://github.com/trinodb/trino/pull/21265, proposed by [mgorsk1](https://github.com/mgorsk1), [alprusty](https://github.com/alprusty) 
 
 # Trino Contributor Call, 24 Apr 2024
 
