@@ -29,6 +29,7 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 # Trino Contributor Call, 23 May 2024
 
 9:00am - 10:00am PST
+https://starburstdata.zoom.us/j/97118763478?pwd=UU9KRmF6NmpXa0dWTUlXM282WEV1UT09 
 
 **Attendees**
 
