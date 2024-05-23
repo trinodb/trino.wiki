@@ -40,6 +40,7 @@ https://starburstdata.zoom.us/j/97118763478?pwd=UU9KRmF6NmpXa0dWTUlXM282WEV1UT09
 * Trino Fest and Trino Contributor Congregation in June - next Trino Contributor Call in July
 * Trino OpenLineage integration PR finalization discussion - https://github.com/trinodb/trino/pull/21265, proposed by [mgorsk1](https://github.com/mgorsk1), [alprusty](https://github.com/alprusty) 
 * Iceberg agg pushdown [osscm] : https://github.com/trinodb/trino/pull/15832
+* Add retry and jmx metrics while generating Thrift's delegation token [osscm] : https://github.com/trinodb/trino/pull/21000
 
 # Trino Contributor Call, 24 Apr 2024
 
