@@ -12,6 +12,15 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
+# Trino Contributor Call, July 2024
+
+Date to be determined.
+
+Potential topics:
+
+* Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
+
+
 # Trino Contributor Congregation, 14 June 2024
 
 In person only event in Boston following Trino Fest. Contact Manfred Moser for invite and registration info.
@@ -25,7 +34,6 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 * Trino Gateway update with roadmap and planning discussion, [mosabua](https://github.com/mosabua)
 * Trino K8s operator project, [osscm](https://github.com/osscm) and [mosabua](https://github.com/mosabua)
 
-
 # Trino Contributor Call, 23 May 2024
 
 [📹 Video recording with time stamps on YouTube](https://www.youtube.com/watch?v=0sWe5utSIqA)
@@ -36,14 +44,25 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 
 **Topics, notes and action items**
 
-* Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
-* Jan Was as new subproject maintainer
+
+* Jan Was ([nineinchnick](https://github.com/nineinchnick)) as new subproject maintainer for go client, grafana plugin, and helm chart
 * Trino Fest and Trino Contributor Congregation in June - next Trino Contributor Call in July
-* Trino OpenLineage integration PR finalization discussion - https://github.com/trinodb/trino/pull/21265, proposed by [mgorsk1](https://github.com/mgorsk1), [alprusty](https://github.com/alprusty) 
-* Iceberg agg pushdown [osscm] : https://github.com/trinodb/trino/pull/15832
+* OpenLineage event listener plugin - PR finalization discussion - https://github.com/trinodb/trino/pull/21265, [mgorsk1](https://github.com/mgorsk1), [alprusty](https://github.com/alprusty), 
+* Trino to Trino connector update 
+   * Incoming PR soon 
+* LDAP group provider plugin
+* Discussion around realtime dashboards
+* Memory and Arrow connector discussion
+* Discussion around embedding query engine (LocalQueryRunner test class)
+* Pushdown and query passthrough
+* Iceberg split rate limiting
+* Client option for redirect
+* Agg pushdown for Iceberg, https://github.com/trinodb/trino/pull/15832
 * Add retry and jmx metrics while generating Thrift's delegation token [osscm] : https://github.com/trinodb/trino/pull/21000
-* Support for storage table management of materialized views: https://github.com/trinodb/trino/issues/21797
-Any update/consensus on this one?
+* Support for storage table management of materialized views
+   * https://github.com/trinodb/trino/issues/21797
+   * agreed to proceed with series of PRs, starting with language, then SPI, then connector
+* Vectorized instruction usage and Java 22-related update (virtual threads)
 
 # Trino Contributor Call, 24 Apr 2024
 
