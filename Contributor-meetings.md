@@ -49,20 +49,32 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 * Trino Fest and Trino Contributor Congregation in June - next Trino Contributor Call in July
 * OpenLineage event listener plugin - PR finalization discussion - https://github.com/trinodb/trino/pull/21265, [mgorsk1](https://github.com/mgorsk1), [alprusty](https://github.com/alprusty), 
 * Trino to Trino connector update 
-   * Incoming PR soon 
+   * Incoming PR soon from https://github.com/sajjoseph/trino/tree/add-trino-to-trino-connector
+   * Further features to come from others as well
 * LDAP group provider plugin
+   * https://github.com/trinodb/trino/pull/20157
+   * Author will pull out overloaded feature of mapping groups and roles, dain will then review towards merge
 * Discussion around realtime dashboards
 * Memory and Arrow connector discussion
 * Discussion around embedding query engine (LocalQueryRunner test class)
 * Pushdown and query passthrough
+   * https://github.com/trinodb/trino/blob/master/core/trino-spi/src/main/java/io/trino/spi/connector/ConnectorMetadata.java#L1064
+   * Varies across connectors, see for example https://trino.io/docs/current/connector/postgresql.html#pushdown
+   * https://trino.io/docs/current/connector/postgresql.html#query-varchar-table
 * Iceberg split rate limiting
+   * https://github.com/trinodb/trino/pull/18214 dain or findepi to look 
 * Client option for redirect
-* Agg pushdown for Iceberg, https://github.com/trinodb/trino/pull/15832
-* Add retry and jmx metrics while generating Thrift's delegation token [osscm] : https://github.com/trinodb/trino/pull/21000
+   * https://github.com/trinodb/trino/pull/21027 electrum to follow up
+* Agg pushdown for Iceberg
+   * https://github.com/trinodb/trino/pull/15832, electrum or findepi to look
+* Add retry and jmx metrics while generating Thrift's delegation token [osscm]
+   * https://github.com/trinodb/trino/pull/21000 electrum to look/merge
 * Support for storage table management of materialized views
    * https://github.com/trinodb/trino/issues/21797
    * agreed to proceed with series of PRs, starting with language, then SPI, then connector
+   * osscm to figure out next steps on their team, martint to help with initial PR
 * Vectorized instruction usage and Java 22-related update (virtual threads)
+   * https://github.com/trinodb/trino/pull/21465
 
 # Trino Contributor Call, 24 Apr 2024
 
