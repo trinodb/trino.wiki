@@ -28,10 +28,11 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 
 # Trino Contributor Call, 23 May 2024
 
-9:00am - 10:00am PST
-https://starburstdata.zoom.us/j/97118763478?pwd=UU9KRmF6NmpXa0dWTUlXM282WEV1UT09 
+[📹 Video recording with time stamps on YouTube](https://www.youtube.com/watch?v=0sWe5utSIqA)
 
 **Attendees**
+
+[mosabua](https://github.com/mosabua), [electrum](https://github.com/electrum), [dain](https://github.com/dain), [nineinchnick](https://github.com/nineinchnick), [brianwmunz](https://github.com/brianwmunz), [dprophet](https://github.com/dprophet), [findinpath](https://github.com/findinpath), [xkrogen](https://github.com/xkrogen), [jkylling](https://github.com/jkylling), [alprusty](https://github.com/alprusty), [marton-bod](https://github.com/marton-bod), [vgankidi](https://github.com/vgankidi), [osscm](https://github.com/osscm), [vagaerg](https://github.com/vagaerg), [walterddr](https://github.com/walterddr), [lxynov](https://github.com/lxynov), [mgorsk1](https://github.com/mgorsk1) Praveen Sadhu, Josh Yeh
 
 **Topics, notes and action items**
 
