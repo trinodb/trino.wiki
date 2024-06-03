@@ -28,9 +28,11 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 
 **Topics, notes and action items**
 
+* Trino project status and future, looking for contributors and maintainers, [mosabua](https://github.com/mosabua) 
 * Iceberg aggregation pushdown presented and discussed by [osscm](https://github.com/osscm)
 * Incremental refresh on materialized views in Iceberg and beyond [osscm](https://github.com/osscm)
 * Open Policy Agent standard policies for relational data domain, related tooling and more [vagaerg](https://github.com/vagaerg), [dprophet](https://github.com/dprophet)
+* Trino Helm chart status, [mosabua](https://github.com/mosabua)
 * Trino Gateway update with roadmap and planning discussion, [mosabua](https://github.com/mosabua)
 * Trino K8s operator project, [osscm](https://github.com/osscm) and [mosabua](https://github.com/mosabua)
 * Desire in Trino Gateway to have unauthenticated REST endpoint on Trino with info about worker count and number of running queries [mosabua](https://github.com/mosabua) and TGW team
