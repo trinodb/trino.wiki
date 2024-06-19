@@ -17,7 +17,9 @@ The Trino project organizes regular meetings with contributors to improve collab
 Potential topics:
 
 * Recap of Trino Contributor Congregation
+* Project Swift - https://github.com/trinodb/trino/issues/22271
 * Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
+
 
 
 # Trino Contributor Congregation, 14 June 2024
