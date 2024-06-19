@@ -20,14 +20,23 @@ Potential topics:
 * Project Swift - https://github.com/trinodb/trino/issues/22271
 * Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
 
-
-
 # Trino Contributor Congregation, 14 June 2024
 
 In person only event in Boston following Trino Fest. Contact Manfred Moser for invite and registration info.
 9:00 - 14:00 EST
 
+* Slide deck for agenda available at https://trino.io/assets/blog/trino-fest-2024/trino-contributor-congregation-202406.pdf
+* Trino Gateway slide deck available at https://trinodb.github.io/trino-gateway/assets/misc/trino-gateway-status-at-tcc-202406.pdf
+
+**Attendees**
+
+tbd
+
 **Topics, notes and action items**
+
+tbd
+
+Planning was to talk about the following items: 
 
 * Trino project status and future, looking for contributors and maintainers, [martint](https://github.com/martint) 
 * Trino Helm chart status, [mosabua](https://github.com/mosabua)
