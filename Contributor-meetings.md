@@ -84,7 +84,7 @@ Recap notes by mosabua, who will also follow up with lots of action items in the
    * V2 protocol is also requested but no reason is really given, v1 improvements and other tooling might be sufficient
 * OPA
    * Bloomberg talked about their efforts and work with Dain and others. 
-   * They have two or three dedicated engineers on it
+   * They have dedicated engineers on it
    * Location of the code on trinodb would still help them progress faster so we should consider setting these repos up and making the subproject maintainers for the work around OPA standard format, rego scripts and tips to start the whole thing with Trino and OPA 
 
 # Trino Contributor Call, 23 May 2024
