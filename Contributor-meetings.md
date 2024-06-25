@@ -30,9 +30,12 @@ In person only event in Boston following Trino Fest. Contact Manfred Moser for i
 
 **Attendees**
 
-tbd
+[mosabua](https://github.com/mosabua), [dain](https://github.com/dain), [colebow](https://github.com/colebow), [jkylling](https://github.com/jkylling), [dprophet](https://github.com/dprophet), [findinpath](https://github.com/findinpath), [xkrogen](https://github.com/xkrogen), [alprusty](https://github.com/alprusty), [marton-bod](https://github.com/marton-bod), [osscm](https://github.com/osscm), [wendigo](https://github.com/wendigo), [andythsu](https://github.com/andythsu), [vishalya](https://github.com/vishalya), [mattstep](https://github.com/mattstep), [georgewfisher](https://github.com/georgewfisher), [Ishan](https://github.com/Riddle4045), [Oleg Savin](https://github.com/olegsavin), [James Petty](https://github.com/pettyjamesm), 
+Chenren	Shao, Dai Osaki, Ruhollah Farchtchi, Xuanyu Zhan, [Y Ethan Guo](https://github.com/yihua), Lei Xu, Vijaj Chakilam and others.
 
 **Topics, notes and action items**
+
+
 
 tbd
 
