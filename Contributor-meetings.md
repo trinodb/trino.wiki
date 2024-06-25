@@ -35,10 +35,6 @@ Chenren	Shao, Dai Osaki, Ruhollah Farchtchi, Xuanyu Zhan, [Y Ethan Guo](https://
 
 **Topics, notes and action items**
 
-
-
-tbd
-
 Planning was to talk about the following items: 
 
 * Trino project status and future, looking for contributors and maintainers, [martint](https://github.com/martint) 
@@ -51,6 +47,45 @@ Planning was to talk about the following items:
 * Open Policy Agent standard policies for relational data domain, related tooling and more [vagaerg](https://github.com/vagaerg), [dprophet](https://github.com/dprophet)
 * [HTTP/2 support](https://github.com/trinodb/trino/issues/21793) development, testing, and collaboration [dain](https://github.com/dain)
 * [Trino connector](https://github.com/trinodb/trino/issues/21791) progress update and discussion ideally [mosabua](https://github.com/mosabua)
+
+Recap notes by mosabua, who will also follow up with lots of action items in the form of github issues and follow up meetings and conversations
+
+* Reassurance of Trino as a project of individuals, the strong commitment to the Apache license and the clarification around the CLA was well received. Manfred will work on updates to the website to make this clear for a larger audience.
+* Forks of Trino
+  * Everyone admitted to maintaining a fork
+   * The call to get more changes upstream was well received. 
+   * There was a longer discussion around PR review, expectations of quality and more. 
+   * Work on rebasing is considerable for everyone and we offered to help with management justification around reducing the delta in the fork by contributing more and faster to Trino itself.
+* Contributor, reviewer, subproject maintainer, and maintainer
+   * The call out to get more people to help by reviewing was received and we should follow up.
+   * We agreed to try and establish a maintained list of experts for specific parts of the system to allow easier determination who to pull in for reviews.
+* Discussed subproject maintainer setup - well received
+   * Explained the need to earn trust and build relationships as contributor and importantly also reviewer. The list of experts can help people participate and Dain suggested we create another slack channel for core dev work rather than random dev as found in the current #dev channel. 
+* Releases and breaking changes
+   * Correctness fixes also seen as breaking changes 
+   * Rebasing to newer releases is typically done one release at a time and when issues are found the next newer release is tried. This can result in chains of rebases until a good release is found.
+   * We agreed to try and figure out how we can receive that information from other forks 
+   * We need to discuss how to then use that information and potentially update release notes or some other documentation so that users can determine the quality of a specific release. Of course this is problematic since what constitutes a breaking issue varies widely. 
+* Native file system support is slowly being adopted. So far no issues but we called out to report issues and send fixes.
+* Java 22 adoption was questioned quite a bit. Some claim that they will have to hold back until the next Java LTS is used. The fact that this is transparent in the container and pointing that out seemed to help. We explain all the benefits and people reluctantly agreed that the fast pace of release and innovation is better than any alternative, so we just need to fine tune and adjust to feedback and issues.
+* Iceberg - There is clear interest in ensuring Apache Iceberg keeps innovating. More details to follow
+* Kubernetes - Numerous K8s operators exist, there is clear desire to have one operator in the Trino project, choice of implementation language is not so clear, Go is better since it is the native K8s language and has more support for operators, Java might fit better into the Trino community, Apple is interested in contributing their Go-based operator and also able to provide a subproject maintainer looking after the project Manfred should organize a follow up meeting with Apple, Stackable, Ubuntu, Starburst and others to sort out next steps
+* Packaging
+   * Only one company seems to be using the RPM, and they use the RPM in a docker container. Removing RPM could motivate them to refactor to the actual docker container and add their customisations 
+   * Reproducible builds for Trino also allows anyone to build the exact RPM our build would produce
+   * We might be fine with just removing the publishing and update docs initially 
+   * A second phase could be to move the RPM out into a separate repo (like the trino-packages repo approach from Manfred)
+   * We discussed multiple packages with less plugins and documenting how to add more for tarball and container, at this stage this looks like unavoidable work since we are adding more connectors and some are large due to FFI usage and native libraries (Lancedb), core will also get bigger for the same reason and usage in aircompressor
+* Trino connector -  Bloomberg and Comcast are collaborating already and will send PR soon, Saj was not in attendance so not much more discussion happened
+*  HTTP/2 -  wendigo provided update that we are close for internal communication, positive feedback from all, potentially need to consider opt in configuration at first to allow wide testing
+* Client protocol
+   * Dain and Mateusz talked about thought on performance improvements, 
+   * Everything was well received as overdue ;-)
+   * V2 protocol is also requested but no reason is really given, v1 improvements and other tooling might be sufficient
+* OPA
+   * Bloomberg talked about their efforts and work with Dain and others. 
+   * They have two or three dedicated engineers on it
+   * Location of the code on trinodb would still help them progress faster so we should consider setting these repos up and making the subproject maintainers for the work around OPA standard format, rego scripts and tips to start the whole thing with Trino and OPA 
 
 # Trino Contributor Call, 23 May 2024
 
