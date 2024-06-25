@@ -86,6 +86,12 @@ Recap notes by mosabua, who will also follow up with lots of action items in the
    * Bloomberg talked about their efforts and work with Dain and others. 
    * They have dedicated engineers on it
    * Location of the code on trinodb would still help them progress faster so we should consider setting these repos up and making the subproject maintainers for the work around OPA standard format, rego scripts and tips to start the whole thing with Trino and OPA 
+* Trino Gateway
+   * Update of the progress was appreciated
+   * Numerous attendants already use it or are planning to use it soon
+   * Vision for the project overall is rather large and things are to be determined
+   * Team got info from Dain on how to proceed around cluster status and authentication 
+   * Functionality and library sharing with Trino will have to be looked at closer and it potentially tricky and a lot of work, airlift adoption helps
 
 # Trino Contributor Call, 23 May 2024
 
