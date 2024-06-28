@@ -12,13 +12,31 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
+# Trino Contributor Call, xx Jul 2024
+
+* Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
+
+
 # Trino Contributor Call, 27 Jun 2024
 
-Potential topics:
+[📹 Video recording on YouTube](https://youtu.be/NX2GN3cfSqQ)
+
+[mosabua](https://github.com/mosabua), [jkylling](https://github.com/jkylling), [dprophet](https://github.com/dprophet)
+[xkrogen](https://github.com/xkrogen), [dain](https://github.com/dain), [martint](https://github.com/martint),  [wendigo](https://github.com/wendigo), [sajjoseph](https://github.com/sajjoseph), [bitsondatadev](https://github.com/bitsondatadev), [mattheusv](https://github.com/mattheusv)
+
+**Topics, notes and action items**
 
 * Recap of Trino Contributor Congregation
-* Project Swift - https://github.com/trinodb/trino/issues/22271
-* Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
+* Project Swift - https://github.com/trinodb/trino/issues/22271 and HTTP/2 support
+* bitsondatadev - wants to help out more again, specifically around Iceberg and Trino
+* Discussed easier install of local Trino for learning - bitsondatadev will create issue with more info
+* Discussed packaging - mosabua will create issue as follow up from congregation 
+* mattheusv asked about help with https://github.com/trinodb/trino/pull/22099 - bitsondatadev will help
+* Trino connector
+   * sajjoseph talked about usage and incoming PR
+   * https://github.com/trinodb/trino/issues/21791
+   * Related issue https://github.com/trinodb/trino/issues/19598 - dain will to look at, erik to send PR, pablo to explain more
+   * sajjoseph also mentioned usage of https://github.com/OpenHFT/Chronicle-Queue in his fork
 
 # Trino Contributor Congregation, 14 June 2024
 
