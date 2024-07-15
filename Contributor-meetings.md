@@ -17,7 +17,9 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Proposed potential topics:**
 
 * Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
-
+* Trino Summit call for speakers, sponsors, and registration
+* Packaging roadmap item in progress
+* Contributor matrix coming to the website
 
 # Trino Contributor Call, 27 Jun 2024
 
