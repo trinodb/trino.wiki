@@ -20,6 +20,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Trino Summit call for speakers, sponsors, and registration
 * Packaging roadmap item in progress
 * Contributor matrix coming to the website
+* Effort to refresh UI 
 
 # Trino Contributor Call, 27 Jun 2024
 
