@@ -21,6 +21,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Packaging roadmap item in progress
 * Contributor matrix coming to the website
 * Effort to refresh UI 
+* Upcoming switch to file system support from Trino and deactivating old Hive/Hadoop
 
 # Trino Contributor Call, 27 Jun 2024
 
