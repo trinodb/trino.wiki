@@ -12,15 +12,25 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
-# Trino Contributor Call, 25 Jul 2024
-
-**Proposed potential topics:**
+# Trino Contributor Call, 22 Aug 2024
 
 * Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
-* Trino Summit call for speakers, sponsors, and registration
-* Packaging roadmap item in progress
-* Contributor matrix coming to the website
-* Effort to refresh UI 
+
+# Trino Contributor Call, 25 Jul 2024
+
+[📹 Video recording on YouTube](https://youtu.be/G6H6A3PP_sc)
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua), [dprophet](https://github.com/dprophet), [kmurra](https://github.com/kmurra)
+[xkrogen](https://github.com/xkrogen), [dain](https://github.com/dain), [martint](https://github.com/martint),  [wendigo](https://github.com/wendigo), [bitsondatadev](https://github.com/bitsondatadev), [nineinchnick](https://github.com/nineinchnick)
+
+**Topics, notes and action items**
+
+* Trino Summit call for speakers, sponsors, and registration - https://trino.io/blog/2024/07/11/trino-summit-2024-call-for-speakers
+* Packaging roadmap item in progress - https://github.com/trinodb/trino/issues/22597
+* Contributor matrix coming to the website - https://github.com/trinodb/trino/issues/22625
+* Effort to refresh UI - https://github.com/trinodb/trino/issues/22697 
 * Upcoming switch to file system support from Trino and deactivating old Hive/Hadoop
 
 # Trino Contributor Call, 27 Jun 2024
