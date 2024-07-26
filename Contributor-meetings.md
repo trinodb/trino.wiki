@@ -18,7 +18,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 25 Jul 2024
 
-[📹 Video recording on YouTube](https://youtu.be/G6H6A3PP_sc)
+[📹 Video recording on YouTube with timestamps](https://youtu.be/G6H6A3PP_sc)
 
 **Attendees**
 
@@ -31,7 +31,28 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Packaging roadmap item in progress - https://github.com/trinodb/trino/issues/22597
 * Contributor matrix coming to the website - https://github.com/trinodb/trino/issues/22625
 * Effort to refresh UI - https://github.com/trinodb/trino/issues/22697 
-* Upcoming switch to file system support from Trino and deactivating old Hive/Hadoop
+* Upcoming switch to file system support from Trino and deactivating old Hive/Hadoop code 
+   * Will switch soon
+   * Breaking change
+   * Old setup will only be for HDFS
+   * Azure, S3, GCS, .. will be on new fs
+   * Different properties
+* Lateral column aliasing work
+  * initially requested by kmurra
+  * kmurra will not be able to dedicate too much resources
+  * Changes SQL scoping rules, difficult to implement
+  * Implementation varies between engines, not part of SQL standard
+  * No decision on path forward made
+  * kmurra will try to do some more research and write it up for martint
+  * kmurra will connect martint to SQL standard body stakeholders
+* New scheduling driver for workers
+  * Based on ideas from fair scheduling algorithm from Linux
+  * Seems to have problems with some edge conditions
+  * martint asking for issue reports and contact if anyone finds problems
+  * goal is to replace old scheduling algorithm
+  * Part of project hummingbird
+* Query rewriting and changes from dprophet and xkrogen
+* AI trained expert system for Trino - idea from bitsondatadev
 
 # Trino Contributor Call, 27 Jun 2024
 
