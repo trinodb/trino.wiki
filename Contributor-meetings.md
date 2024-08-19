@@ -15,7 +15,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 # Trino Contributor Call, 22 Aug 2024
 
 * Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
-* Discuss trino-js-client status
+* Update on [trino-js-client](https://github.com/trinodb/trino-js-client) status
 
 # Trino Contributor Call, 25 Jul 2024
 
