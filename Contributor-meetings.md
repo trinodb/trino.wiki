@@ -14,6 +14,8 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 22 Aug 2024
 
+9am PST, https://starburstdata.zoom.us/j/97118763478?pwd=UU9KRmF6NmpXa0dWTUlXM282WEV1UT09
+
 * Update on [trino-js-client](https://github.com/trinodb/trino-js-client) status
 * Trino Gateway 10 released
 * Update on new web interface for Trino
