@@ -12,9 +12,23 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
+# Trino Contributor Call, 26 Sep 2024
+
+9am PST
+
+Proposed topics
+
+* Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
+
 # Trino Contributor Call, 22 Aug 2024
 
-9am PST, https://starburstdata.zoom.us/j/97118763478?pwd=UU9KRmF6NmpXa0dWTUlXM282WEV1UT09
+[📹 Video recording on YouTube with timestamps](https://youtu.be/0WTE0JQWk9U)
+
+**Attendees**
+
+tbd
+
+**Topics, notes and action items**
 
 * Update on [trino-js-client](https://github.com/trinodb/trino-js-client) status
 * Trino Gateway 10 released
