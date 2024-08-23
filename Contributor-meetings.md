@@ -16,9 +16,9 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 9am PST
 
-Proposed topics
+**Proposed topics**
 
-* Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
+
 
 # Trino Contributor Call, 22 Aug 2024
 
@@ -26,7 +26,8 @@ Proposed topics
 
 **Attendees**
 
-tbd
+[mosabua](https://github.com/mosabua), [electrum](https://github.com/electrum), [colebow](https://github.com/colebow)
+[xkrogen](https://github.com/xkrogen), [dain](https://github.com/dain), [bitsondatadev](https://github.com/bitsondatadev), [lxynov](https://github.com/lxynov), [pettyjamesm](https://github.com/pettyjamesm), [koszti](https://github.com/koszti)
 
 **Topics, notes and action items**
 
@@ -34,6 +35,14 @@ tbd
 * Trino Gateway 10 released
 * Update on new web interface for Trino
 * Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
+
+- 0:00 Introduction and trino-js-client update
+- 2:15 Work on Preview Web UI in Trino
+- 16:25 Trino Gateway 10 and related updates
+- 18:44 Reviews, contributor learning, path to maintainership, issue and PR backlog, and more 
+- 37:39 Details for upcoming switch for file system support (disable legacy)
+- 39:47 Slack, matrix, community chat and community knowledge
+
 
 # Trino Contributor Call, 25 Jul 2024
 
