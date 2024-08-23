@@ -19,7 +19,6 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Proposed topics**
 
 
-
 # Trino Contributor Call, 22 Aug 2024
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/0WTE0JQWk9U)
@@ -32,17 +31,27 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Topics, notes and action items**
 
 * Update on [trino-js-client](https://github.com/trinodb/trino-js-client) status
-* Trino Gateway 10 released
-* Update on new web interface for Trino
-* Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by [devozerov](https://github.com/devozerov)
+* Work on Preview Web UI in Trino
+  * Shipping with 454
+  * https://trino.io/docs/current/admin/preview-web-interface.html
+  * mosabua showed live
+  * only scaffolding in place
+  * theme still needs to be adjusted more
+  * roadmap item for more info https://github.com/trinodb/trino/issues/22697
+* Trino Gateway 10 and related updates
+  * https://trinodb.github.io/trino-gateway/release-notes/#trino-gateway-10-24-july-2024
+  * Based on airlift now
+  * Lots of progress
+* Not discussed proposed topic: Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by devozerov
 
-- 0:00 Introduction and trino-js-client update
-- 2:15 Work on Preview Web UI in Trino
-- 16:25 Trino Gateway 10 and related updates
-- 18:44 Reviews, contributor learning, path to maintainership, issue and PR backlog, and more 
-- 37:39 Details for upcoming switch for file system support (disable legacy)
-- 39:47 Slack, matrix, community chat and community knowledge
-
+* Process and transparency improvements
+  * raised by xkrogen, his specific PRs are discussed
+  * mosabua and dain talk more about upcoming planned efforts along more meetings, more transparency, website updates
+  * Issue management needs to improve, more in https://github.com/trinodb/trino/issues/23121
+  * Reviews, contributor learning, path to maintainership, issue and PR backlog, and more 
+* Details for upcoming switch for file system support (disable legacy)
+* Slack, matrix, community chat and community knowledge
+  * Look at reducing slack channels since a bunch of them are very quiet, see https://github.com/trinodb/trino/issues/23122
 
 # Trino Contributor Call, 25 Jul 2024
 
