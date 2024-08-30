@@ -1,1 +1,0 @@
-Replaced with https://trino.io/users
