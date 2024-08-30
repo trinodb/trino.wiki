@@ -1,1 +1,0 @@
-See https://trino.io/docs/current/develop/client-protocol.html
