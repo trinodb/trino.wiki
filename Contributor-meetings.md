@@ -18,6 +18,11 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Proposed topics**
 
+* File system switch done in 458
+* Java 23 coming soon
+* Submit proposals for Trino Summit
+* Trino Gateway 11 is out
+
 
 # Trino Contributor Call, 22 Aug 2024
 
