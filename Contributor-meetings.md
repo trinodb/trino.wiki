@@ -5,7 +5,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Trino Contributor Congregations are in-person meetings, typically run the day after Trino Fest or Trino Summit.
 * Trino Contributor Calls are virtual events, typically scheduled for every fourth Thursday of the month.
 * Anyone can attend. 
-* Attendees can request invites from the Trino dev rel team (Manfred Moser (@mosabua), Cole Bowden (@colebow), Brian Olsen (@bitsondatadev)) on slack. 
+* Attendees can request invites from the Manfred Moser (@mosabua) on slack. 
 * Attendees can also just join on the day, connections details are announced just prior to the event on slack or on this page.
 * Event dates are announced on [slack](https://trino.io/slack), [LinkedIn](https://www.linkedin.com/company/18987599/admin/feed/posts/), and added to the [Trino events calendar](https://trino.io/community#events).
 * Topics can be suggested prior to the event by updating this page or during the meeting.
