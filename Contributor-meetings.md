@@ -26,6 +26,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Removal of localfile connector
 * Project Swift update
 * Call for testing of Aircompressor update in 458
+* Add LDAP Group Provider
 
 # Trino Contributor Call, 22 Aug 2024
 
