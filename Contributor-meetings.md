@@ -19,10 +19,13 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Proposed topics**
 
 * File system switch done in 458
-* Java 23 coming soon
+* Java 23 coming soon, container runtime switch is in 459
 * Submit proposals for Trino Summit
 * Trino Gateway 11 is out
-
+* Removal of atop connector
+* Removal of localfile connector
+* Project Swift update
+* Call for testing of Aircompressor update in 458
 
 # Trino Contributor Call, 22 Aug 2024
 
