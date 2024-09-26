@@ -12,21 +12,79 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
-# Trino Contributor Call, 26 Sep 2024
+# Trino Contributor Call, 24 Oct 2024
 
 9am PST
 
 **Proposed topics**
 
-* File system switch done in 458
-* Java 23 coming soon, container runtime switch is in 459
+* Your topic could be here
+
+# Trino Contributor Call, 26 Sep 2024
+
+[📹 Video recording on YouTube with timestamps](https://youtu.be/AHRDSseNu7c)
+
+**Attendees**
+
+[martint](https://github.com/martint), [dain](https://github.com/dain), [mosabua](https://github.com/mosabua), [xkrogen](https://github.com/xkrogen), [wendigo](https://github.com/wendigo), [nineinchnick](https://github.com/nineinchnick), [dprophet](https://github.com/dprophet), [mosiac1](https://github.com/mosiac1), [osscm](https://github.com/osscm), [vagaerg](https://github.com/vagaerg), [losipiuk](https://github.com/losipiuk), Doug Balog, Saravanan Arumugam
+
+**Topics, notes and action items**
+
+* File system switch
+  * Breaking change for users done in 458
+  * Always ready for feedback
+* Java 23 
+  * Coming soon
+  * Container runtime change is in 459
+  * Requirement switch coming in a few releases, looking for reports of any issues
 * Submit proposals for Trino Summit
 * Trino Gateway 11 is out
-* Removal of atop connector
-* Removal of localfile connector
+* Removal of atop connector - will be 460, no concerns from attendees
+* Removal of localfile connector - is in 459, no concerns from attendees
+* Removal of Raptor connector
+   * Agreed to proceed
+   * Enables codebase clean up 
+   * mosabua to create PR, https://github.com/trinodb/trino/pull/23588
 * Project Swift update
-* Call for testing of Aircompressor update in 458
+  * From wendigo
+  * most spooling features are in current releases
+  * JDBC and CLI clients support it 
+  * opt in feature, backward compatible
+  * s3/azure/gcs for spooling supported
+  * supports server side encryption 
+  * performance work on clients next
+  * Trino Community Broadcast and docs with more info coming soon
+  * Implementation help for clients coming
+  * work on go, python and js coming
+* Aircompressor
+  * 3.0 in 458 uses native binaries and FFI from java 22
+  * Looking for feedback and report of any issues
 * Add LDAP Group Provider
+  * mosiac1 cleaned up PR
+  * looking for help in getting it finalize
+  * dain and electrum will help
+  * community help also welcome
+  * https://github.com/trinodb/trino/pull/20157
+  * http group provider potentially to be contributed by vagaerg
+* Richer identity info for access control
+  * dprophet talks about attaching more info to user identity for access control/security
+  * dain and others provide help and info
+  * pablo and team to create proposal with storing attributes and sql functions to retrieve
+  * desired to have similar function like current user, current group, parameterized
+  * for row filtering and column masking
+  * current role statement - mosabua to add docs
+* SQL statement analysis after run
+  * topic from dprophet
+  * xkrogen has similar need, uses data lineage from query history info and analyses that
+  * what tables and data where accessed by a specific query
+  * directly and in expressions
+* Query column limit when running MERGE over Iceberg table
+  * problem mentioned by Doug Balog
+  * https://github.com/trinodb/trino/issues/15848
+  * mosabua to loop in electrum to help on merge statement (discussed with Dain in past)
+  * merge explodes and run into limits earlier
+  * separate problem - Bytecode generation limit - Dain is looking at potentially,
+    very complex, also solutions further up stack and some work is done in Project Hummingbird
 
 # Trino Contributor Call, 22 Aug 2024
 
