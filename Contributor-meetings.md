@@ -26,7 +26,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Attendees**
 
-[martint](https://github.com/martint), [dain](https://github.com/dain), [mosabua](https://github.com/mosabua), [xkrogen](https://github.com/xkrogen), [wendigo](https://github.com/wendigo), [nineinchnick](https://github.com/nineinchnick), [dprophet](https://github.com/dprophet), [mosiac1](https://github.com/mosiac1), [osscm](https://github.com/osscm), [vagaerg](https://github.com/vagaerg), [losipiuk](https://github.com/losipiuk), Doug Balog, Saravanan Arumugam
+[martint](https://github.com/martint), [dain](https://github.com/dain), [mosabua](https://github.com/mosabua), [xkrogen](https://github.com/xkrogen), [wendigo](https://github.com/wendigo), [nineinchnick](https://github.com/nineinchnick), [dprophet](https://github.com/dprophet), [mosiac1](https://github.com/mosiac1), [osscm](https://github.com/osscm), [vagaerg](https://github.com/vagaerg), [losipiuk](https://github.com/losipiuk), [dougb](https://github.com/dougb), Saravanan Arumugam
 
 **Topics, notes and action items**
 
@@ -79,7 +79,7 @@ The Trino project organizes regular meetings with contributors to improve collab
   * what tables and data where accessed by a specific query
   * directly and in expressions
 * Query column limit when running MERGE over Iceberg table
-  * problem mentioned by Doug Balog
+  * problem mentioned by dougb
   * https://github.com/trinodb/trino/issues/15848
   * mosabua to loop in electrum to help on merge statement (discussed with Dain in past)
   * merge explodes and run into limits earlier
