@@ -12,13 +12,24 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
+# Trino Kubernetes operator discussion, 24 Oct 2024
+
+8am PST
+
+More details in 
+
+**Proposed topics**
+
+* Any initial contributions possibly?
+* Implementation language pros and cons (Java, Go, others?)
+
 # Trino Contributor Call, 24 Oct 2024
 
 9am PST
 
 **Proposed topics**
 
-* Your topic could be here
+* Potential removal of the Accumulo connector
 
 # Trino Contributor Call, 26 Sep 2024
 
