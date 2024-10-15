@@ -29,7 +29,7 @@ More details in (add blog post link once live)
 
 **Proposed topics**
 
-* Potential removal of the Accumulo connector
+* Potential removal of the Accumulo connector - https://github.com/trinodb/trino/issues/23792
 
 # Trino Contributor Call, 26 Sep 2024
 
