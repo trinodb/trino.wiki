@@ -16,7 +16,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 8am PST
 
-More details in (add blog post link once live)
+More details in <https://trino.io/blog/2024/10/10/operator>
 
 **Proposed topics**
 
