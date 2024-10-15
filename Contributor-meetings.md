@@ -30,6 +30,7 @@ More details in (add blog post link once live)
 **Proposed topics**
 
 * Potential removal of the Accumulo connector - https://github.com/trinodb/trino/issues/23792
+* Community input on requiring Java 11 for the JDBC driver, @wendigo
 
 # Trino Contributor Call, 26 Sep 2024
 
