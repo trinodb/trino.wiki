@@ -29,9 +29,11 @@ More details in <https://trino.io/blog/2024/10/10/operator>
 
 **Proposed topics**
 
+* Final call for speakers for Trino Summit 2024
+* Improvements on contribution process docs
+* Call for help with issues clean up
 * Potential removal of the Accumulo connector - https://github.com/trinodb/trino/issues/23792
 * Community input on requiring Java 11 for the JDBC driver, @wendigo
-* Final call for speakers for Trino Summit
 
 # Trino Contributor Call, 26 Sep 2024
 
