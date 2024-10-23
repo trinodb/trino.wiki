@@ -35,6 +35,8 @@ More details in <https://trino.io/blog/2024/10/10/operator>
 * Potential removal of the Accumulo connector - https://github.com/trinodb/trino/issues/23792
 * Community input on requiring Java 11 for the JDBC driver, @wendigo
 * K8s operator meeting
+* HTTP/2 for internall communication in 463
+* Java 23 in 464
 
 # Trino Contributor Call, 26 Sep 2024
 
