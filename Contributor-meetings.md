@@ -33,14 +33,16 @@ More details in <https://trino.io/blog/2024/10/10/operator>
 
 **Topics, notes and action items**
 
-[0:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=0s) Introduction
-[0:30](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=30s) Trino Summit 2024
+[0:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=0s) Introduction <br>
+[0:30](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=30s) Trino Summit 2024 <br>
+
 * Call for speakers still open 
 * Free, virtual event in Dec
 * Register and sponsor
 * First sessions announced at https://trino.io/blog/2024/10/17/trino-summit-2024-tease
-[1:57](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=117s) Contribution process doc update
-[3:12](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=192s) Issues clean up
+
+[1:57](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=117s) Contribution process doc update<br>
+[3:12](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=192s) Issues clean up<br>
 [4:18](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=258s) Accumulo connector removal,  Kinesis connector
 [6:50](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=410s) Java 23 and JDBC driver 
 [10:15](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=615s) k8s operator meeting
