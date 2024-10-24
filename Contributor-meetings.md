@@ -42,63 +42,47 @@ More details in <https://trino.io/blog/2024/10/10/operator>
 * First sessions announced at https://trino.io/blog/2024/10/17/trino-summit-2024-tease
 
 [1:57](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=117s) Contribution process doc update<br>
+
+* See https://trino.io/development/process
+* Provide feedback, let others know
+
 [3:12](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=192s) Issues clean up<br>
+
+* Call for help
+
 [4:18](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=258s) Accumulo connector removal,  Kinesis connector
+
+* https://github.com/trinodb/trino/issues/23792
+* need to also discuss upgrade of removal of Kinesis connector
+
 [6:50](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=410s) Java 23 and JDBC driver 
+
+* will file issue about desire to upgrade requirement for JDBC driver to Java 11
+* java 23 in 464 as requirement
+
 [10:15](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=615s) k8s operator meeting
+
+* See https://trino.io/blog/2024/10/10/operator
+
 [11:05](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=665s) HTTP/2
+
+* HTTP/2 for internal communication in 463
+
 [12:10](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=730s) Views, Iceberg views, Coral, different query engines, Substrait and more
+
+* Iceberg view from Trino , doesnt work in Spark
+* Explanation of a lot of background and details
+* Coral library
+* Substrait project
+* mosabua to file issue about Coral on by default
+* mosabua to file issue about Coral support in Iceberg, Delta Lake
+
 [30:21](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=1821s) Pushdown connectors, JSON functions, and Pinot connector
-[56:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=3360s) LDAP group provider plugin was taken over
-[57:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=3420s) Open API spec for Trino client API
-0:00 Introduction
-0:30 Trino Summit 2024
-1:57 Contribution process doc update
-3:12 Issues clean up
-4:18 Accumulo connector removal,  Kinesis connector
-6:50 Java 23 and JDBC driver 
-10:15 k8s operator meeting
-11:05 HTTP/2
-12:10 Views, Iceberg views, Coral, different query engines, Substrait and more
-30:21 Pushdown connectors, JSON functions, and Pinot connector
-56:00 LDAP group provider plugin was taken over
-57:00 Open API spec for Trino client API
 
-* Final call for speakers for Trino Summit 2024
-Improvements on contribution process docs
-Call for help with issues clean up
-Potential removal of the Accumulo connector -
-https://github.com/trinodb/trino/issues/23792
-
-need to consider removal of Kinesis connector- mosabua - are there users and contributor
-
-Community input on requiring Java 11 for the JDBC driver, @wendigo, mosabua to
-get f
-K8s operator meeting
-HTTP/2 for internal communication in 463
-Java 23 in 464
-views
-
-coral 
-iceberg views
-we should turn on by default
-problems reading Trino created iceberg views with Spark
-problem with encoding the view
-manfred to look up old PR 
-substrait (newer library, similar to coral)
-
-
-pinot pushdown - robert zych
-at raft
-user and contributor to trino
-want to get more performance out of pinot
-want to leverage pinot json index and functions
-connector does not jdbc 
-working on pushdown via brokers
-
-
-json - new and old functions
-
+* pinot pushdown - robert zych/raft
+* working on pushdown via brokers, chat with wendigo
+* long discussion and explanations
+* json - new and old functions
 
 contains(array, json_extract_scalar(jsonColumn, ‘$.key’)) ->
 json_match(jsonColumn, ‘$.key in array’)
@@ -106,43 +90,8 @@ json_match(jsonColumn, ‘$.key in array’)
 json_array_contains(json_extract(jsonColumn, ‘$.array’), value) ->
 json_match(jsonColumn, ‘$.array[*] = value’)
 
-no IR for those and no way to push down via connector
-
-
-mosiac update
-
-I have to drop, but I have a quick update.
-
-The LDAP group provider PR that we talked about last time was picked up @OmerRaifler . We have a new PR, need to do some small cleanup and will ping  folks for review.
-
-open api
-
-0:00 Introduction
-0:30 Trino Summit 2024
-1:57 Contribution process doc update
-3:12 Issues clean up
-4:18 Accumulo connector removal,  Kinesis connector
-6:50 Java 23 and JDBC driver 
-10:15 k8s operator meeting
-11:05 HTTP/2
-12:10 Views, Iceberg views, Coral, different query engines, Substrait and more
-30:21 Pushdown connectors, JSON functions, and Pinot connector
-56:00 LDAP group provider plugin was taken over
-57:00 Open API spec for Trino client API
-
-**Proposed topics**
-
-* Final call for speakers for Trino Summit 2024
-* Improvements on contribution process docs
-* Call for help with issues clean up
-* Potential removal of the Accumulo connector - https://github.com/trinodb/trino/issues/23792
-* Community input on requiring Java 11 for the JDBC driver, @wendigo
-* K8s operator meeting
-* HTTP/2 for internal communication in 463
-* Java 23 in 464
-
-
-
+[56:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=3360s) LDAP group provider plugin was taken over
+[57:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=3420s) Open API spec for Trino client API
 
 # Trino Contributor Call, 26 Sep 2024
 
