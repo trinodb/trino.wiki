@@ -90,8 +90,8 @@ json_match(jsonColumn, ‘$.key in array’)
 json_array_contains(json_extract(jsonColumn, ‘$.array’), value) ->
 json_match(jsonColumn, ‘$.array[*] = value’)
 
-[56:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=3360s) LDAP group provider plugin was taken over
-[57:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=3420s) Open API spec for Trino client API
+[56:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=3360s) LDAP group provider plugin was taken over<br>
+[57:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=3420s) Open API spec for Trino client API<br>
 
 # Trino Contributor Call, 26 Sep 2024
 
