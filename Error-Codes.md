@@ -28,7 +28,7 @@ Additionally, the range `0x7F00` to `0x7FFF` is reserved for private connectors.
 <tr><td>Google Sheets</td><td><tt>0x0508</tt></td></tr>
 <tr><td>BigQuery</td><td><tt>0x0509</tt></td></tr>
 <tr><td>Filesystem Exchange</td><td><tt>0x0510</tt></td></tr>
-<tr><td>Reshift</td><td><tt>0x0511</tt></td></tr>
+<tr><td>Redshift</td><td><tt>0x0511</tt></td></tr>
 <tr><td>MongoDB</td><td><tt>0x0512</tt></td></tr>
 <tr><td>Neo4j</td><td><tt>0x0513</tt></td></tr>
 </table>
