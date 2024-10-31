@@ -14,8 +14,6 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Kubernetes operator discussion, 30 Oct 2024
 
-8am PST
-
 More details in <https://trino.io/blog/2024/10/10/operator>
 
 Minutes at https://github.com/trinodb/trino-k8s-operator/wiki/Contributor-meetings
