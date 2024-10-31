@@ -18,10 +18,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 More details in <https://trino.io/blog/2024/10/10/operator>
 
-**Proposed topics**
-
-* Any initial contributions possibly?
-* Implementation language pros and cons (Java, Go, others?)
+Minutes at https://github.com/trinodb/trino-k8s-operator/wiki/Contributor-meetings
 
 # Trino Contributor Call, 24 Oct 2024
 
