@@ -12,6 +12,13 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
+
+# Trino Contributor Call, 28 Nov 2024
+
+**Topics, notes and action items**
+
+* Phoenix 5 connector removal? https://github.com/trinodb/trino/issues/24135
+
 # Trino Kubernetes operator discussion, 30 Oct 2024
 
 More details in <https://trino.io/blog/2024/10/10/operator>
