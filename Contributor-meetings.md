@@ -17,6 +17,8 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics, notes and action items**
 
+* Kinesis connector removal likely
+* Trino Summit coming soon - register now https://trino.io/blog/2024/11/22/trino-summit-2024-lineup
 * Phoenix 5 connector removal? https://github.com/trinodb/trino/issues/24135
 
 # Trino Kubernetes operator discussion, 30 Oct 2024
