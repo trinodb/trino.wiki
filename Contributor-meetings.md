@@ -13,6 +13,12 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Meeting notes and other details are captured on this page. 
 
 
+# Trino Contributor Call, 13 Dec 2024
+
+**Topics, notes and action items**
+
+* Trino Summit celebration and recap!
+
 # Trino Contributor Call, 28 Nov 2024
 
 **Topics, notes and action items**
