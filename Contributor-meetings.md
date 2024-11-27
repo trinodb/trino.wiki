@@ -28,6 +28,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Phoenix 5 connector removal? https://github.com/trinodb/trino/issues/24135
 * Apache Ranger plugin
 * Spooling protocol
+* Java client requirements to raise to Java 11 (or 17) - affects CLI and JDBC driver? Any issues?
 
 # Trino Kubernetes operator discussion, 30 Oct 2024
 
