@@ -30,6 +30,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Topics, notes and action items**
 
 [0:00](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=0s) Introduction
+
 [0:30](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=30s) HTTP/2 for internal communication by default
 
 * Users found issues
