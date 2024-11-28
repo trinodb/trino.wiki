@@ -21,15 +21,42 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 28 Nov 2024
 
+[mosabua](https://github.com/mosabua), [wendigo](https://github.com/wendigo), [mosiac1](https://github.com/mosiac1)
+
 **Topics, notes and action items**
 
-* HTTP/2 for internal communication - currently finding issues, will turn off 
-* Spooling protocol
-* Apache Ranger plugin
-* Likely removal of the Kinesis connector
-* Phoenix 5 connector removal? https://github.com/trinodb/trino/issues/24135
-* Kudu connector removal might also happen
-* Java client requirements to raise to Java 11 (or 17) - affects CLI and JDBC driver? Any issues?
+[0:00](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=0s) Introduction
+[0:30](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=30s) HTTP/2 for internal communication by default
+
+* Users found issues
+* Deactivating by default in 467
+* Investigation ongoing, let us know
+
+[2:40](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=160s) Spooling protocol 
+
+* Shipped with docs in 466
+
+[5:08](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=308s) Apache Ranger plugin
+
+* Shipped with docs in 466
+* Blog post coming
+
+[5:50](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=350s) Java client library requirement 
+
+* Plan to update to Java 11 or 17 as requirement for newer version
+* Old versions still available
+* Asking for feedback if that causes any issues for anyone
+* Decompression with spooling gets more performance with Java 22+
+
+[9:03](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=543s) Kinesis, Phoenix, and Kudu connectors
+
+* Planning to remove Kinesis soon https://github.com/trinodb/trino/issues/23921
+* Also potentially for Phoenix (https://github.com/trinodb/trino/issues/24135)  and Kudu
+* Asking community if there are active users
+* And asking for help if we need to keep the connectors
+
+[10:12](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=612s) Trino Summit 2024
+
 * Trino Summit coming soon - register now https://trino.io/blog/2024/11/22/trino-summit-2024-lineup
 
 # Trino Kubernetes operator discussion, 30 Oct 2024
