@@ -23,12 +23,14 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics, notes and action items**
 
-* Likely removal of the Kinesis connector
-* Trino Summit coming soon - register now https://trino.io/blog/2024/11/22/trino-summit-2024-lineup
-* Phoenix 5 connector removal? https://github.com/trinodb/trino/issues/24135
-* Apache Ranger plugin
+* HTTP/2 for internal communication - currently finding issues, will turn off 
 * Spooling protocol
+* Apache Ranger plugin
+* Likely removal of the Kinesis connector
+* Phoenix 5 connector removal? https://github.com/trinodb/trino/issues/24135
+* Kudu connector removal might also happen
 * Java client requirements to raise to Java 11 (or 17) - affects CLI and JDBC driver? Any issues?
+* Trino Summit coming soon - register now https://trino.io/blog/2024/11/22/trino-summit-2024-lineup
 
 # Trino Kubernetes operator discussion, 30 Oct 2024
 
