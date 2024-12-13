@@ -15,9 +15,41 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 13 Dec 2024
 
+[📹 Video recording on YouTube with timestamps](https://youtu.be/D_MXADK1-yE)
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua),  [xkrogen](https://github.com/xkrogen), [dprophet](https://github.com/dprophet), [monimiller](https://github.com/monimiller), [georgewfisher]https://github.com/georgewfisher], 
+
 **Topics, notes and action items**
 
-* Trino Summit celebration and recap!
+[0:00](https://www.youtube.com/watch?v=D_MXADK1-yE&t=0s) Introduction
+
+[0:49](https://www.youtube.com/watch?v=D_MXADK1-yE&t=49s) Trino Summit recap 
+
+* including keynote, AI panel, 
+* Python UDF demo and explanation, 
+* c# client and more
+
+[4:54](https://www.youtube.com/watch?v=D_MXADK1-yE&t=294s) C# client details
+
+[7:47](https://www.youtube.com/watch?v=D_MXADK1-yE&t=467s) JSON pushdown in Pinot connector
+
+* https://github.com/trinodb/trino/pull/23966
+* Need to find reviewers, mosabua to chime in as well
+
+[12:54](https://www.youtube.com/watch?v=D_MXADK1-yE&t=774s) Bulk data insertion with SQL
+
+* And Python in the demo 
+* demo from dprophet
+* discussion around how to bring this to the community
+* what next steps are coming in trino for this usecase of inserting lots of data using SQL
+
+[26:20](https://www.youtube.com/watch?v=D_MXADK1-yE&t=1580s) More details about Python user-defined functions
+
+[39:13](https://www.youtube.com/watch?v=D_MXADK1-yE&t=2353s) Spooling protocol and query level retry in FTE
+
+[42:21](https://www.youtube.com/watch?v=D_MXADK1-yE&t=2541s) Closing
 
 # Trino Contributor Call, 28 Nov 2024
 
