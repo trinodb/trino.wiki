@@ -19,7 +19,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Attendees**
 
-[mosabua](https://github.com/mosabua),  [xkrogen](https://github.com/xkrogen), [dprophet](https://github.com/dprophet), [monimiller](https://github.com/monimiller), [georgewfisher](https://github.com/georgewfisher], [robertzych](https://github.com/robertzych)
+[mosabua](https://github.com/mosabua),  [xkrogen](https://github.com/xkrogen), [dprophet](https://github.com/dprophet), [monimiller](https://github.com/monimiller), [georgewfisher](https://github.com/georgewfisher), [robertzych](https://github.com/robertzych)
 
 **Topics, notes and action items**
 
