@@ -17,9 +17,11 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Topics, notes and action items**
 
 * Trino Summit and 2024 recap
+* Python UDF
 * User survey results and next steps
    * Java client libraries to Java 11 (or 17)
    * Remove Kinesis connector
+* Upcoming Trino Community Broadcast episodes about client protocol and preview web UI
 
 
 # Trino Contributor Call, 13 Dec 2024
