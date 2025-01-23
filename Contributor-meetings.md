@@ -16,7 +16,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics, notes and action items**
 
-* Trino Summit and 2024 recap
+* Trino Summit and 2024 recap with survey
 * Python UDF
 * Upcoming Trino Community Broadcast episodes about client protocol and preview web UI
 * Trino 469 status
