@@ -18,6 +18,16 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Attendees**
 
+## Attendees
+
+[mosabua](https://github.com/mosabua),  [dprophet](https://github.com/dprophet), [dougb](https://github.com/dougb)
+[wendigo](https://github.com/wendigo), [dain](https://github.com/dain),  [electrum](https://github.com/electrum), [edenkik](https://github.com/edenkik), [willmostly](https://github.com/willmostly), 
+
+edenk
+james
+
+Ratul Dawar, shoham
+
 **Topics, notes and action items**
 
 [0:00](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=0s) Introduction
@@ -71,8 +81,12 @@ The Trino project organizes regular meetings with contributors to improve collab
 * AWS engineers looking for review help
 * https://github.com/trinodb/trino/pull/24511
 * https://github.com/trinodb/trino/blob/master/lib/trino-hive-formats/src/main/java/io/trino/hive/formats/line/openxjson/README.md
+* another one cloud trail wrapper around json and openx json payload - separate serde
+* grok libs in trino?
 
 [31:38](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=1898s) Query pass through and Clickhouse performance
+
+* mosabua and dain explained how no security is done with query pass through
 
 [35:42](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=2142s) S3 access PR code review request
 
