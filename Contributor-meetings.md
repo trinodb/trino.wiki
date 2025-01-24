@@ -14,15 +14,39 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 23 Jan 2025
 
+[📹 Video recording on YouTube with timestamps](https://youtu.be/bRt6mo5yxYY)
+
+**Attendees**
+
 **Topics, notes and action items**
 
-* Trino Summit and 2024 recap with survey
-* Python UDF
-* Upcoming Trino Community Broadcast episodes about client protocol and preview web UI
-* Trino 469 status
-* User survey results and next steps
-   * Java client libraries to Java 11
-   * Remove Kinesis connector
+[0:00](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=0s) Introduction
+
+[0:44](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=44s) Trino Summit recap
+
+[2:00](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=120s) Trino 2024 recap and survey
+
+[2:50](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=170s) Python user-defined functions
+
+[3:47](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=227s) Upcoming Trino Community Broadcasts
+
+[5:34](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=334s) Trino 469 status
+
+[6:00](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=360s) User survey results - Kinesis connector and client Java requirement
+
+[8:41](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=521s) View support in the PostgreSQL connector
+
+[11:38](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=698s) Trino to Trino connector
+
+[15:58](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=958s) Data ingest with Trino
+
+[23:20](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=1400s) Ion, cloud trail  and grok and related serde format support
+
+[31:38](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=1898s) Query pass through and Clickhouse performance
+
+[35:42](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=2142s) S3 access PR code review request
+
+[38:05](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=2285s) Timezone database and Java 23 update and Jodatime
 
 # Trino Contributor Call, 13 Dec 2024
 
