@@ -24,29 +24,63 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 [0:44](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=44s) Trino Summit recap
 
+* https://trino.io/blog/2024/12/18/trino-summit-2024-quick-recap
+
 [2:00](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=120s) Trino 2024 recap and survey
+
+* https://trino.io/blog/2025/01/07/2024-and-beyond
 
 [2:50](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=170s) Python user-defined functions
 
+* https://trino.io/docs/current/udf/python.html
+* no longer experimental
+
 [3:47](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=227s) Upcoming Trino Community Broadcasts
+
+* Spooling client protocol mode
+* Preview Web UI
 
 [5:34](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=334s) Trino 469 status
 
+* Coming soon, one blocker still open
+
 [6:00](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=360s) User survey results - Kinesis connector and client Java requirement
+
+* Kinesis connector will be removed in 470
+* Client Java requirement for JDBC driver and CLI will be upped to Java 11 in 470
 
 [8:41](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=521s) View support in the PostgreSQL connector
 
+* Issue and PR will come for further discussion, Trino project
+
 [11:38](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=698s) Trino to Trino connector
+
+* we want contribution
+* https://github.com/trinodb/trino/issues/21791
+* collaboration ongoing, security credential passing through being worked on
+* looking for PR based off https://github.com/sajjoseph/trino/tree/add-trino-to-trino-connector
 
 [15:58](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=958s) Data ingest with Trino
 
+* Reverse use case of spooling
+* SQL-based for validation and more
+* Also so it works for any catalog
+
 [23:20](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=1400s) Ion, cloud trail  and grok and related serde format support
+
+* AWS engineers looking for review help
+* https://github.com/trinodb/trino/pull/24511
+* https://github.com/trinodb/trino/blob/master/lib/trino-hive-formats/src/main/java/io/trino/hive/formats/line/openxjson/README.md
 
 [31:38](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=1898s) Query pass through and Clickhouse performance
 
 [35:42](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=2142s) S3 access PR code review request
 
+* EdenKik working on PR for https://github.com/trinodb/trino/issues/24698
+
 [38:05](https://www.youtube.com/watch?v=bRt6mo5yxYY&t=2285s) Timezone database and Java 23 update and Jodatime
+
+* CI will break, working on update but there is no good solution
 
 # Trino Contributor Call, 13 Dec 2024
 
