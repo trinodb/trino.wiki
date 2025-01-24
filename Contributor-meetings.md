@@ -18,8 +18,6 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Attendees**
 
-## Attendees
-
 [mosabua](https://github.com/mosabua),  [dprophet](https://github.com/dprophet), [dougb](https://github.com/dougb)
 [wendigo](https://github.com/wendigo), [dain](https://github.com/dain),  [electrum](https://github.com/electrum), [edenkik](https://github.com/edenkik), [willmostly](https://github.com/willmostly), [pettyjamesm](https://github.com/pettyjamesm), [pettyjamesm](https://github.com/pettyjamesm), Ratul Dawar, shoham, xuanyu z
 
