@@ -21,7 +21,10 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics, notes and action items**
 
-* tbd
+* Changes in latest releases
+* Packaging work
+
+
 
 # Trino Contributor Call, 23 Jan 2025
 
