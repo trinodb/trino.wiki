@@ -81,13 +81,21 @@ https://github.com/trinodb/trino/pull/24963/files#diff-325c235700dd223981f3c23b9
 [29:06](https://www.youtube.com/watch?v=_SncZynXMFM&t=1746s) More about aws-proxy
 
 * https://github.com/trinodb/aws-proxy
-* 
+* overview from mosiac1
 
 [33:05](https://www.youtube.com/watch?v=_SncZynXMFM&t=1985s) Trino storage connector and secrets
 
+* working on improvements
+* https://github.com/snowlift/trino-storage
+
 [35:15](https://www.youtube.com/watch?v=_SncZynXMFM&t=2115s) Running fault-tolerant execution mode
 
+* still necessary to use both mode
+* FTE is slower and more expensnse
+
 [40:10](https://www.youtube.com/watch?v=_SncZynXMFM&t=2410s) Query analysis and Trino Gateway
+
+* explain plan usage
 
 # Trino Contributor Call, 23 Jan 2025
 
