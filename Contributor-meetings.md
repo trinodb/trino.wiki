@@ -12,19 +12,82 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
-
 # Trino Contributor Call, 27 Feb 2025
+
+[📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=_SncZynXMFM)
 
 **Attendees**
 
-* tbd
+[mosabua](https://github.com/mosabua),  [dprophet](https://github.com/dprophet), [dougb](https://github.com/dougb)
+[wendigo](https://github.com/wendigo), [dain](https://github.com/dain),  [pettyjamesm](https://github.com/pettyjamesm), [pettyjamesm](https://github.com/pettyjamesm), [nineinchnick](https://github.com/nineinchnick), [mosiac1](https://github.com/mosiac1), [georgewfisher](https://github.com/georgewfisher), Shoham Yamin,
 
 **Topics, notes and action items**
 
-* Changes in latest releases
-* Packaging work
+[0:00](https://www.youtube.com/watch?v=_SncZynXMFM&t=0s) Features from Trino 471
 
+* mosabua chat about .. 
+* AI functions, 
+* RPM removal and trino packaging work
+* local file system
+* Python UDF improvements,
 
+[3:35](https://www.youtube.com/watch?v=_SncZynXMFM&t=215s) Secret support
+
+* question from nineinchnick
+* CREATE SECRET and such for storage connector and dynamic catalogs
+* Secrets as first class citizen in SQL
+* CREATE SECRET, DROP SECRET, ALTER SECRET
+* snowflake has such commands
+
+[7:12](https://www.youtube.com/watch?v=_SncZynXMFM&t=432s) Dynamic catalog storage
+
+* question from mosiac1
+* Storage needs are very simple
+* Model after resource group plugin that stores in database if you implement
+
+[10:21](https://www.youtube.com/watch?v=_SncZynXMFM&t=621s) Java 24 
+
+* wendigo mentions jdk 24 coming next month,
+* requires Kafka update, release from the coming
+* Kudu and Phoenix will not work, dain and mosabua confirmed we will remove
+* mosabua to send PRs for removal
+* mosabua to write blog post
+
+[12:53](https://www.youtube.com/watch?v=_SncZynXMFM&t=773s) C# client work
+
+* mosabua, dain and georgewfisher working towards release on nuget.org
+
+[15:02](https://www.youtube.com/watch?v=_SncZynXMFM&t=902s) Azure and Hive metastore replacement work
+
+* georgewfisher asks about metastore replacment
+* longer discussion around Glue, aws-proxy and more
+
+[23:27](https://www.youtube.com/watch?v=_SncZynXMFM&t=1407s) Kafka event listener and storage
+
+* dougb brings up topics
+* trino query metrics json - breaking it into postgresl tables
+* https://github.com/bloomberg/datalake-query-ingester
+
+[25:53](https://www.youtube.com/watch?v=_SncZynXMFM&t=1553s) Ai functions testing
+
+* mosabua sharing tips and sending PR to improve
+* fun to look at code 
+https://github.com/trinodb/trino/pull/24963/files#diff-325c235700dd223981f3c23b9d9ff9c3ef68211f0112b07aa7caed3105bca849R67
+
+[26:20](https://www.youtube.com/watch?v=_SncZynXMFM&t=1580s) DuckDB connector experience
+
+* mosabua tested, sending docs PR
+
+[29:06](https://www.youtube.com/watch?v=_SncZynXMFM&t=1746s) More about aws-proxy
+
+* https://github.com/trinodb/aws-proxy
+* 
+
+[33:05](https://www.youtube.com/watch?v=_SncZynXMFM&t=1985s) Trino storage connector and secrets
+
+[35:15](https://www.youtube.com/watch?v=_SncZynXMFM&t=2115s) Running fault-tolerant execution mode
+
+[40:10](https://www.youtube.com/watch?v=_SncZynXMFM&t=2410s) Query analysis and Trino Gateway
 
 # Trino Contributor Call, 23 Jan 2025
 
