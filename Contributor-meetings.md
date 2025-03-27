@@ -12,6 +12,19 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
+
+# Trino Contributor Call, 27 Feb 2025
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua)
+
+**Topics, notes and action items**
+
+* Java 24
+* Core tarball and docker image - packages project
+* 
+
 # Trino Contributor Call, 27 Feb 2025
 
 [📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=_SncZynXMFM)
