@@ -13,17 +13,42 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Meeting notes and other details are captured on this page. 
 
 
-# Trino Contributor Call, 27 Feb 2025
+# Trino Contributor Call, 27 Mar 2025
+
+[📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=xFriHS-2v7M)
 
 **Attendees**
 
-[mosabua](https://github.com/mosabua)
+[mosabua](https://github.com/mosabua), 
+[wendigo](https://github.com/wendigo), 
+[dain](https://github.com/dain),  
+[pettyjamesm](https://github.com/pettyjamesm), 
+[RoeyoOgen](https://github.com/RoeyoOgen),
+[xkrogen](https://github.com/xkrogen),
+[monimiller](https://github.com/monimiller),
+zhaner08
 
 **Topics, notes and action items**
 
-* Java 24
-* Core tarball and docker image - packages project
-* 
+[0:00](https://www.youtube.com/watch?v=xFriHS-2v7M) Trino 473 and 474, Packaging
+
+* 473 breakage - use 474
+* Kudu and Phoenix removal
+* Packaging - core tarball and core docker image, demo coming
+
+[3:07](https://www.youtube.com/watch?v=xFriHS-2v7M&t=187s) Java 24
+
+[5:30](https://www.youtube.com/watch?v=xFriHS-2v7M&t=330s) Query history storage in Trino and Trino Gateway with UI for access
+
+[30:25](https://www.youtube.com/watch?v=xFriHS-2v7M&t=1825s) Trino cluster status tracking and Trino Gateway, health metric
+
+[36:02](https://www.youtube.com/watch?v=xFriHS-2v7M&t=2162s) Issue with Apache Airflow operator
+
+[40:05](https://www.youtube.com/watch?v=xFriHS-2v7M&t=2405s) Unity Catalog support removal
+
+[42:01](https://www.youtube.com/watch?v=xFriHS-2v7M&t=2521s) Partition projection
+
+[44:00](https://www.youtube.com/watch?v=xFriHS-2v7M&t=2640s) Iceberg branching and geospatial data types
 
 # Trino Contributor Call, 27 Feb 2025
 
@@ -32,7 +57,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Attendees**
 
 [mosabua](https://github.com/mosabua),  [dprophet](https://github.com/dprophet), [dougb](https://github.com/dougb)
-[wendigo](https://github.com/wendigo), [dain](https://github.com/dain),  [pettyjamesm](https://github.com/pettyjamesm), [pettyjamesm](https://github.com/pettyjamesm), [nineinchnick](https://github.com/nineinchnick), [mosiac1](https://github.com/mosiac1), [georgewfisher](https://github.com/georgewfisher), Shoham Yamin,
+[wendigo](https://github.com/wendigo), [dain](https://github.com/dain),  [pettyjamesm](https://github.com/pettyjamesm), [nineinchnick](https://github.com/nineinchnick), [mosiac1](https://github.com/mosiac1), [georgewfisher](https://github.com/georgewfisher), Shoham Yamin,
 
 **Topics, notes and action items**
 
