@@ -35,18 +35,58 @@ zhaner08
 * 473 breakage - use 474
 * Kudu and Phoenix removal
 * Packaging - core tarball and core docker image, demo coming
+* Released Trino 474 to fix breaking issues in 473
+* Removed Kudu and Phoenix connectors in 473 release due to Java 24 compatibility
+* Introduced core tarball with minimal required plugins
+* New packaging repository demonstrates custom tarball/Docker container creation
+* Docker demo coming in community broadcast in ~3 weeks
 
 [3:07](https://www.youtube.com/watch?v=xFriHS-2v7M&t=187s) Java 24
 
+* used on container now
+* wait for release or two before we make it a requirement
+* we can roll back to 23
+* not using any API
+* Planning to make Java 24 a hard requirement in 1-2 releases
+* No current usage of Java 24-specific APIs, can rollback to Java 23 if needed
+* Major changes addressed:
+* Removed security manager affecting Kerberos authentication
+* Updated Kafka client to 4.0 for Java 24 compatibility
+* Removed Zookeeper mode
+
 [5:30](https://www.youtube.com/watch?v=xFriHS-2v7M&t=330s) Query history storage in Trino and Trino Gateway with UI for access
+
+* Proposal to move query UI from coordinator memory to external backend storage
+* Key design considerations:
+* Storage options flexible (S3, REST, JDBC, etc.)
+* Need robust API for query fetching with search/paging
+* Two UI views needed: Summary list view with search capability
+* Detailed single query view
+* Plan to use new preview UI components (Material UI) rather than current UI
+* Long-term goal: disable coordinator UI and centralize through gateway
+* Need to determine handling of:
+* Running queries tracking
+* Query creation/completion events
+* Coordinator API extensions for gateway
 
 [30:25](https://www.youtube.com/watch?v=xFriHS-2v7M&t=1825s) Trino cluster status tracking and Trino Gateway, health metric
 
 [36:02](https://www.youtube.com/watch?v=xFriHS-2v7M&t=2162s) Issue with Apache Airflow operator
 
+* https://github.com/apache/airflow/issues/46808
+* https://github.com/apache/airflow/pull/46997
+* Airflow integration issues with SQL execute operator and XCOM cancellation
+
+
 [40:05](https://www.youtube.com/watch?v=xFriHS-2v7M&t=2405s) Unity Catalog support removal
 
+* Unity catalog support removed from Trino open source due to deprecated Thrift protocol
+* https://github.com/trinodb/trino.io/pull/791
+
 [42:01](https://www.youtube.com/watch?v=xFriHS-2v7M&t=2521s) Partition projection
+
+* https://github.com/trinodb/trino/issues/17641
+* Request for partition projection functionality improvements (ticket #4408)
 
 [44:00](https://www.youtube.com/watch?v=xFriHS-2v7M&t=2640s) Iceberg branching and geospatial data types
 
