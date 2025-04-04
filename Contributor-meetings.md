@@ -3,15 +3,24 @@ The Trino project organizes regular meetings with contributors to improve collab
 # General information
 
 * Trino Contributor Congregations are in-person meetings, typically run the day after Trino Fest or Trino Summit.
-* Trino Contributor Calls are virtual events, typically scheduled for every fourth Thursday of the month.
+* Trino Contributor Calls are virtual events, typically scheduled for every fourth Wednesday of the month
 * Anyone can attend. 
 * Attendees can request invites from the Manfred Moser on slack 
 * Attendees can also just join on the day, connections details are announced just prior to the event on slack or on this page.
 * Event dates are announced on [slack](https://trino.io/slack), [LinkedIn](https://www.linkedin.com/company/18987599/admin/feed/posts/), and added to the [Trino events calendar](https://trino.io/community#events).
-* Topics can be suggested prior to the event by updating this page or during the meeting.
+* Topics can be suggested prior to the event by updating this page, pinging a maintainer with the topic on slack, or during the meeting.
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
+# Trino Contributor and Maintainer Call, 23 Apr 2025
+
+**Attendees**
+
+**Topics, notes and action items**
+
+* Status update on Java 24 adoption
+* Trino packaging update
+* Trino query UI introduction
 
 # Trino Contributor Call, 27 Mar 2025
 
