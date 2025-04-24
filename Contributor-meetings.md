@@ -21,6 +21,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Status update on Java 24 adoption
 * Trino packaging update
 * Trino query UI introduction
+* OpenMetrics Support: Gaps in JVM Metric Coverage and Best Practices Post-JMX Exporter
 
 # Trino Contributor Call, 27 Mar 2025
 
