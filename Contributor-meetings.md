@@ -14,14 +14,43 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 23 Apr 2025
 
+[📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=WeQOo_JzYqA)
+
 **Attendees**
+
+[mosabua](https://github.com/mosabua), 
+[pettyjamesm](https://github.com/pettyjamesm), 
+[xkrogen](https://github.com/xkrogen),
+[dprophet](https://github.com/dprophet),
+[martint](https://github.com/martint),
+[nineinchnick](https://github.com/nineinchnick),
+lozbrown, omar raiflerlfer 
+
 
 **Topics, notes and action items**
 
-* Status update on Java 24 adoption
-* Trino packaging update
-* Trino query UI introduction
-* OpenMetrics Support: Gaps in JVM Metric Coverage and Best Practices Post-JMX Exporter
+[0:00](https://www.youtube.com/watch?v=WeQOo_JzYqA) Introduction
+
+[1:00](https://www.youtube.com/watch?v=WeQOo_JzYqA&t=60s) OpenMetrics, JMX, metrics endpoint access and more 
+
+* https://github.com/trinodb/trino/issues/24725
+* https://github.com/trinodb/trino/issues/21056
+
+[29:30](https://www.youtube.com/watch?v=WeQOo_JzYqA&t=1770s) Trino 475 and issues with 474
+
+[32:50](https://www.youtube.com/watch?v=WeQOo_JzYqA&t=1970s) Java 24 adoption status
+
+[34:40](https://www.youtube.com/watch?v=WeQOo_JzYqA&t=2080s) Trino packaging
+
+* https://github.com/trinodb/trino-packages
+
+[38:00](https://www.youtube.com/watch?v=WeQOo_JzYqA&t=2280s) Trino query UI 
+
+* https://github.com/trinodb/trino-query-ui
+
+[43:10](https://www.youtube.com/watch?v=WeQOo_JzYqA&t=2590s) Maintainer per connector/plugin
+
+[46:50](https://www.youtube.com/watch?v=WeQOo_JzYqA&t=2810s) OpenMetrics for Trino Gateway
 
 # Trino Contributor Call, 27 Mar 2025
 
