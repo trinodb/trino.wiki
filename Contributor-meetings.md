@@ -24,6 +24,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 [dprophet](https://github.com/dprophet),
 [martint](https://github.com/martint),
 [nineinchnick](https://github.com/nineinchnick),
+[robertzych](https://github.com/robertzych)
 lozbrown, omar raiflerlfer 
 
 
