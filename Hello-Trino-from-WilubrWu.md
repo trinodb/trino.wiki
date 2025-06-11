@@ -1,1 +1,1 @@
-fun fun fun
+Hello, we are working on trino from HUAWEI Cloud.
