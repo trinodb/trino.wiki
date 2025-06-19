@@ -12,6 +12,16 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
+
+# Trino Contributor Call, 26 Jun 2025
+
+**Attendees**
+
+**Topics, notes and action items**
+
+* Upgrade to Java 24 ✅ 
+* your suggested topic
+
 # Trino Contributor Call, 23 Apr 2025
 
 [📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=WeQOo_JzYqA)
@@ -26,7 +36,6 @@ The Trino project organizes regular meetings with contributors to improve collab
 [nineinchnick](https://github.com/nineinchnick),
 [robertzych](https://github.com/robertzych)
 lozbrown, omar raiflerlfer 
-
 
 **Topics, notes and action items**
 
