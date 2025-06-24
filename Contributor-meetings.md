@@ -13,14 +13,14 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Meeting notes and other details are captured on this page. 
 
 
-# Trino Contributor Call, 26 Jun 2025
+# Trino Contributor Call, 27 Jun 2025
 
 **Attendees**
 
 **Topics, notes and action items**
 
 * Upgrade to Java 24 ✅ 
-* your suggested topic
+* Your suggested topic
 
 # Trino Contributor Call, 23 Apr 2025
 
