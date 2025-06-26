@@ -19,7 +19,10 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics, notes and action items**
 
-* Upgrade to Java 24 ✅ 
+* History server demo and discussion - Roey
+* Experience with benchto - Roey
+* Upgrade to Java 24 ✅ - mosabua
+* TSF info and support docs on website - mosabua
 * Your suggested topic
 
 # Trino Contributor Call, 23 Apr 2025
