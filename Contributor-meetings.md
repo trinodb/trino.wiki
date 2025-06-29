@@ -12,7 +12,6 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
-
 # Trino Contributor Call, 27 Jun 2025
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/BJUCHb43loE)
@@ -24,23 +23,25 @@ The Trino project organizes regular meetings with contributors to improve collab
 [xkrogen](https://github.com/xkrogen),
 [dprophet](https://github.com/dprophet),
 [martint](https://github.com/martint),
-
-
-
- omar raiflerlfer 
+[wendigo](https://github.com/wendigo), 
+[dain](https://github.com/dain),  
+[RoeyoOgen](https://github.com/RoeyoOgen),
+[vishalya](https://github.com/vishalya),
+Carlos Benavides
 
 **Topics, notes and action items**
 
-[0:00](https://www.youtube.com/watch?v=BJUCHb43loE) Query history server discussion
-[11:31](https://www.youtube.com/watch?v=BJUCHb43loE&t=691s) Performance testing, performance regression testing, and benchto considered legacy
-[17:18](https://www.youtube.com/watch?v=BJUCHb43loE&t=1038s) Java 24
-[21:02](https://www.youtube.com/watch?v=BJUCHb43loE&t=1262s) Trino Software Foundation info and support, and plan for component/plugin maintainers
-[26:40](https://www.youtube.com/watch?v=BJUCHb43loE&t=1600s) Trino packaging next steps - aim for smaller tarball and container
-[30:52](https://www.youtube.com/watch?v=BJUCHb43loE&t=1852s) OPA, rego, and more tooling and improvements
-[33:52](https://www.youtube.com/watch?v=BJUCHb43loE&t=2032s) Subquery caching and other performance work
-[38:30](https://www.youtube.com/watch?v=BJUCHb43loE&t=2310s) Lakehouse connector and metastores
-[41:44](https://www.youtube.com/watch?v=BJUCHb43loE&t=2504s) Access control on storage layer, grant/revoke, and passthrough
+- [0:00](https://www.youtube.com/watch?v=BJUCHb43loE) Query history server discussion
+- [11:31](https://www.youtube.com/watch?v=BJUCHb43loE&t=691s) Performance testing, performance regression testing, and benchto considered legacy
+- [17:18](https://www.youtube.com/watch?v=BJUCHb43loE&t=1038s) Java 24
+- [21:02](https://www.youtube.com/watch?v=BJUCHb43loE&t=1262s) Trino Software Foundation info and support, and plan for component/plugin maintainers
+- [26:40](https://www.youtube.com/watch?v=BJUCHb43loE&t=1600s) Trino packaging next steps - aim for smaller tarball and container
+- [30:52](https://www.youtube.com/watch?v=BJUCHb43loE&t=1852s) OPA, rego, and more tooling and improvements
+- [33:52](https://www.youtube.com/watch?v=BJUCHb43loE&t=2032s) Subquery caching and other performance work
+- [38:30](https://www.youtube.com/watch?v=BJUCHb43loE&t=2310s) Lakehouse connector and metastores
+- [41:44](https://www.youtube.com/watch?v=BJUCHb43loE&t=2504s) Access control on storage layer, grant/revoke, and passthrough
 
+More transcript notes at https://notes.granola.ai/d/2181ffde-b0cf-4d2d-b7b4-793e6624d123
 
 # Trino Contributor Call, 23 Apr 2025
 
