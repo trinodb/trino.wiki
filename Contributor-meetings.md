@@ -14,6 +14,10 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 23 Jul 2025
 
+**Attendees**
+
+**Topics, notes and action items**
+
 # Trino Contributor Call, 27 Jun 2025
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/BJUCHb43loE)
