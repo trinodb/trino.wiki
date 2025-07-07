@@ -18,6 +18,8 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics, notes and action items**
 
+* Teradata connector
+
 # Trino Contributor Call, 27 Jun 2025
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/BJUCHb43loE)
