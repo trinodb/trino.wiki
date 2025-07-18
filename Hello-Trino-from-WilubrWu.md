@@ -1,1 +1,1 @@
-Hello, we are working on trino from HUAWEI Cloud.
+Hello Trino world.
