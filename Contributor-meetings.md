@@ -18,7 +18,9 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics, notes and action items**
 
+* Release update and changes for binaries
 * Teradata connector
+
 
 # Trino Contributor Call, 27 Jun 2025
 
