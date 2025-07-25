@@ -14,13 +14,26 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 23 Jul 2025
 
+[📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=TpacnxoiuSQ)
+
 **Attendees**
+
+[mosabua](https://github.com/mosabua), 
+[xkrogen](https://github.com/xkrogen),
+[dprophet](https://github.com/dprophet),
+[dain](https://github.com/dain),  
+[RoeyoOgen](https://github.com/RoeyoOgen),
+[nineinchnick](https://github.com/nineinchnick),
+Omar Raifler, 
+Others - see video
 
 **Topics, notes and action items**
 
-* Release update and changes for binaries
-* Teradata connector
-
+[0:00](https://www.youtube.com/watch?v=TpacnxoiuSQ) Introduction and release update
+[6:36](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=396s) Teradata connector
+[24:46](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=1486s) Trino history server
+[40:45](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=2445s) Client protocol security and slug
+[44:45](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=2685s) Trino views and interoperability with other engines
 
 # Trino Contributor Call, 27 Jun 2025
 
