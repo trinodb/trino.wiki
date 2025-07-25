@@ -29,11 +29,12 @@ Others - see video
 
 **Topics, notes and action items**
 
-[0:00](https://www.youtube.com/watch?v=TpacnxoiuSQ) Introduction and release update
-[6:36](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=396s) Teradata connector
-[24:46](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=1486s) Trino history server
-[40:45](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=2445s) Client protocol security and slug
-[44:45](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=2685s) Trino views and interoperability with other engines
+- [0:00](https://www.youtube.com/watch?v=TpacnxoiuSQ) Introduction and release update
+- [6:36](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=396s) Teradata connector
+- [24:46](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=1486s) Trino history server
+   - https://github.com/trinodb/trino/issues/26238
+- [40:45](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=2445s) Client protocol security and slug
+- [44:45](https://www.youtube.com/watch?v=TpacnxoiuSQ&t=2685s) Trino views and interoperability with other engines
 
 # Trino Contributor Call, 27 Jun 2025
 
