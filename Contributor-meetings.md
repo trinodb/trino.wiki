@@ -14,9 +14,33 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 27 Aug 2025
 
+[📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=PPVNeuV4w18)
+
 **Attendees**
 
+[mosabua](https://github.com/mosabua), 
+[xkrogen](https://github.com/xkrogen),
+[dprophet](https://github.com/dprophet),
+[dain](https://github.com/dain),  
+[OmerRaifler](https://github.com/OmerRaifler)
+[wendigo](https://github.com/wendigo), 
+[dain](https://github.com/dain),  
+[vishalya](https://github.com/vishalya),
+[Praveen2112](https://github.com/Praveen2112), 
+[losipiuk](https://github.com/losipiuk)
+
 **Topics, notes and action items**
+
+[0:00](https://www.youtube.com/watch?v=PPVNeuV4w18) Trino 477 release ETA and discussion 
+[3:25](https://www.youtube.com/watch?v=PPVNeuV4w18&t=205s) Trino Gateway 16 release
+[4:40](https://www.youtube.com/watch?v=PPVNeuV4w18&t=280s) Iceberg v3 support 
+[5:35](https://www.youtube.com/watch?v=PPVNeuV4w18&t=335s) Trino history server development
+[10:00](https://www.youtube.com/watch?v=PPVNeuV4w18&t=600s) Trino ODBC driver project
+[13:30](https://www.youtube.com/watch?v=PPVNeuV4w18&t=810s) Cluster stats endpoint with all worker data for Trino Gateway
+[28:27](https://www.youtube.com/watch?v=PPVNeuV4w18&t=1707s) Java 25 requirement coming in September
+[31:10](https://www.youtube.com/watch?v=PPVNeuV4w18&t=1870s) CatalogHandle removal
+[31:45](https://www.youtube.com/watch?v=PPVNeuV4w18&t=1905s) ODBC driver release plans
+[36:20](https://www.youtube.com/watch?v=PPVNeuV4w18&t=2180s) End
 
 # Trino Contributor Call, 23 Jul 2025
 
