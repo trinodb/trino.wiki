@@ -14,6 +14,10 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 24 Sep 2025
 
+**Attendees**
+
+**Topics, notes and action items**
+
 * Trino Gateway 16
 * trino-odbc
 * trino-opa-tools
