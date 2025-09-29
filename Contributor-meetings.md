@@ -43,56 +43,56 @@ Planned topic
 * Status of 477
 * Java 25 adoption
 
-- [0:00](https://www.youtube.com/watch?v=YxEo_C2pKHg) Welcome and Introductions 
+[0:00](https://www.youtube.com/watch?v=YxEo_C2pKHg) Welcome and Introductions 
 
 Manfred kicks off the call.
 
-- [0:33](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=33s) Trino Gateway 16 release 
+[0:33](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=33s) Trino Gateway 16 release 
 
 Manfred announced the release of Trino Gateway 16, noting that it still uses the
 old release process and that automation efforts are ongoing.
 
-- [2:15](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=135s) Trino Release Notes (477/478)
+[2:15](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=135s) Trino Release Notes (477/478)
 
 A major discussion on the difficulty of getting release notes ready for Trino
 releases (e.g., 477/478). Maintainers are urged to help clarify content in the
 release notes PR to avoid release delays. The community is still looking for
 ways to improve this process.
 
-- [08:42](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=522s) Trino ODBC driver project
+[08:42](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=522s) Trino ODBC driver project
 
 The Trino ODBC driver project, donated by Riley, is now running. Eric is
 involved in development, which currently focuses on addressing issues like
 buffer overflows and improving error handling/mapping to Trino natives.
 
-- [13:10](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=790s) Client-side caching and security in ODBC
+[13:10](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=790s) Client-side caching and security in ODBC
 
 Eric advocated for integrating DuckDB-like client-side caching into the ODBC
 driver to improve performance, especially for BI tools that "waterboard" the
 backend with recursive lookups and metadata queries. This led to a discussion
-with Dane and Martin about the complexities of building cache keys that account
+with Dain and Martin about the complexities of building cache keys that account
 for access control (e.g., OPA policies).
 
-- [19:58](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=1198s) Trino OPA Tools Repository
+[19:58](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=1198s) Trino OPA Tools Repository
 
 Manfred and Pablo introduced the new Trino OPA Tools repository as a playground
 for tooling around OPA integration, including a policy to help users migrate
 away from Ranger.
 
-- [22:09](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=1329s) Trino-to-Trino connector
+[22:09](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=1329s) Trino-to-Trino connector
 
 Update	Saj and Eric provided an update on the Trino-to-Trino connector, noting
 that the new spooling protocol has led to very quick results, making it harder
 for users to realize they are running bad/expensive queries. An idea for a
 policy to kill bad queries based on spool size was discussed.
 
-- [26:06](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=1566s) Trino-to-Trino and cloud connectivity	
+[26:06](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=1566s) Trino-to-Trino and cloud connectivity	
 
 James joined, and the discussion shifted to using the Trino-to-Trino connector
 to link cloud services like Athena down to on-premises data centers,
 particularly for environments with strict legal constraints (like GDPR).
 
-- [28:13](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=1693s) Iceberg maintenance and OPTIMIZE issues
+[28:13](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=1693s) Iceberg maintenance and OPTIMIZE issues
 
 Roy raised an issue where the OPTIMIZE command on large Iceberg partitions can
 lead to stuck writer tasks because the split generator initially focuses on one
@@ -100,7 +100,7 @@ partition, blocking the pipeline. Potential solutions discussed included
 applying table partitioning to the scan part of OPTIMIZE and the possibility of
 reintroducing scaled writers for optimize.
 
-- [46:04](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=2764s) Final plea for release notes quality
+[46:04](https://www.youtube.com/watch?v=YxEo_C2pKHg&t=2764s) Final plea for release notes quality
 
 Martin made a final call for all maintainers to improve the quality of release
 notes, emphasizing the need to focus on user impact and adopting a non-technical
