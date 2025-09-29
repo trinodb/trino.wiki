@@ -20,6 +20,8 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 24 Sep 2025
 
+[📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=YxEo_C2pKHg)
+
 **Attendees**
 
 [mosabua](https://github.com/mosabua), 
