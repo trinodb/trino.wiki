@@ -38,6 +38,18 @@ Alex
 
 **Topics, notes and action items**
 
+[00:09](https://www.youtube.com/watch?v=OpEUcucckZs&t=9s) Teradata Connector: PR and Licensing Update
+
+[05:43](https://www.youtube.com/watch?v=OpEUcucckZs&t=343s) Iceberg Optimize: Scaling Problems and Parallelism
+
+[12:21](https://www.youtube.com/watch?v=OpEUcucckZs&t=741s) Project Updates: Releases and UI Refactoring
+
+[16:51](https://www.youtube.com/watch?v=OpEUcucckZs&t=1011s) Trino Gateway: Resource Groups and Queuing
+
+[24:06](https://www.youtube.com/watch?v=OpEUcucckZs&t=1446s) Client Drivers: OAuth, New APIs, and Spooling
+
+[38:28](https://www.youtube.com/watch?v=OpEUcucckZs&t=2308s) Wrap Up
+
 # Trino Contributor Call, 24 Sep 2025
 
 [📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=YxEo_C2pKHg)
