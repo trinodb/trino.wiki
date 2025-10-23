@@ -14,7 +14,27 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 22 Oct 2025
 
+[📹 Video recording on YouTube with timestamps](https://youtu.be/OpEUcucckZs)
+
 **Attendees**
+
+Manfred Moser (Host, [@mosabua](https://github.com/mosabua))
+
+James
+
+Erik Anderson
+
+Erik Krogen
+
+Satish Chintahippu ([@sc250072](https://github.com/sc250072))
+
+Eden Kiknadze
+
+Saj
+
+Vishal
+
+Alex
 
 **Topics, notes and action items**
 
