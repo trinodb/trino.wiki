@@ -18,37 +18,37 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Attendees**
 
-Manfred Moser (Host, [@mosabua](https://github.com/mosabua))
-
-James
-
-Erik Anderson
-
-Erik Krogen
-
-Satish Chintahippu ([@sc250072](https://github.com/sc250072))
-
-Eden Kiknadze
-
-Saj
-
-Vishal
-
-Alex
+[mosabua](https://github.com/mosabua) (Host and organizer), 
+[dprophet](https://github.com/dprophet), [pettyjamesm](https://github.com/pettyjamesm), [xkrogen](https://github.com/xkrogen),
+[vishalya](https://github.com/vishalya), [sajjoseph](https://github.com/sajjoseph), Satish Chintahippu ([@sc250072](https://github.com/sc250072)), Eden Kiknadze
 
 **Topics, notes and action items**
 
 [00:09](https://www.youtube.com/watch?v=OpEUcucckZs&t=9s) Teradata Connector: PR and Licensing Update
 
+Satish provided an update on the Teradata connector PR. The license is being updated to be similar to the Oracle JDBC driver, which should unblock redistribution. Satish requested help from the Trino team (Dane/David) to configure secrets in the GitHub workflow for the Teradata integration tests. Manfred agreed to start a group chat for provisioning the secrets
+
 [05:43](https://www.youtube.com/watch?v=OpEUcucckZs&t=343s) Iceberg Optimize: Scaling Problems and Parallelism
 
-[12:21](https://www.youtube.com/watch?v=OpEUcucckZs&t=741s) Project Updates: Releases and UI Refactoring
+Eden discussed two scaling problems when running OPTIMIZE on large Iceberg tables due to a single-writer bottleneck.
+PR #26632 was mentioned as a proposed solution to use round-robin file reading to allow more than one writer for parallelism between partitions. Issue #27020 discusses scaling up the number of writers per partition based on data size
+
+[12:21](https://www.youtube.com/watch?v=OpEUcucckZs&t=741s) Project Updates: Releases and UI Refactoring\
+
+Releases: The 477 release was discussed; the 478 release is being prepared with plans to publish more binaries.
+Preview UI: The Trino Query UI is being refactored into a reusable React component for use in the Preview UI.
 
 [16:51](https://www.youtube.com/watch?v=OpEUcucckZs&t=1011s) Trino Gateway: Resource Groups and Queuing
 
+Vishal proposed a discussion on implementing rate limiting/resource groups in Trino Gateway. The consensus was that queuing should be done at the gateway layer to avoid incorrect routing decisions, with existing implementations from Starburst and others cited as precedent
+
 [24:06](https://www.youtube.com/watch?v=OpEUcucckZs&t=1446s) Client Drivers: OAuth, New APIs, and Spooling
 
+dprophet presented a detailed proposal for modernizing OAuth support in the Python, JDBC, and ODBC drivers. The plan includes support for Client Credentials (M2M), Device Grant, and Protected Resource Metadata for autodiscovery.
+
 [38:28](https://www.youtube.com/watch?v=OpEUcucckZs&t=2308s) Wrap Up
+
+Manfred concluded the call to begin reviewing the Trino 478 release notes.
 
 # Trino Contributor Call, 24 Sep 2025
 
