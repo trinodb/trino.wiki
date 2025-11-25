@@ -106,10 +106,10 @@ New API in ConnectorMetadata:
 
 ```java
 /**
- * Canonicalizes the provided SQL identifier according to connector-specific rules
+ * Canonicalizes the provided undelimited SQL identifier according to connector-specific rules
  * for the purpose of providing the name in metadata APIs
  */
-default String canonicalize(String identifier, boolean delimited) {
+default String canonicalize(String identifier) {
     // default implementation normalizes according to standard SQL rules
     ...
 }
@@ -131,7 +131,7 @@ SELECT * FROM some_table
 ```
 
 The syntax tree contains an `Identifier("some_table", NON-DELIMITED)` for the table reference. During analysis, the engine calls
-`connectorMetadata.canonicalize("some_table", false)` to obtain `SOME_TABLE` in the case of a SQL-compliant connector. This
+`connectorMetadata.canonicalize("some_table")` to obtain `SOME_TABLE` in the case of a SQL-compliant connector. This
 name is then used to fetch table metadata via `connectorMetadata.getTableHandle()`.
 
 Other principles:
