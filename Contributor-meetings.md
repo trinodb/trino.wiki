@@ -25,15 +25,15 @@ laurence brown, omer raifler, blake jones
 
 **Topics, notes and action items**
 
-1. Intro & Trino Gateway Release
+[[00:27](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=27)]. Intro & Trino Gateway Release
 
 Manfred (mosabua) opened the call, noting it is likely the last one of the year.
 
-He mentioned that Trino Gateway is working towards a release before the end of the year [[00:27](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=27)].
+He mentioned that Trino Gateway is working towards a release before the end of the year 
 
-2. Iceberg Support & Roadmap
+[[00:48](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=48)] Iceberg Support & Roadmap
 
-Roey Ogen raised concerns about Iceberg at scale (dangling deletes, Z-order, v3 support) and asked if Iceberg is considered a "first-class citizen" in Trino [[00:48](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=48)].
+Roey Ogen raised concerns about Iceberg at scale (dangling deletes, Z-order, v3 support) and asked if Iceberg is considered a "first-class citizen" in Trino .
 
 Manfred confirmed it is definitely a first-class citizen.
 
@@ -74,6 +74,7 @@ Mateusz confirmed the change looks fine since the plugin has its own isolated cl
 Omer Raifler asked about his metrics PR. Mateusz believed it had already been merged [[31:48](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=1908)].
 
 Release Automation: Manfred asked about automating Docker releases for Trino Gateway. Mateusz explained the current state of Airlift's release flow (GitHub Packages) and the need for credentials to push to Docker Hub [[32:46](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=1966)].
+
 # Trino Contributor Call, 22 Oct 2025
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/OpEUcucckZs)
