@@ -12,6 +12,8 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
 
+# Trino Contributor Call, 26 Nov 2025
+
 # Trino Contributor Call, 22 Oct 2025
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/OpEUcucckZs)
