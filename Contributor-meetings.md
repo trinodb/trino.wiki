@@ -25,7 +25,6 @@ laurence brown, omer raifler, blake jones
 
 **Topics, notes and action items**
 
-Meeting Summary
 1. Intro & Trino Gateway Release
 
 Manfred (mosabua) opened the call, noting it is likely the last one of the year.
