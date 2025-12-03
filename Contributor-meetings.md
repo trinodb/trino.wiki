@@ -11,6 +11,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Topics can be suggested prior to the event by updating this page, pinging a maintainer with the topic on slack, or during the meeting.
 * [📹 Video recordings are posted on the dedicated YouTube playlist](https://www.youtube.com/playlist?list=PLFnr63che7wYkKTBWGulzVbzLSV_wrSBq&playnext=1&index=1) starting with the April 2024 call.
 * Meeting notes and other details are captured on this page. 
+* Support mosabua for hosting, video recording and editing, and notes at https://github.com/sponsors/mosabua
 
 # Trino Contributor Call, 26 Nov 2025
 
