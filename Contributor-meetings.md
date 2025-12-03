@@ -25,55 +25,43 @@ laurence brown, omer raifler, blake jones
 
 **Topics, notes and action items**
 
-[[00:27](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=27)]. Intro & Trino Gateway Release
+[00:27](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=27) Intro & Trino Gateway Release
 
-Manfred (mosabua) opened the call, noting it is likely the last one of the year.
+Manfred (mosabua) opened the call, noting it is likely the last one of the year. He mentioned that Trino Gateway is working towards a release before the end of the year 
 
-He mentioned that Trino Gateway is working towards a release before the end of the year 
+[00:48](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=48) Iceberg Support & Roadmap
 
-[[00:48](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=48)] Iceberg Support & Roadmap
+Roey Ogen raised concerns about Iceberg at scale (dangling deletes, Z-order, v3 support) and asked if Iceberg is considered a "first-class citizen" in Trino . Manfred confirmed it is definitely a first-class citizen. Raunaq Morarka explained the development challenges: complex features require dedicated time, and contributors often rotate in and out. He noted that Z-order is largely superseded by liquid clustering (driven by Databricks/Delta features), making it less of a priority. Suggestion: Keep contributions small and targeted (e.g., procedures for dangling deletes) to get them reviewed and merged faster
 
-Roey Ogen raised concerns about Iceberg at scale (dangling deletes, Z-order, v3 support) and asked if Iceberg is considered a "first-class citizen" in Trino .
+[[08:55](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=535)] Resource Groups & Query Management
 
-Manfred confirmed it is definitely a first-class citizen.
+Roey asked why Resource Groups don't kill queries that exceed quotas 
+Raunaq clarified that Resource Groups were designed by Facebook purely for admission control, not runtime resource management 
 
-Raunaq Morarka explained the development challenges: complex features require dedicated time, and contributors often rotate in and out. He noted that Z-order is largely superseded by liquid clustering (driven by Databricks/Delta features), making it less of a priority [[05:56](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=356)].
+Advice: To manage memory or "hogging" queries, use query_max_memory_per_node or Fault Tolerant Execution (FTE), which can kill and retry tasks based on resource constraints
 
-Suggestion: Keep contributions small and targeted (e.g., procedures for dangling deletes) to get them reviewed and merged faster [[07:11](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=431)].
+[14:48](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=888) Iceberg Production Issues (Split/FileSystem Errors)
 
-3. Resource Groups & Query Management
+Doug Balog reported production issues (referencing #26262 and #26853) involving "cannot open split" errors during concurrent operations and snapshot expiratio
 
-Roey asked why Resource Groups don't kill queries that exceed quotas [[08:55](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=535)].
+Raunaq and Mateusz (wendigo) suggested using OpenTelemetry traces or enabling debug logging on the file system wrapper to trace the chain of events .
 
-Raunaq clarified that Resource Groups were designed by Facebook purely for admission control, not runtime resource management [[09:26](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=566)].
+James Petty noted that many "S3-compatible" storage systems have subtle incompatibilities that can cause such issues.
 
-Advice: To manage memory or "hogging" queries, use query_max_memory_per_node or Fault Tolerant Execution (FTE), which can kill and retry tasks based on resource constraints [[13:41](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=821)].
+[23:36](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=1416) PR: Iceberg Identifier Fields
 
-4. Iceberg Production Issues (Split/FileSystem Errors)
-
-Doug Balog reported production issues (referencing #26262 and #26853) involving "cannot open split" errors during concurrent operations and snapshot expiration [[14:48](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=888)].
-
-Raunaq and Mateusz (wendigo) suggested using OpenTelemetry traces or enabling debug logging on the file system wrapper to trace the chain of events [[19:43](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=1183)].
-
-James Petty noted that many "S3-compatible" storage systems have subtle incompatibilities that can cause such issues [[22:58](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=1378)].
-
-5. PR: Iceberg Identifier Fields
-
-Laurence Brown discussed PR #27026, which preserves identifier fields in Iceberg metadata—critical for Flink upsert workflows [[23:36](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=1416)].
-
+Laurence Brown discussed PR #27026, which preserves identifier fields in Iceberg metadata—critical for Flink upsert workflows [].
 The group agreed to ping Martin for a final review.
 
-6. PR: Ranger Plugin Jetty Downgrade
+[29:22](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=1762) PR: Ranger Plugin Jetty Downgrade
 
-Laurence also raised a PR regarding a Jetty version downgrade in the Ranger plugin.
+Laurence also raised a PR regarding a Jetty version downgrade in the Ranger plugin. Mateusz confirmed the change looks fine since the plugin has its own isolated classpath.
 
-Mateusz confirmed the change looks fine since the plugin has its own isolated classpath [[29:22](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=1762)].
+[32:46](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=1966) Other Updates
 
-7. Other Updates
+Omer Raifler asked about his metrics PR. Mateusz believed it had already been merged .
 
-Omer Raifler asked about his metrics PR. Mateusz believed it had already been merged [[31:48](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=1908)].
-
-Release Automation: Manfred asked about automating Docker releases for Trino Gateway. Mateusz explained the current state of Airlift's release flow (GitHub Packages) and the need for credentials to push to Docker Hub [[32:46](http://www.youtube.com/watch?v=d8FRiTcGlZc&t=1966)].
+Release Automation: Manfred asked about automating Docker releases for Trino Gateway. Mateusz explained the current state of Airlift's release flow (GitHub Packages) and the need for credentials to push to Docker Hub.
 
 # Trino Contributor Call, 22 Oct 2025
 
