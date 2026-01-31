@@ -17,7 +17,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/RocLlLF9UVs)
 
-## Attendees
+**Attendees**
 
 [mosabua](https://github.com/mosabua) (Host and organizer),
 [dprophet](https://github.com/dprophet),
@@ -26,7 +26,7 @@ Satish Chintahippu ([@sc250072](https://github.com/sc250072)),
 Doug Balog, Akintoye Olorode,
 Harishankar Mishra, Lalit Murmu
 
-## Topics
+**Topics**
 
 **[00:00:02](https://www.youtube.com/watch?v=RocLlLF9UVs&t=2s)**, **Introduction
 and Housekeeping** 
