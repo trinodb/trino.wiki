@@ -15,11 +15,74 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call, 28 Jan 2026
 
-**Attendees**
+[📹 Video recording on YouTube with timestamps](https://youtu.be/RocLlLF9UVs)
 
+## Attendees
 
-**Topics, notes and action items**
+[mosabua](https://github.com/mosabua) (Host and organizer),
+[dprophet](https://github.com/dprophet),
+[kbhatianr](https://github.com/kbhatianr),
+Satish Chintahippu ([@sc250072](https://github.com/sc250072)),
+Doug Balog, Akintoye Olorode,
+Harishankar Mishra, Lalit Murmu
 
+## Topics
+
+**[00:00:02](https://www.youtube.com/watch?v=RocLlLF9UVs&t=2s)**, **Introduction
+and Housekeeping** 
+
+The meeting opens with a brief welcome and an overview of the
+agenda for the day, focusing on connector updates and client improvements.
+
+**[00:01:15](https://www.youtube.com/watch?v=RocLlLF9UVs&t=75s)**, **Teradata Connector Review** 
+
+The team discussed the progress of the Teradata connector ([PR
+#26731](https://github.com/trinodb/trino/pull/26731)). There is a request for a
+final round of reviews from Piotr and David to move toward merging. Mosabua to ask for review
+
+**[00:04:45](https://www.youtube.com/watch?v=RocLlLF9UVs&t=285s)**, **PowerBI
+Connector & Microsoft Collaboration** 
+
+Discussions regarding the native PowerBI connector. Manfred is set to follow up
+with Microsoft and other stakeholders to improve the integration experience for
+PowerBI users.
+
+**[00:08:30](https://www.youtube.com/watch?v=RocLlLF9UVs&t=510s)**, **ODBC Driver Status & Client Improvement Project** 
+
+A deep dive into the Trino client improvement project, specifically targeting
+machine-to-machine communication. This includes OAuth2 support for the Python
+client ([PR #589](https://github.com/trinodb/trino-python-client/pull/589)) and
+the Java implementation.
+
+Also asking for migration of the projects  
+https://github.com/dprophet/trino-python-oauth2
+and
+https://github.com/dprophet/trino-java-oauth2
+into the trinodb org. Manfred to ask
+
+**[00:15:20](https://www.youtube.com/watch?v=RocLlLF9UVs&t=920s)**, **Iceberg Migration Challenges** 
+
+Doug shared experiences regarding Iceberg table migrations. He noted that while
+Spark is the primary tool used, the process has been problematic and didn't
+really work as intended in recent trials.
+
+**[00:22:10](https://www.youtube.com/watch?v=RocLlLF9UVs&t=1330s)**, **Table Functions PR Review** 
+
+A request for input and additional review for the Table Function PR ([PR
+#27696](https://github.com/trinodb/trino/pull/27696)). Mosabua to ping maintainers.
+
+**[00:28:50](https://www.youtube.com/watch?v=RocLlLF9UVs&t=1730s)**, **LanceDB Connector Comparison** 
+
+Discussion on the two different LanceDB connectors
+([lance-trino](https://github.com/lance-format/lance-trino) vs [PR
+#26987](https://github.com/trinodb/trino/pull/26987)). The team referenced
+technical details previously discussed during [Trino Fest
+2024](https://trino.io/blog/2024/06/24/trino-fest-recap) - also see [the
+video](https://www.youtube.com/watch?v=jmOsVbGfon0)
+
+**[00:36:15](https://www.youtube.com/watch?v=RocLlLF9UVs&t=2175s)**, **Conclusion and Q&A** 
+
+Wrap-up of the meeting and final comments from the maintainers.
 
 # Trino Contributor Call, 26 Nov 2025
 
