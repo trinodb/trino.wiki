@@ -13,7 +13,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Meeting notes and other details are captured on this page. 
 * Support mosabua for hosting, video recording and editing, and notes at https://github.com/sponsors/mosabua
 
-# Trino Contributor Call, 28 Jan 2025
+# Trino Contributor Call, 28 Jan 2026
 
 **Attendees**
 
