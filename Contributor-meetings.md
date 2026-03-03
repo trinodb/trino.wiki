@@ -26,53 +26,42 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics**
 
-[0:00](https://www.youtube.com/watch?v=d-cMbfb3xYI) - Introduction and New Maintainer
-The meeting opened with the announcement of a new project maintainer. Chen Jian (Jack), known as chenjian2664 on GitHub, has been promoted to maintainer status. The team thanked him for his consistent contributions and high-quality PRs.
+[[00:13](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=13)] New maintainer - Chen Jian (Jack)
+The meeting began with congratulations to Chen Jian (known as chenjian2664 or Jack on Slack), who has officially become a Trino maintainer. Jack has been recognized for his high-quality reviews and consistent contributions over the past year.
 
-[5:20](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=320s) - Trino Gateway Updates
-Discussion on the status of the Trino Gateway. Version 17 has been released, and the roadmap for Version 18 is already being drafted. Users are encouraged to test the latest features in v17.
+[[00:44](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=44)] Trino Gateway 17 and upcoming 18
+The release process for Trino Gateway 17 is now fully automated via GitHub Actions, including container publishing to Docker Hub. The team is moving back to a monthly release cadence, with Version 18 expected to be cut next week.
 
-[12:45](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=765s) - Trino 480 Release Status
-The upcoming Trino 480 release is currently facing a blocker. The maintainers discussed the specific technical hurdles and the timeline for a fix before the release can be finalized.
+[[01:57](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=117)] Trino 480 and blocker
+Development for Trino 480 is ongoing, but it is currently facing a release blocker related to the Delta Lake connector. The team is working to resolve this before shipping the release.
 
-[18:10](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=1090s) - Trino Packages and Ecosystem Help
-The progress on Trino packages is currently behind schedule. The maintainers are putting out a call for community members to assist with Pull Requests to help regain momentum.
+[[02:15](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=135)] Trino packages progress
+The Trino packages repository is currently falling behind schedule and requires manual updates. This repository is used for creating custom tar, Docker, and RPM packages; the community is encouraged to submit PRs to help maintain it.
 
-C# Client: The C# client is specifically looking for contributors to help maintain and update the codebase.
+[[02:41](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=161)] C# client looking for help
+There is a call for help with the Trino C# client. While the community is sending PRs, there is a lack of maintainers with .NET expertise to manage the release workflow and trusted publishing to NuGet.
 
-JS UI and Client: There are currently issues related to the publishing pipeline for the JavaScript-based UI and client that need resolution.
+[[04:49](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=289)] JS UI and client publish issue
+The JavaScript UI and client are facing publishing issues related to "trusted publishing." Setup is required to properly sync GitHub with the npm registry to automate these releases.
 
-[25:30](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=1530)
- - UI Transition: Switching to Preview
-The project plans to officially switch the Trino default UI to the "Preview" version. This move aims to make the modern interface the standard experience for all users while keeping the legacy UI accessible as a fallback during the transition period.
+[[05:11](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=311)] Plans to switch Trino default UI to preview
+The team plans to switch the default Trino UI to the "Preview" version after the 480 release, as it has reached feature parity. The legacy UI will be renamed to "Classic" and will be phased out over several releases. Future plans include adding a query editor directly into the web UI.
 
-[32:15](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=) - Iceberg V3 Support Deep Dive
+[[08:18](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=498)] Iceberg effort - Iceberg V3 Support
+Dain and others have put significant work into Iceberg V3 support, including features like geometry types and coordinate conversions (e.g., [PR #27893](https://github.com/trinodb/trino/pull/27893)). However, these PRs are currently "stuck" due to a lack of community reviews.
 
-Despite significant work on [PR #27893](https://github.com/trinodb/trino/pull/27893), the PR is currently "stuck" due to a lack of deep technical reviews. The team emphasized that this is a critical feature and requested help from experienced reviewers.
+[[11:23](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=683)] Grafana PR and contributors
+The Grafana Trino data source plugin needs more reviewers. Maintainer Jan is currently overwhelmed with multiple projects (including Helm charts and the Faker connector). Since the plugin uses Go and JavaScript, contributors with those skills are encouraged to help with PRs like [#317](https://github.com/trinodb/grafana-trino/pull/317).
 
-[45:50](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=27509) - Grafana Plugin Maintenance
+[[18:33](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=1113)] OAuth repo move
+Erik discussed the status of OAuth 2.0 PRs for the JDBC and Python clients. He specifically needs coordination with Martin, Dain, or David to handle repository creation and permissions for these library moves.
 
-A call for action regarding [PR #317](https://github.com/trinodb/grafana-trino/pull/317) in the grafana-trino repository. The project needs contributors with the necessary permissions to review, approve, and merge this specific PR to keep the Grafana integration up to date.
+[[23:34](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=1414)] OPA tooling repo
+The new [trino-opa-tools](https://github.com/trinodb/trino-opa-tools) repository has been created to host OPA and Ranger connectivity tools. Erik and Pablo are expected to have access to push code there. If any issues arise, Manfred (mosabua) is the point of contact.
 
-[52:10](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=3130) - Repository Management and OPA Tooling
+Additional Technical Notes:
 
-Administrative updates regarding repository ownership:
-
-OAuth Repo: Erik is leading the move of the OAuth repository and requires coordination with Martin, Dain, or David to finalize the transfer.
-
-OPA Tooling: The [trino-opa-tools](https://github.com/trinodb/trino-opa-tools) repo is now active. Erik and Pablo should have access; reach out to mosabua (Manfred) for any permission adjustments.
-
-* New maintainer - [chenjian2664](https://github.com/chenjian2664)	Chen Jian (Jack)
-* Trino Gateway 17 and upcoming 18
-* Trino 480 and blocker
-* Trino packages progress a bit behind - welcome PRs
-* C sharp client looking for help
-* JS UI and client publish issue
-* Plans to switch Trino default UI to preview
-* Iceberg effort - dain went into great lengths to supply the V3 support but it seems to be stuck with no reviews :( https://github.com/trinodb/trino/pull/27893
-* The grafana PR or any contributors who can approve and merge this grafana PR https://github.com/trinodb/grafana-trino/pull/317
-* Oauth repo move - Erik needs help from Martin, Dain, or David
-* OPA tooling repo - Erik and Pablo should have access, contact mosabua if necessary,  https://github.com/trinodb/trino-opa-tools
+[[20:59](http://www.youtube.com/watch?v=d-cMbfb3xYI&t=1259)] Internal HTTP/2 has been re-enabled for clusters. It has proven stable in production and is expected to be included in Trino 480 to improve cluster communication and reduce GC pressure.
 
 # Trino Contributor Call, 28 Jan 2026
 
