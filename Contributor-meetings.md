@@ -26,6 +26,43 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics**
 
+25:30 User interface transition
+32:15 Iceberg V3 support deep dive
+45:50 Grafana plugin maintenance
+52:10 Repository management and OPA tooling
+
+[0:00](https://www.youtube.com/watch?v=d-cMbfb3xYI) - Introduction and New Maintainer
+The meeting opened with the announcement of a new project maintainer. Chen Jian (Jack), known as chenjian2664 on GitHub, has been promoted to maintainer status. The team thanked him for his consistent contributions and high-quality PRs.
+
+[5:20](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=320s) - Trino Gateway Updates
+Discussion on the status of the Trino Gateway. Version 17 has been released, and the roadmap for Version 18 is already being drafted. Users are encouraged to test the latest features in v17.
+
+[12:45](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=765s) - Trino 480 Release Status
+The upcoming Trino 480 release is currently facing a blocker. The maintainers discussed the specific technical hurdles and the timeline for a fix before the release can be finalized.
+
+[18:10](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=1090s) - Trino Packages and Ecosystem Help
+The progress on Trino packages is currently behind schedule. The maintainers are putting out a call for community members to assist with Pull Requests to help regain momentum.
+
+C# Client: The C# client is specifically looking for contributors to help maintain and update the codebase.
+
+JS UI and Client: There are currently issues related to the publishing pipeline for the JavaScript-based UI and client that need resolution.
+
+25:30 - UI Transition: Switching to Preview
+The project plans to officially switch the Trino default UI to the "Preview" version. This move aims to make the modern interface the standard experience for all users while keeping the legacy UI accessible as a fallback during the transition period.
+
+32:15 - Iceberg V3 Support Deep Dive
+Dain Sundstrom provided a comprehensive overview of the Iceberg V3 support effort. Despite significant work on [PR #27893](https://github.com/trinodb/trino/pull/27893), the PR is currently "stuck" due to a lack of deep technical reviews. The team emphasized that this is a critical feature and requested help from experienced reviewers.
+
+45:50 - Grafana Plugin Maintenance
+A call for action regarding [PR #317](https://github.com/trinodb/grafana-trino/pull/317) in the grafana-trino repository. The project needs contributors with the necessary permissions to review, approve, and merge this specific PR to keep the Grafana integration up to date.
+
+52:10 - Repository Management and OPA Tooling
+Administrative updates regarding repository ownership:
+
+OAuth Repo: Erik is leading the move of the OAuth repository and requires coordination with Martin, Dain, or David to finalize the transfer.
+
+OPA Tooling: The [trino-opa-tools](https://github.com/trinodb/trino-opa-tools) repo is now active. Erik and Pablo should have access; reach out to mosabua (Manfred) for any permission adjustments.
+
 * New maintainer - [chenjian2664](https://github.com/chenjian2664)	Chen Jian (Jack)
 * Trino Gateway 17 and upcoming 18
 * Trino 480 and blocker
