@@ -13,6 +13,31 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Meeting notes and other details are captured on this page. 
 * Support mosabua for hosting, video recording and editing, and notes at https://github.com/sponsors/mosabua
 
+# Trino Contributor Call, 24 Feb 2026
+
+[📹 Video recording on YouTube with timestamps](https://youtu.be/d-cMbfb3xYI)
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua) (Host and organizer),
+[dprophet](https://github.com/dprophet),
+[wendigo](https://github.com/wendigo), 
+[RoeyoOgen](https://github.com/RoeyoOgen),
+
+**Topics**
+
+* New maintainer - [chenjian2664](https://github.com/chenjian2664)	Chen Jian (Jack)
+* Trino Gateway 17 and upcoming 18
+* Trino 480 and blocker
+* Trino packages progress a bit behind - welcome PRs
+* C sharp client looking for help
+* JS UI and client publish issue
+* Plans to switch Trino default UI to preview
+* Iceberg effort - dain went into great lengths to supply the V3 support but it seems to be stuck with no reviews :( https://github.com/trinodb/trino/pull/27893
+* The grafana PR or any contributors who can approve and merge this grafana PR https://github.com/trinodb/grafana-trino/pull/317
+* Oauth repo move - Erik needs help from Martin, Dain, or David
+* OPA tooling repo - Erik and Pablo should have access, contact mosabua if necessary,  https://github.com/trinodb/trino-opa-tools
+
 # Trino Contributor Call, 28 Jan 2026
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/RocLlLF9UVs)
