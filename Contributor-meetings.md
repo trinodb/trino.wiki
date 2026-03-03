@@ -26,11 +26,6 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics**
 
-25:30 User interface transition
-32:15 Iceberg V3 support deep dive
-45:50 Grafana plugin maintenance
-52:10 Repository management and OPA tooling
-
 [0:00](https://www.youtube.com/watch?v=d-cMbfb3xYI) - Introduction and New Maintainer
 The meeting opened with the announcement of a new project maintainer. Chen Jian (Jack), known as chenjian2664 on GitHub, has been promoted to maintainer status. The team thanked him for his consistent contributions and high-quality PRs.
 
@@ -47,16 +42,20 @@ C# Client: The C# client is specifically looking for contributors to help mainta
 
 JS UI and Client: There are currently issues related to the publishing pipeline for the JavaScript-based UI and client that need resolution.
 
-25:30 - UI Transition: Switching to Preview
+[25:30](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=1530)
+ - UI Transition: Switching to Preview
 The project plans to officially switch the Trino default UI to the "Preview" version. This move aims to make the modern interface the standard experience for all users while keeping the legacy UI accessible as a fallback during the transition period.
 
-32:15 - Iceberg V3 Support Deep Dive
-Dain Sundstrom provided a comprehensive overview of the Iceberg V3 support effort. Despite significant work on [PR #27893](https://github.com/trinodb/trino/pull/27893), the PR is currently "stuck" due to a lack of deep technical reviews. The team emphasized that this is a critical feature and requested help from experienced reviewers.
+[32:15](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=) - Iceberg V3 Support Deep Dive
 
-45:50 - Grafana Plugin Maintenance
+Despite significant work on [PR #27893](https://github.com/trinodb/trino/pull/27893), the PR is currently "stuck" due to a lack of deep technical reviews. The team emphasized that this is a critical feature and requested help from experienced reviewers.
+
+[45:50](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=27509) - Grafana Plugin Maintenance
+
 A call for action regarding [PR #317](https://github.com/trinodb/grafana-trino/pull/317) in the grafana-trino repository. The project needs contributors with the necessary permissions to review, approve, and merge this specific PR to keep the Grafana integration up to date.
 
-52:10 - Repository Management and OPA Tooling
+[52:10](https://www.youtube.com/watch?v=d-cMbfb3xYI&t=3130) - Repository Management and OPA Tooling
+
 Administrative updates regarding repository ownership:
 
 OAuth Repo: Erik is leading the move of the OAuth repository and requires coordination with Martin, Dain, or David to finalize the transfer.
