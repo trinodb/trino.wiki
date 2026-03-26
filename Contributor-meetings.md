@@ -13,6 +13,30 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Meeting notes and other details are captured on this page. 
 * Support mosabua for hosting, video recording and editing, and notes at https://github.com/sponsors/mosabua
 
+
+# Trino Contributor Call, 25 Mar 2026
+
+[📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=wyJDderLr3o)
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua), [wendigo](https://github.com/wendigo), [dprophet](https://github.com/dprophet),[xkrogen](https://github.com/xkrogen), [sc250072](https://github.com/sc250072)
+
+**Topics**
+
+[0:00](https://www.youtube.com/watch?v=wyJDderLr3o) Trino 480 release
+
+The team walked through the highlights of the [Trino 480 release](https://trino.io/docs/current/release/release-480.html), most notably the integration of Iceberg 3. A significant housekeeping note was the removal of the Vertica connector. On the infrastructure side, the project is officially staying with Java 25 for the foreseeable future; Java 26 is not being adopted at this stage
+
+[5:12](https://youtu.be/wyJDderLr3o?t=312) Trino Gateway 18
+The discussion moved to the latest updates for [Trino Gateway 18](https://trinodb.github.io/trino-gateway/release-notes/#18). 
+
+[8:45](https://youtu.be/wyJDderLr3o?t=525) Teradata connector PR progress
+A deep dive into the Teradata connector revealed some ongoing friction. The contributors discussed specific technical obstacles preventing a smooth merge, alongside a broader conversation about community health. There is a concerted effort to ensure that new connectors have enough long-term maintainer interest to avoid the "abandonware" issues seen with older, now-removed connectors.
+
+[15:20](https://youtu.be/wyJDderLr3o?t=920) Other topics
+The call wrapped up with miscellaneous community update. The contributors emphasized the importance of staying active on the Slack channels to help triage smaller PRs that often get lost in the shuffle.
+
 # Trino Contributor Call, 24 Feb 2026
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/d-cMbfb3xYI)
