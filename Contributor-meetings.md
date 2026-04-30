@@ -37,34 +37,31 @@ a feature-complete driver. Also discussed PR strategy.
 
 [03:38](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=218) **Metadata queries for filtering tables in a UI**
 
-The team discussed implementing schema-level caching for lists of catalogs, 
-schemas, and tables. This is designed to improve performance 
-when BI tools or UIs request metadata frequently.
+The team discussed implementing schema and table metadata caching for lists of catalogs, 
+schemas, and tables in a UI and for filtering. This is designed to improve performance 
+when BI tools or UIs request metadata frequently. Also applicable to the trino-query-ui, Trino and Trino Gateway.
 
-[14:15](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=855) **aws-proxy**
+[24:05](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=1445) **aws-proxy**
 
 Discussion of the `aws-proxy` subproject, which assists with use cases 
 involving AWS S3, metastores, and other storage systems. Plans for continued maintainer help and 
 progress with merges.
 
-[20:30](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=1230) **Azure request limit**
+[26:00](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=1560) **Azure request limit**
 
 Review of rejection signals and handling for custom gateways when hitting 
-Azure-specific API or request limits.
+Azure-specific API or request limits. Help for contributing to Trino.
 
-[26:10](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=1570) **OAuth token exchange and trino2trino connector**
+[28:05](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=1685) **OAuth token exchange and trino2trino connector**
 
 Technical talk on implementing a generic "credential broker" flow for OAuth 
-token exchange. This supports cross-cloud authentication 
+token exchange related cross-cloud authentication 
 scenarios and the trino2trino connector.
 
 [32:45](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=1965) **Airlift compression PR**
 
-Review of the PR to enable compressed data transfer using the 
-`Accept-Encoding` header in the ODBC driver. Wendigo will reach 
-out to the Jetty team for further feedback on Airlift integration.
-
-Related to PR https://github.com/airlift/airlift/pull/1660 
+Wendigo will reach  out to the Jetty team for further feedback on Airlift integration.
+Related to PR https://github.com/airlift/airlift/pull/1660 and need in Trino Gateway.
 
 [38:20](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=2300) **Internal cluster traffic on different HTTP ports**
 
