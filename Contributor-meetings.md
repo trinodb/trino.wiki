@@ -13,6 +13,73 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Meeting notes and other details are captured on this page. 
 * Support mosabua for hosting, video recording and editing, and notes at https://github.com/sponsors/mosabua
 
+# Trino Contributor Call 2026-04-29
+
+[📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=FHaMqI5Yxsk)
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua) (Host and organizer)
+[dain](https://github.com/dain)
+[wendigo](https://github.com/wendigo)
+[dprophet](https://github.com/dprophet)
+Pratik Deshpande,
+atevesz 
+
+**Topics**
+
+[0:00](https://www.youtube.com/watch?v=FHaMqI5Yxsk) **Intro and ODBC driver progress**
+
+Discussion on the strategic roadmap for the Trino ODBC driver, specifically
+focusing on enabling robust read-only access for Microsoft Excel and PowerBI
+on Windows. The goal is to move beyond specific utility toward
+a feature-complete driver. Also discussed PR strategy. 
+
+[08:45](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=525) **Metadata queries for filtering tables in a UI**
+
+The team discussed implementing schema-level caching for lists of catalogs, 
+schemas, and tables. This is designed to improve performance 
+when BI tools or UIs request metadata frequently.
+
+[14:15](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=855) **aws-proxy**
+
+Discussion of the `aws-proxy` subproject, which assists with use cases 
+involving AWS S3, metastores, and other storage systems. Plans for continued maintainer help and 
+progress with merges.
+
+[20:30](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=1230) **Azure request limit**
+
+Review of rejection signals and handling for custom gateways when hitting 
+Azure-specific API or request limits.
+
+[26:10](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=1570) **OAuth token exchange and trino2trino connector**
+
+Technical talk on implementing a generic "credential broker" flow for OAuth 
+token exchange. This supports cross-cloud authentication 
+scenarios and the trino2trino connector.
+
+[32:45](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=1965) **Airlift compression PR**
+
+Review of the PR to enable compressed data transfer using the 
+`Accept-Encoding` header in the ODBC driver. Wendigo will reach 
+out to the Jetty team for further feedback on Airlift integration.
+
+Related to PR https://github.com/airlift/airlift/pull/1660 
+
+[38:20](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=2300) **Internal cluster traffic on different HTTP ports**
+
+Discussion on separating internal cluster traffic from external requests 
+using different HTTP ports for improved security and routing.
+
+[44:00](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=2640) **Trino release automation**
+
+Discussion on automating Trino releases and developing a skill to generate 
+structured release notes for the community. mosabua to test with Trino Gateway.
+
+[51:15](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=3075) **Native zstandard input and output streams**
+
+Dain and the team analyzed performance regressions and the implementation of 
+native Zstandard streams for high-throughput data transfers.
 
 # Trino Contributor Call, 25 Mar 2026
 
