@@ -24,7 +24,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 [wendigo](https://github.com/wendigo)
 [dprophet](https://github.com/dprophet)
 Pratik Deshpande,
-atevesz 
+Agnes Tevesz 
 
 **Topics**
 
@@ -35,7 +35,7 @@ focusing on enabling robust read-only access for Microsoft Excel and PowerBI
 on Windows. The goal is to move beyond specific utility toward
 a feature-complete driver. Also discussed PR strategy. 
 
-[08:45](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=525) **Metadata queries for filtering tables in a UI**
+[03:38](https://www.youtube.com/watch?v=FHaMqI5Yxsk?t=218) **Metadata queries for filtering tables in a UI**
 
 The team discussed implementing schema-level caching for lists of catalogs, 
 schemas, and tables. This is designed to improve performance 
