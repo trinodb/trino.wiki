@@ -1,6 +1,11 @@
-The intent of this document is to capture the high-level thoughts and ideas about how to add support for case sensitive identifiers.
+# Delimited Identifiers
+
+This document captures the design for adding support for case-sensitive identifiers in Trino. Trino currently does case-insensitive matching of identifiers by lowercasing aggressively across the engine and the SPI. The goal is to bring identifier handling closer to the SQL standard while preserving interoperability with non-SQL-compliant storage engines (Hive, PostgreSQL, MariaDB, etc.).
 
 ## Specification
+
+The SQL standard defines two forms of identifier:
+
 ```
 <delimited identifier> ::=
   <double quote> <delimited identifier body> <double quote>
@@ -13,198 +18,187 @@ The intent of this document is to capture the high-level thoughts and ideas abou
 <Unicode delimited identifier> ::=
   U <ampersand> <double quote> <Unicode delimiter body> <double quote>
       <Unicode escape specifier>
-<Unicode escape specifier> ::=
-  [ UESCAPE <quote> <Unicode escape character> <quote> ]
-<Unicode delimiter body> ::=
-  <Unicode identifier part>...
-<Unicode identifier part> ::=
-    <delimited identifier part>
-  | <Unicode escape value>
 ```
 
-```
-24) For every <identifier body> IB there is exactly one corresponding case-normal form CNF. CNF is an <identifier body> derived from IB as follows:
-Let n be the number of characters in IB. For i ranging from 1 (one) to n, the i-th character Mi of IB is transliterated into the corresponding character
-or characters of CNF as follows:
-Case:
-   a) If Mi is a lower case character or a title case character for which an equivalent upper case sequence U is de ned by Unicode, then let j be th
-       e number of characters in U; the next j characters of CNF are U.
-   b) Otherwise, the next character of CNF is Mi.
-25) The case-normal form of the <identifier body> of a <regular identifier> is used for purposes such as and including determination of identifier
-      equivalence, representation in the Definition and Information Schemas, and representation in diagnostics areas.
+The standard defines a *case-normal form* for non-delimited identifiers, derived by replacing every lower-case (or title-case) character with its Unicode-defined upper-case sequence; all other characters pass through unchanged. The case-normal form is used for determination of identifier equivalence, representation in the Definition and Information Schemas, and representation in diagnostics areas.
 
-...
+Two regular (non-delimited) identifiers are equivalent if their case-normal forms compare equally under an implementation-defined case-sensitive collation. A regular identifier and a delimited identifier are equivalent if the case-normal form of the regular identifier and the body of the delimited identifier compare equally under the same collation. Two delimited identifiers are equivalent if their bodies compare equally; case-normal form is *not* applied to delimited identifiers. The asymmetry between regular and delimited identifiers is by design.
 
-27) Two <regular identifier>s are equivalent if the case-normal forms of their <identifier body>s, considered as the repetition of a <character string literal>
-that specifies a <character set specification> of SQL_IDENTIFIER and an implementation-defined collation IDC that is sensitive to case, compare equally
-according to the comparison rules in Subclause 8.2, “<comparison predicate>”.
-
-28) A <regular identifier> and a <delimited identifier> are equivalent if the case-normal form of the <identifier body> of the <regular identifier> and the
-<delimited identifier body> of the <delimited identifier> (with all occurrences of <quote> replaced by <quote symbol> and all occurrences of
-<doublequote symbol> replaced by <double quote>), considered as the repetition of a <character string literal> that specifies a <character set specification>
- of SQL_IDENTIFIER and IDC, compare equally according to the comparison rules in Subclause 8.2, “<comparison predicate>”.
-
-
-29) Two<delimited identifier>s are equivalent if their <delimited identifierbody>s,considered as the repetition of a <character string literal> that specifies
- a <character set specification> of SQL_IDENTIFIER and an implementation-defined collation that is sensitive to case, compare equally according to the
- comparison rules in Subclause 8.2, “<comparison predicate>”.
-
-30) Two <Unicode delimited identifier>s are equivalent if their <Unicode delimiter body>s, considered as the repetition of a <character string literal> that
- specifies a <character set specification> of SQL_IDENTIFIER and an implementation-defined collation that is sensitive to case, compare equally according
- to the comparison rules in Subclause 8.2, “<comparison predicate>”.
-
-31) A <Unicode delimited identifier> and a <delimited identifier> are equivalent if their <Unicode delimiter body> and <delimited identifier body>,
-respectively, each considered as the repetition of a <character string literal> that specifies a <character set specification> of SQL_IDENTIFIER and
-an implementation-defined collation that is sensitive to case, compare equally according to the comparison rules in Subclause 8.2, “<comparison predicate>”.
-
-32) A <regular identifier> and a <Unicode delimited identifier> are equivalent if the case-normal form of the <identifier body> of the <regular identifier>
-and the <Unicode delimiter body> of the <Unicode delimited identifier> considered as the repetition of a <character string literal>, each specifying a
- <character set specification> of SQL_IDENTIFIER and an implementation-defined collation that is sensitive to case, compare equally according to the
-comparison rules in Subclause 8.2, “<comparison predicate>”.
-```
-
-In a nutshell, when comparing identifiers, if any of the identifiers is non-delimited it needs to be canonicalized (upper case) and then compared
-using regular string comparison operations.
-
-The book "SQL: 1999: Understanding Relational Language Components" by Jim Melton, one of the editors of the SQL spec says:
-
-> In effect, SQL:1999 changes all lowercase letters in regular identifiers to their uppercase-equivalent letters. This is especially important for identifiers that are stored as data values in the views of the Information Schema.
-> [...]
-> When a delimited identifier is stored into the views of the Information Schema, the double quotes are not stored, but all the other characters are, just as they appeared in the delimited identifier. Therefore, the regular identifier TITLES and the delimited identifier "TITLES" are stored identically and are therefore completely equivalent.
+In effect, regular identifiers are normalized at declaration time. Once an identifier is declared and stored — in column descriptors, in catalog metadata, in the Information Schema — it is a string in its canonical form. Equivalence between two stored names reduces to plain string comparison under the implementation-defined case-sensitive collation. Trino's choice of that collation is binary equality.
 
 ## Goals
 
-Trino currently does case-insensitive matching of identifiers. The goal of this project is to bring Trino closer to the SQL standard by doing
-SQL-compatible identifier matching wherever possible and to improve interoperability with storage engines that are not SQL-compliant. Ideally,
-the change should be made in such a way to minimize backward-compatibility breaking changes to the SPI.
+Trino brings identifier handling closer to the SQL standard wherever possible, while accepting that the underlying connectors may not be SQL-compliant. The design accommodates three categories of connector:
 
-## Considerations
+- **SQL-compliant** (Oracle, SQL Server, Druid, etc.) — delimited identifiers preserve case; non-delimited identifiers normalize to upper case.
+- **Case-sensitive but not SQL-compliant** (PostgreSQL, etc.) — delimited identifiers preserve case; non-delimited identifiers normalize to lower case.
+- **Case-insensitive** (Hive) — delimited and non-delimited identifiers behave the same; identifiers are normalized to a fixed case (lower).
+- **Hybrid** (MariaDB / MySQL) — different normalization rules per identifier kind. Column names are case-insensitive while schema and table names depend on configuration.
 
-Connectors can be classified in one of these categories:
-* SQL compliant (e.g., Oracle, DB2)
-   * Delimited identifiers are significant
-   * Normalizes to upper case
-* Non-compliant
-   * Case-sensitive (E.g., PostgreSQL)
-       * Delimited identifiers are significant
-       * Normalizes to something other than upper-case
-   * Case-insensitive (e.g., Hive)
-       * Delimited identifiers behave as un-delimited
-       * May normalize identifiers
+## Canonicalization API
 
-Trino interacts with identifiers in a few different ways:
-- Matching for the purpose of looking up entities (catalogs, schemas, tables, views, users, roles, session properties)
-    - Columns are a special case, since they are resolved by the engine based on table metadata provided by connectors
-- Providing identifiers to connectors when creating entities
-- Presenting and processing entity names returned by connectors, such as in column resolution or any of the metadata introspection commands (SHOW, DESCRIBE, etc).
-
-## Approach
-
-### Proposal
-
-New API in ConnectorMetadata:
+A `Canonicalizer` is supplied by each catalog. It exposes a single method:
 
 ```java
-/**
- * Canonicalizes the provided undelimited SQL identifier according to connector-specific rules
- * for the purpose of providing the name in metadata APIs
- */
-default String canonicalize(String identifier) {
-    // default implementation normalizes according to standard SQL rules
-    ...
+String canonicalize(String value, IdentifierKind kind);
+```
+
+`IdentifierKind` is an SPI enum identifying the kind of object the value is being canonicalized for:
+
+```java
+enum IdentifierKind {
+    SCHEMA,
+    TABLE,    // includes views and materialized views (same namespace)
+    COLUMN,
 }
 ```
 
-The default implementation follows standard SQL rules for canonicalizing identifiers, but can be overridden
-by connectors that don't follow standard semantics. The engine calls this API to convert identifiers present
-in a SQL query into names that can be interpreted by connectors.
+`canonicalize` is called only on the text of a non-delimited identifier. Delimited identifiers are already in their canonical form (the body, as written) and the engine uses them as-is. The branching on delimited-vs-non-delimited lives at the call site, which has the AST `Identifier` and knows.
 
-**Note**: we can consider making the default implementation
-normalize using current rules (i.e., `identifier.toLowerCase(ENGLISH)`) to preserve backward compatibility,
-but that comes at the expense of additional work for SQL-compatible connectors and supporting a behavior we
-don't want in the long term).
+The `IdentifierKind` parameter accommodates connectors whose canonicalization rules differ per identifier kind. The motivating case is MariaDB / MySQL, where column names are always case-insensitive while table and schema name behavior is governed by `lower_case_table_names` and may be case-sensitive. Most connectors implement the same rule across all kinds and ignore the parameter.
 
-As an example, for the following query:
+The default for `ConnectorMetadata.canonicalize(value, kind)` follows the SQL standard regardless of kind: the value is normalized to its case-normal form (upper case). Connectors that do not follow standard semantics override.
 
-```sql
-SELECT * FROM some_table
+In-tree connectors:
+
+| Connector | `SCHEMA` | `TABLE` | `COLUMN` |
+|---|---|---|---|
+| Oracle, SQL Server, Druid | upper (default) | upper (default) | upper (default) |
+| Hive, Lakehouse, Iceberg over Hive metastore | lower | lower | lower |
+| PostgreSQL, Redshift | lower | lower | lower |
+| MariaDB, MySQL | identity | identity | lower |
+
+Catalog names are not canonicalized through this API. Roles, users, and session properties are also not canonicalized through this API; see those sections below.
+
+The engine reaches a per-catalog canonicalizer through `Metadata.getCanonicalizer(session, catalogName)`. `Metadata` does not have a default implementation of this method; only `MetadataManager` and the testing-focused implementations of `Metadata` provide it.
+
+## Where canonicalization happens
+
+Canonicalization is a one-shot operation performed at the boundary where a syntactic `QualifiedName` from the AST is converted into a `QualifiedObjectName` for use in metadata APIs — typically inside `MetadataUtil.createQualifiedObjectName` and `MetadataUtil.createCatalogSchemaName`. After that boundary, names are `String`s already canonical for their catalog.
+
+AST nodes are immutable and never carry resolution-time metadata. `Identifier` exposes only `(value, delimited)`. `Identifier.getCanonicalValue()` returns the case-normal form for non-delimited identifiers and the body for delimited ones — i.e., the SQL-standard rule.
+
+The query planner is not aware of canonicalization. Any necessary canonicalization is completed by the analyzer before plan construction.
+
+## `QualifiedName`
+
+`QualifiedName` is a syntactic-only representation. It is constructed from `Identifier` AST nodes and stores parts verbatim; it does not normalize. Code that needs canonical names goes through `MetadataUtil.createQualifiedObjectName` and uses `QualifiedObjectName`.
+
+## SPI value classes
+
+`SchemaTableName`, `CatalogSchemaName`, `ColumnMetadata`, and `ColumnSchema` preserve their input verbatim — no `toLowerCase` in their constructors. Each catalog produces stored names per its own canonicalization rules at the point columns / tables / schemas are declared, and the engine stores those names as-is.
+
+This is consistent with the SQL standard's model: identifiers are normalized at declaration time, and stored names are already canonical. The engine does not re-canonicalize them.
+
+## Engine-internal identifiers
+
+Identifiers that never cross the connector boundary follow the SQL standard, independent of any catalog. This applies to:
+
+- Built-in function names and pattern-recognition function names (`PREV`, `NEXT`, `CLASSIFIER`, `MATCH_NUMBER`, `FIRST`, `LAST`)
+- Pattern recognition labels
+- `LANGUAGE` values (e.g., `LANGUAGE PYTHON`)
+- JSON_TABLE column and path names
+- Procedure argument names
+- `WITH` query names
+- Set-operation column aliases used in `CORRESPONDING`
+- AST-level equality (e.g., `CanonicalizationAware`)
+
+These use `Identifier.getCanonicalValue()` (SQL-standard case-normal form) and do not consult any catalog's `Canonicalizer`.
+
+## Field matching
+
+Field matching against `RelationType` follows the catalog's canonicalization rules. A column lookup in a query is resolved as follows: if the user-typed identifier is delimited, its body is used as-is; otherwise it is passed through the originating catalog's `canonicalize(value, COLUMN)`. The resulting string is compared by binary equality against the stored column name in `RelationType`.
+
+`RelationType` carries the originating catalog identity so the field-resolution layer can pick the right canonicalizer.
+
+## Catalog names
+
+Catalog names are an engine-level concept. They are pinned to legacy lowercase canonicalization regardless of any connector. Extending support for non-lowercase catalog names is out of scope for this design and may be revisited later.
+
+## Roles, users, session properties
+
+Role and user names follow the system security manager's rules (currently: lowercase). Session property names follow the SQL standard (upper case for non-delimited, preserve delimited).
+
+These do not go through `ConnectorMetadata.canonicalize`; they are not connector-bound.
+
+## `SHOW CREATE` and SQL formatting
+
+When the engine emits an identifier in formatted SQL output (`SHOW CREATE TABLE`, `SHOW CREATE VIEW`, `SHOW CREATE MATERIALIZED VIEW`, formatted plan output, etc.), it quotes a name iff:
+
+```
+!Identifier.isValidIdentifier(value) || !value.equals(canonicalizer.canonicalize(value, kind))
 ```
 
-The syntax tree contains an `Identifier("some_table", NON-DELIMITED)` for the table reference. During analysis, the engine calls
-`connectorMetadata.canonicalize("some_table")` to obtain `SOME_TABLE` in the case of a SQL-compliant connector. This
-name is then used to fetch table metadata via `connectorMetadata.getTableHandle()`.
+That is, quote it if the value is not a syntactically valid non-delimited identifier, or if canonicalizing it as a non-delimited identifier of that kind would change its meaning. This is a derived predicate over `Canonicalizer.canonicalize` and `Identifier.isValidIdentifier`. It is invoked from every SQL-formatting path that emits identifiers; the formatter knows which kind each emitted name has and passes the kind in.
 
-Other principles:
-* All names returned by connectors (via INFORMATION_SCHEMA tables, table and column metadata, etc), are considered already canonicalized per to connector rules.
-* The approach does not require changing existing APIs. Any connector APIs that take names continue to use strings, but the values that are passed in are pre-canonicalize using the API. In a way, the canonicalization API is equivalent to modifying all the existing APIs to take identifier-like objects. The only difference is whether the connector has flexibility to pick different canonicalization rules for each API call
+Worked examples for a catalog with SQL-standard canonicalization (any kind):
 
-### Use cases 
+| Stored name | `canonicalize(v, k)` | Output |
+|---|---|---|
+| `ORDERS` | `ORDERS` | `ORDERS` |
+| `Orders` | `ORDERS` | `"Orders"` |
+| `orders` | `ORDERS` | `"orders"` |
+| `my table` | (not a valid identifier) | `"my table"` |
+| `1foo` | (not a valid identifier) | `"1foo"` |
 
-* Resolving a table name
-    * SQL identifier is canonicalized via connector.canonicalize()
-    * Canonicalized name is used to do a lookup against connector
+For a Hive-style catalog with lowercase canonicalization (any kind):
 
-* Resolving a column name
-    * Column name from SQL query is canonicalized via connector.canonicalize()
-    * Lookup is performed against table metadata
-    * Question: how do we evolve the analyzer to do this?
+| Stored name | `canonicalize(v, k)` | Output |
+|---|---|---|
+| `orders` | `orders` | `orders` |
+| `Orders` | `orders` | `"Orders"` |
+| `ORDERS` | `orders` | `"ORDERS"` |
 
-* Resolving a ROW field
+For a MariaDB-style catalog (identity for `SCHEMA`/`TABLE`, lowercase for `COLUMN`):
 
-* Resolving a user or role
+| Stored name | Kind | `canonicalize(v, k)` | Output |
+|---|---|---|---|
+| `Orders` | `TABLE` | `Orders` | `Orders` |
+| `Orders` | `COLUMN` | `orders` | `"Orders"` |
+| `orders` | `COLUMN` | `orders` | `orders` |
+| `ORDERS` | `COLUMN` | `orders` | `"ORDERS"` |
 
-* Resolving a type
+## `CORRESPONDING` set operations
 
-* SHOW CREATE ...
+For `UNION`, `INTERSECT`, and `EXCEPT` with `CORRESPONDING`, column names from each arm of the set operation are matched by binary case-sensitive string equality on the names already stored in `RelationType`. No additional engine-side normalization is applied at match time.
 
-* INFORMATION_SCHEMA tables
+This follows from the SQL standard's model. Identifiers are normalized at declaration time; by the time names reach `RelationType`, they are stored canonically and equivalence reduces to string equality.
 
-## (in progress)
+The user-supplied `<corresponding column list>`, when present, consists of identifiers in the SQL text. Those go through the engine-internal path (SQL standard canonicalization, since column names in a `<corresponding column list>` are not catalog-bound) and are then compared by string equality against stored names.
 
-* How does normalization play into column and row field resolution? (tentatively: they are matched in the engine using standard SQL rules)
-* Do names returned from metadata APIs get normalized in any way (tentatively: no)
+When the two arms come from catalogs with different canonicalization rules, their stored names may genuinely differ (e.g., `FOO` from a SQL-compliant catalog vs. `foo` from a Hive-style catalog). The user resolves this with explicit aliases.
 
-## Other approaches
+When the matched columns from the two arms have non-identical names, the result column takes the left arm's name. (The SQL standard leaves this implementation-defined.)
 
-Previous (partial) ideas and why they are not appropriate or sufficient.
+## Connector responsibilities
 
-### Normalize all identifiers within the engine using standard SQL rules
+A connector that supports mixed-case identifiers:
 
-Connectors are not aware of the notion of delimited vs non-delimited identifiers. All they see is identifiers after they've been normalized.
-It can be trivially shown why this is problematic. Consider the following query against a table named `some_table` in PostgreSQL:
+- Returns names from its metadata APIs in their canonical form per its own rules. The engine stores those names verbatim in SPI value classes.
+- Implements `ConnectorMetadata.canonicalize(value, kind)` according to its rules. The default implementation (SQL-standard upper case) covers SQL-compliant connectors; others override.
+- Pushes to its underlying storage engine the right delimited / non-delimited form. JDBC connectors use `IdentifierMapping` for the round-trip; the engine no longer pre-normalizes identifiers passed to those mappings.
 
-```sql
-SELECT * FROM some_table (...)
-```
+A connector that does not support mixed-case identifiers (e.g., Hive) overrides `canonicalize` to its single normalization (typically lowercase) and produces stored names in that form. The engine's behavior for such a connector is unchanged from today.
 
-Depending on whether the connector uses delimited identifiers in the synthesized query it sends to the PostgreSQL instance, a few behaviors
-are possible. If it delimits identifiers, the query will be:
+## Migration
 
-```sql
--- PostgreSQL query
-SELECT * FROM "SOME_TABLE"
-```
+The SPI value classes (`SchemaTableName`, `CatalogSchemaName`, `ColumnMetadata`, `ColumnSchema`) are a deliberate SPI break. Trino clusters do not run mixed versions, so cross-version compatibility is not a concern. In-tree connectors are updated as part of the same change set. Out-of-tree connectors that previously relied on the SPI implicitly lowercasing their inputs need to lowercase on their end (or otherwise produce canonical names) before upgrading.
 
-Since the name of the table in the PostgreSQL database is `some_table`, the identifier won't match and the query will fail.
+Existing session-property names that depend on the engine's case-folding behavior may need a transition window during which both the old case-folded form and the new SQL-standard form are accepted. This is addressed in a follow-up; the initial change preserves current session-property behavior where feasible.
 
-If it uses non-delimited identifiers, the query will be:
+## Out of scope
 
-```sql
--- PostgreSQL query
-SELECT * FROM SOME_TABLE
-```
+The following are deliberately not addressed here and may be revisited as separate work:
 
-Since PostgreSQL normalizes names to lower-case, the `SOME_TABLE` identifier will match against the database table `some_table`. It would seem
-like the answer is for the connector to not use delimited identifiers against the backend PostgreSQL instance, but that would be a mistake, as
-it would become impossible to query any table containing mixed case characters.
+- Non-lowercase catalog names. Catalogs remain pinned to lowercase canonicalization.
+- Information Schema query semantics under mixed-case identifiers. The Information Schema reflects whatever the connector returns; changes to its query semantics are independent of this design.
+- Engine-side case-insensitive string comparison support (issue [#27347](https://github.com/trinodb/trino/issues/27347)). This design does not address comparison semantics for `VARCHAR` data; it only addresses identifiers.
+- Per-connector overrides for connectors that have not been audited (MongoDB, BigQuery, Snowflake, Redshift, MySQL beyond the MariaDB-shaped override). These can be added as their canonicalization rules are confirmed.
 
-This leaves us with requiring *users* to delimit identifiers when querying PostgreSQL tables, which is cumbersome and confusing:
+## References
 
-```sql
-SELECT * FROM "some_table" (...)
-```
-
-### Introduce an `Identifier`-like metadata object to communicate whether a name is delimited or not in every object resolution API.
-
-This is conceptually equivalent to the approach above, but it pushes any required normalization into every connector API. The change would have a large
-surface area and would require considerable work to adapt connectors to the new APIs.
+- [Issue #17](https://github.com/trinodb/trino/issues/17) — tracking issue for case-sensitive identifier support.
+- [Issue #27347](https://github.com/trinodb/trino/issues/27347) — case-insensitive comparison support for `VARCHAR` (related but orthogonal).
+- [PR #25260](https://github.com/trinodb/trino/pull/25260) — `CORRESPONDING` set operations.
+- [PR #25701](https://github.com/trinodb/trino/pull/25701), [PR #27609](https://github.com/trinodb/trino/pull/27609) — catalog name lowercase canonicalization.
+- "SQL: 1999: Understanding Relational Language Components" by Jim Melton (Morgan Kaufmann, 2002), §3.2 "Identifiers", on the rationale for case-normal form storage.
