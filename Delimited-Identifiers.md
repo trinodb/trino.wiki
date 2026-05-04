@@ -182,7 +182,7 @@ A connector that does not support mixed-case identifiers (e.g., Hive) overrides 
 
 ## Migration
 
-The SPI value classes (`SchemaTableName`, `CatalogSchemaName`, `ColumnMetadata`, `ColumnSchema`) are a deliberate SPI break. Trino clusters do not run mixed versions, so cross-version compatibility is not a concern. In-tree connectors are updated as part of the same change set. Out-of-tree connectors that previously relied on the SPI implicitly lowercasing their inputs need to lowercase on their end (or otherwise produce canonical names) before upgrading.
+The SPI value classes (`SchemaTableName`, `CatalogSchemaName`, `ColumnMetadata`, `ColumnSchema`) preserve their input verbatim — no `toLowerCase` in their constructors. Trino's general policy is to maintain SPI compatibility as much as possible to avoid breaking third-party connectors, but in this case the break is unavoidable: the goal of the change is precisely to stop the engine from re-canonicalizing names that the connector has already produced in canonical form. In-tree connectors are updated as part of the same change set. Out-of-tree connectors that previously relied on the SPI implicitly lowercasing their inputs need to lowercase on their end (or otherwise produce canonical names) before upgrading.
 
 Existing session-property names that depend on the engine's case-folding behavior may need a transition window during which both the old case-folded form and the new SQL-standard form are accepted. This is addressed in a follow-up; the initial change preserves current session-property behavior where feasible.
 
