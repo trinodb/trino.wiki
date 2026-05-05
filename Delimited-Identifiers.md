@@ -28,19 +28,19 @@ In effect, regular identifiers are normalized at declaration time. Once an ident
 
 ## Goals
 
-Trino brings identifier handling closer to the SQL standard wherever possible, while accepting that the underlying connectors may not be SQL-compliant. The design accommodates three categories of connector:
+Trino brings identifier handling closer to the SQL standard wherever possible, while accepting that the underlying connectors may not be SQL-compliant. The design accommodates four categories of connector:
 
 - **SQL-compliant** (Oracle, SQL Server, Druid, etc.) — delimited identifiers preserve case; non-delimited identifiers normalize to upper case.
 - **Case-sensitive but not SQL-compliant** (PostgreSQL, etc.) — delimited identifiers preserve case; non-delimited identifiers normalize to lower case.
 - **Case-insensitive** (Hive) — delimited and non-delimited identifiers behave the same; identifiers are normalized to a fixed case (lower).
-- **Hybrid** (MariaDB / MySQL) — different normalization rules per identifier kind. Column names are case-insensitive while schema and table names depend on configuration.
+- **Case-preserving and case-insensitive** (MariaDB / MySQL columns) — names are stored with their original case but compared case-insensitively, regardless of whether the reference is delimited. `ColumnA`, `columna`, `"ColumnA"`, and `"columna"` all resolve to the same column.
 
 ## Canonicalization API
 
 A `Canonicalizer` is supplied by each catalog. It exposes a single method:
 
 ```java
-String canonicalize(String value, IdentifierKind kind);
+String canonicalize(String value, IdentifierKind kind, boolean delimited);
 ```
 
 `IdentifierKind` is an SPI enum identifying the kind of object the value is being canonicalized for:
@@ -53,20 +53,42 @@ enum IdentifierKind {
 }
 ```
 
-`canonicalize` is called only on the text of a non-delimited identifier. Delimited identifiers are already in their canonical form (the body, as written) and the engine uses them as-is. The branching on delimited-vs-non-delimited lives at the call site, which has the AST `Identifier` and knows.
+The `delimited` argument captures whether the identifier appeared between double quotes in the user's SQL text. For stored names — those returned by the connector and held in `RelationType`, `ColumnMetadata`, etc. — the engine passes `delimited = true` by convention, since stored names are concrete strings rather than parsed input.
 
-The `IdentifierKind` parameter accommodates connectors whose canonicalization rules differ per identifier kind. The motivating case is MariaDB / MySQL, where column names are always case-insensitive while table and schema name behavior is governed by `lower_case_table_names` and may be case-sensitive. Most connectors implement the same rule across all kinds and ignore the parameter.
+The default for `ConnectorMetadata.canonicalize(value, kind, delimited)` follows the SQL standard regardless of kind: `delimited ? value : value.toUpperCase(ENGLISH)`. Non-delimited identifiers fold to case-normal form (upper case); delimited identifiers pass through verbatim. Connectors that do not follow standard semantics override.
 
-The default for `ConnectorMetadata.canonicalize(value, kind)` follows the SQL standard regardless of kind: the value is normalized to its case-normal form (upper case). Connectors that do not follow standard semantics override.
+### Why `IdentifierKind` and `delimited` are both on the API
 
-In-tree connectors:
+The `IdentifierKind` parameter accommodates connectors whose canonicalization rules differ per identifier kind. The motivating case is MariaDB / MySQL, where column names are always case-insensitive while table and schema name behavior is governed by `lower_case_table_names` and may be case-sensitive.
+
+The `delimited` parameter accommodates the case-preserving / case-insensitive category — primarily MariaDB / MySQL **column** names. In those catalogs, columns are stored with their original case (`CREATE TABLE t (ColumnA INT)` stores `ColumnA`) but compared case-insensitively, regardless of whether the reference is delimited. To express that, the catalog's override needs to fold even when the user wrote a delimited identifier:
+
+```java
+// MariaDB / MySQL override for COLUMN — ignores the delimited bit
+canonicalize(value, COLUMN, _) = value.toLowerCase(ENGLISH);
+```
+
+Without this bit, the only ways to make case-preserving / case-insensitive catalogs work would be:
+
+- Lowercase only non-delimited references, breaking the catalog's actual semantics for delimited references.
+- Require the connector to lowercase stored column names on the way out, sacrificing display fidelity — `SHOW COLUMNS` would show `columna` instead of the user's `ColumnA`.
+
+Both are observable departures from the database's native behavior. The `delimited` bit lets a catalog opt out of the SQL-standard "delimited is verbatim" rule on a per-`IdentifierKind` basis without losing original case in display.
+
+Most connectors implement the same rule across all kinds and the same rule for delimited and non-delimited input; they ignore one or both parameters.
+
+### Override matrix
 
 | Connector | `SCHEMA` | `TABLE` | `COLUMN` |
 |---|---|---|---|
-| Oracle, SQL Server, Druid | upper (default) | upper (default) | upper (default) |
-| Hive, Lakehouse, Iceberg over Hive metastore | lower | lower | lower |
-| PostgreSQL, Redshift | lower | lower | lower |
-| MariaDB, MySQL | identity | identity | lower |
+| Oracle, SQL Server, Druid (SQL-standard default) | `delimited ? value : upper(value)` | `delimited ? value : upper(value)` | `delimited ? value : upper(value)` |
+| Hive, Lakehouse, Iceberg over Hive metastore | `delimited ? value : lower(value)` | `delimited ? value : lower(value)` | `delimited ? value : lower(value)` |
+| PostgreSQL, Redshift | `delimited ? value : lower(value)` | `delimited ? value : lower(value)` | `delimited ? value : lower(value)` |
+| MariaDB, MySQL | `delimited ? value : value` | `delimited ? value : value` | `lower(value)` (bit ignored) |
+
+The MariaDB / MySQL `COLUMN` row is the load-bearing case for the `delimited` bit. The other rows preserve the SQL-standard property that delimited and non-delimited references behave differently.
+
+For MariaDB / MySQL `SCHEMA` and `TABLE`, the override is identity in both bit positions: case is preserved on case-sensitive filesystems (Linux); on case-insensitive filesystems (Windows, macOS) the database itself enforces uniqueness, so Trino doesn't need to.
 
 Catalog names are not canonicalized through this API. Roles, users, and session properties are also not canonicalized through this API; see those sections below.
 
@@ -76,7 +98,7 @@ The engine reaches a per-catalog canonicalizer through `Metadata.getCanonicalize
 
 Canonicalization is a one-shot operation performed at the boundary where a syntactic `QualifiedName` from the AST is converted into a `QualifiedObjectName` for use in metadata APIs — typically inside `MetadataUtil.createQualifiedObjectName` and `MetadataUtil.createCatalogSchemaName`. After that boundary, names are `String`s already canonical for their catalog.
 
-AST nodes are immutable and never carry resolution-time metadata. `Identifier` exposes only `(value, delimited)`. `Identifier.getCanonicalValue()` returns the case-normal form for non-delimited identifiers and the body for delimited ones — i.e., the SQL-standard rule.
+AST nodes are immutable and never carry resolution-time metadata. `Identifier` exposes only `(value, delimited)`. `Identifier.getCanonicalValue()` returns the case-normal form for non-delimited identifiers and the body for delimited ones — i.e., the SQL-standard rule, used for engine-internal identifiers (see below) and unaffected by any catalog's `Canonicalizer`.
 
 The query planner is not aware of canonicalization. Any necessary canonicalization is completed by the analyzer before plan construction.
 
@@ -88,7 +110,7 @@ The query planner is not aware of canonicalization. Any necessary canonicalizati
 
 `SchemaTableName`, `CatalogSchemaName`, `ColumnMetadata`, and `ColumnSchema` preserve their input verbatim — no `toLowerCase` in their constructors. Each catalog produces stored names per its own canonicalization rules at the point columns / tables / schemas are declared, and the engine stores those names as-is.
 
-This is consistent with the SQL standard's model: identifiers are normalized at declaration time, and stored names are already canonical. The engine does not re-canonicalize them.
+This is consistent with the SQL standard's model: identifiers are normalized at declaration time, and stored names are already canonical. The engine does not re-canonicalize them on the way in.
 
 ## Engine-internal identifiers
 
@@ -107,9 +129,33 @@ These use `Identifier.getCanonicalValue()` (SQL-standard case-normal form) and d
 
 ## Field matching
 
-Field matching against `RelationType` follows the catalog's canonicalization rules. A column lookup in a query is resolved as follows: if the user-typed identifier is delimited, its body is used as-is; otherwise it is passed through the originating catalog's `canonicalize(value, COLUMN)`. The resulting string is compared by binary equality against the stored column name in `RelationType`.
+Field matching against `RelationType` follows the originating catalog's canonicalization rules. The engine canonicalizes both the user-typed identifier and the stored field name and compares the results by binary equality:
+
+```java
+canonicalize(userInput, kind, userDelimited)
+    .equals(canonicalize(storedName, kind, true))
+```
 
 `RelationType` carries the originating catalog identity so the field-resolution layer can pick the right canonicalizer.
+
+For SQL-standard and case-folding catalogs, `canonicalize(stored, kind, true)` is identity — the database already enforced canonical form at storage time, so this side is a no-op in practice, and the rule reduces to "canonicalize the user's identifier and compare against the stored name verbatim."
+
+For MariaDB / MySQL columns, the stored side does real work: the stored `ColumnA` canonicalizes to `columna`, which is what the user-side canonicalization also produces regardless of casing or delimiting.
+
+`RelationType` continues to hold verbatim names; the canonical form is computed at lookup time, optionally memoized.
+
+### Worked examples
+
+| Catalog | Stored (verbatim) | User input | User canonical | Stored canonical | Match |
+|---|---|---|---|---|---|
+| Oracle | `FOO` (from non-delimited `Foo`) | `Foo` | `FOO` | `FOO` | ✓ |
+| Oracle | `FOO` | `"Foo"` | `Foo` | `FOO` | ✗ |
+| Oracle | `Foo` (from delimited `"Foo"`) | `Foo` | `FOO` | `Foo` | ✗ |
+| Oracle | `Foo` | `"Foo"` | `Foo` | `Foo` | ✓ |
+| MySQL (`COLUMN`) | `ColumnA` | `ColumnA` | `columna` | `columna` | ✓ |
+| MySQL (`COLUMN`) | `ColumnA` | `columna` | `columna` | `columna` | ✓ |
+| MySQL (`COLUMN`) | `ColumnA` | `"ColumnA"` | `columna` | `columna` | ✓ |
+| MySQL (`COLUMN`) | `ColumnA` | `"columna"` | `columna` | `columna` | ✓ |
 
 ## Catalog names
 
@@ -126,37 +172,44 @@ These do not go through `ConnectorMetadata.canonicalize`; they are not connector
 When the engine emits an identifier in formatted SQL output (`SHOW CREATE TABLE`, `SHOW CREATE VIEW`, `SHOW CREATE MATERIALIZED VIEW`, formatted plan output, etc.), it quotes a name iff:
 
 ```
-!Identifier.isValidIdentifier(value) || !value.equals(canonicalizer.canonicalize(value, kind))
+!Identifier.isValidIdentifier(value)
+|| canonicalize(value, kind, false) != canonicalize(value, kind, true)
 ```
 
-That is, quote it if the value is not a syntactically valid non-delimited identifier, or if canonicalizing it as a non-delimited identifier of that kind would change its meaning. This is a derived predicate over `Canonicalizer.canonicalize` and `Identifier.isValidIdentifier`. It is invoked from every SQL-formatting path that emits identifiers; the formatter knows which kind each emitted name has and passes the kind in.
+The first clause handles names containing characters that require delimiting (spaces, punctuation, non-ASCII). The second captures whether non-delimited and delimited canonicalizations diverge for this name — i.e., whether re-emitting it unquoted would parse-canonicalize back to the same key.
+
+For SQL-compliant catalogs, the second clause reduces to "casing differs from canonical." For case-preserving / case-insensitive catalogs (MariaDB / MySQL columns), `canonicalize(value, kind, false) == canonicalize(value, kind, true)` always, so case alone never forces quoting — names round-trip as the user wrote them.
+
+This is a derived predicate over `Canonicalizer.canonicalize` and `Identifier.isValidIdentifier`. It is invoked from every SQL-formatting path that emits identifiers; the formatter knows which kind each emitted name has and passes the kind in.
 
 Worked examples for a catalog with SQL-standard canonicalization (any kind):
 
-| Stored name | `canonicalize(v, k)` | Output |
-|---|---|---|
-| `ORDERS` | `ORDERS` | `ORDERS` |
-| `Orders` | `ORDERS` | `"Orders"` |
-| `orders` | `ORDERS` | `"orders"` |
-| `my table` | (not a valid identifier) | `"my table"` |
-| `1foo` | (not a valid identifier) | `"1foo"` |
+| Stored name | `canonicalize(v, k, false)` | `canonicalize(v, k, true)` | Output |
+|---|---|---|---|
+| `ORDERS` | `ORDERS` | `ORDERS` | `ORDERS` |
+| `Orders` | `ORDERS` | `Orders` | `"Orders"` |
+| `orders` | `ORDERS` | `orders` | `"orders"` |
+| `my table` | (not a valid identifier) | — | `"my table"` |
+| `1foo` | (not a valid identifier) | — | `"1foo"` |
 
 For a Hive-style catalog with lowercase canonicalization (any kind):
 
-| Stored name | `canonicalize(v, k)` | Output |
-|---|---|---|
-| `orders` | `orders` | `orders` |
-| `Orders` | `orders` | `"Orders"` |
-| `ORDERS` | `orders` | `"ORDERS"` |
-
-For a MariaDB-style catalog (identity for `SCHEMA`/`TABLE`, lowercase for `COLUMN`):
-
-| Stored name | Kind | `canonicalize(v, k)` | Output |
+| Stored name | `canonicalize(v, k, false)` | `canonicalize(v, k, true)` | Output |
 |---|---|---|---|
-| `Orders` | `TABLE` | `Orders` | `Orders` |
-| `Orders` | `COLUMN` | `orders` | `"Orders"` |
-| `orders` | `COLUMN` | `orders` | `orders` |
-| `ORDERS` | `COLUMN` | `orders` | `"ORDERS"` |
+| `orders` | `orders` | `orders` | `orders` |
+| `Orders` | `orders` | `Orders` | `"Orders"` |
+| `ORDERS` | `orders` | `ORDERS` | `"ORDERS"` |
+
+For a MariaDB-style catalog (identity for `SCHEMA` / `TABLE`, lowercase for `COLUMN`):
+
+| Stored name | Kind | `canonicalize(v, k, false)` | `canonicalize(v, k, true)` | Output |
+|---|---|---|---|---|
+| `Orders` | `TABLE` | `Orders` | `Orders` | `Orders` |
+| `Orders` | `COLUMN` | `orders` | `orders` | `Orders` |
+| `orders` | `COLUMN` | `orders` | `orders` | `orders` |
+| `ORDERS` | `COLUMN` | `orders` | `orders` | `ORDERS` |
+
+The MariaDB `COLUMN` rows show the case-preserving property: the original case round-trips faithfully, even when it differs from the catalog's canonical lowercase, because non-delimited and delimited canonicalizations agree.
 
 ## `CORRESPONDING` set operations
 
@@ -174,15 +227,15 @@ When the matched columns from the two arms have non-identical names, the result 
 
 A connector that supports mixed-case identifiers:
 
-- Returns names from its metadata APIs in their canonical form per its own rules. The engine stores those names verbatim in SPI value classes.
-- Implements `ConnectorMetadata.canonicalize(value, kind)` according to its rules. The default implementation (SQL-standard upper case) covers SQL-compliant connectors; others override.
+- Returns names from its metadata APIs verbatim from the underlying database. The engine stores those names verbatim in SPI value classes.
+- Implements `ConnectorMetadata.canonicalize(value, kind, delimited)` according to its rules. The default implementation (SQL-standard upper case for non-delimited, identity for delimited) covers SQL-compliant connectors; others override.
 - Pushes to its underlying storage engine the right delimited / non-delimited form. JDBC connectors use `IdentifierMapping` for the round-trip; the engine no longer pre-normalizes identifiers passed to those mappings.
 
 A connector that does not support mixed-case identifiers (e.g., Hive) overrides `canonicalize` to its single normalization (typically lowercase) and produces stored names in that form. The engine's behavior for such a connector is unchanged from today.
 
 ## Migration
 
-The SPI value classes (`SchemaTableName`, `CatalogSchemaName`, `ColumnMetadata`, `ColumnSchema`) preserve their input verbatim — no `toLowerCase` in their constructors. Trino's general policy is to maintain SPI compatibility as much as possible to avoid breaking third-party connectors, but in this case the break is unavoidable: the goal of the change is precisely to stop the engine from re-canonicalizing names that the connector has already produced in canonical form. In-tree connectors are updated as part of the same change set. Out-of-tree connectors that previously relied on the SPI implicitly lowercasing their inputs need to lowercase on their end (or otherwise produce canonical names) before upgrading.
+The SPI value classes (`SchemaTableName`, `CatalogSchemaName`, `ColumnMetadata`, `ColumnSchema`) preserve their input verbatim — no `toLowerCase` in their constructors. Trino's general policy is to maintain SPI compatibility as much as possible to avoid breaking third-party connectors, but in this case the break is unavoidable: the goal of the change is precisely to stop the engine from re-canonicalizing names that the connector has already produced. In-tree connectors are updated as part of the same change set. Out-of-tree connectors that previously relied on the SPI implicitly lowercasing their inputs need to lowercase on their end (or otherwise produce names in a form consistent with the connector's `canonicalize` rules) before upgrading.
 
 Existing session-property names that depend on the engine's case-folding behavior may need a transition window during which both the old case-folded form and the new SQL-standard form are accepted. This is addressed in a follow-up; the initial change preserves current session-property behavior where feasible.
 
