@@ -15,6 +15,43 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino Contributor Call 2026-05-27
 
+**Attendees**
+
+[mosabua](https://github.com/mosabua) (Host and organizer and sponsor),
+[dain](https://github.com/dain), 
+[dprophet](https://github.com/dprophet), 
+[pettyjamesm](https://github.com/pettyjamesm), 
+[raunaqmorarka](https://github.com/raunaqmorarka),
+[RoeyoOgen](https://github.com/RoeyoOgen)
+
+**Topics**
+
+* Trino 481 release https://trino.io/docs/current/release/release-481.html
+* trino-packages updated to 481 - https://github.com/trinodb/trino-packages/
+* Trino Gateway 19 out, 20 coming in June, skill to maintain release notes working
+* call for help on csharp client build PR - https://github.com/trinodb/trino-csharp-client/pull/34
+* js client and query ui npm registry publish flow - input/reviews wanted
+   * https://github.com/trinodb/trino-js-client/pull/953
+   * https://github.com/trinodb/trino-query-ui/pull/35
+* web ui switch https://github.com/trinodb/trino/pull/29285 - will merge soon and probably before 482
+* Call for guests on Trino Community Broadcast - reach out to Manfred
+
+
+https://github.com/trinodb/trino/pull/27893
+
+geospatial functionality
+
+New language feature PRs from Martin 
+
+https://github.com/trinodb/trino/pull/29565: SQL/JSON simplified accessor 
+https://github.com/trinodb/trino/pull/29530: named arguments for ordinary function calls
+https://github.com/trinodb/trino/pull/29446: support for extended CASE expressions
+https://github.com/trinodb/trino/pull/29404: support for PIVOT
+
+Teradata connector progress - none
+
+Hudi connnector - refactor into external library ongoing
+
 # Trino Contributor Call 2026-04-29
 
 [📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=FHaMqI5Yxsk)
