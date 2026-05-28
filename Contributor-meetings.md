@@ -28,59 +28,59 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics**
 
-[00:00](https://youtu.be/bK_UMx8OLTo?t=0) Trino 481 release
+[00:00](https://youtu.be/bK_UMx8OLTo?t=0) **Trino 481 release**
 
 Discussion of the latest [Trino 481 release
 highlights](https://trino.io/docs/current/release/release-481.html), including
 key features and improvements.
 
-[00:30](https://youtu.be/bK_UMx8OLTo?t=30) trino-packages updated to 481
+[00:30](https://youtu.be/bK_UMx8OLTo?t=30) **trino-packages updated to 481**
 
 Update on the [trino-packages repository](https://github.com/trinodb/trino-packages/) 
 which has been aligned with the 481 release.
 
-[01:15](https://youtu.be/bK_UMx8OLTo?t=75) Trino Gateway 19/20 status
+[01:15](https://youtu.be/bK_UMx8OLTo?t=75) **Trino Gateway 19/20 status**
 
 Trino Gateway version 19 is out, and version 20 is expected in June. The skill
 to maintain release notes is confirmed to be working.
 
-[02:45](https://youtu.be/bK_UMx8OLTo?t=165) C# client build PR
+[02:45](https://youtu.be/bK_UMx8OLTo?t=165) **C# client build PR**
 
 Call for help with the .NET/C# client build process, specifically on [PR 
 #34](https://github.com/trinodb/trino-csharp-client/pull/34).
 
-[03:50](https://youtu.be/bK_UMx8OLTo?t=230) JS client and query UI npm flow
+[03:50](https://youtu.be/bK_UMx8OLTo?t=230) **JS client and query UI npm flow**
 
 Seeking reviews and input for the npm registry publishing workflow for the 
 JavaScript client ([PR #953](https://github.com/trinodb/trino-js-client/pull/953)) 
 and the query UI ([PR #35](https://github.com/trinodb/trino-query-ui/pull/35)).
 
-[05:10](https://youtu.be/bK_UMx8OLTo?t=310) Web UI switch for Trino 482
+[05:10](https://youtu.be/bK_UMx8OLTo?t=310) **Web UI switch for Trino 482**
 
 Plans to merge the new web UI ([PR 
 #29285](https://github.com/trinodb/trino/pull/29285)) soon, likely before the 
 upcoming 482 release.
 
-[06:20](https://youtu.be/bK_UMx8OLTo?t=380) Trino Community Broadcast guest call
+[06:20](https://youtu.be/bK_UMx8OLTo?t=380) **Trino Community Broadcast guest call**
 
 Call for guests for upcoming episodes of the Trino Community Broadcast. Reach 
 out to Manfred if you have a topic to share!
 
-[07:45](https://youtu.be/bK_UMx8OLTo?t=465) Geospatial functionality and Iceberg V3
+[07:45](https://youtu.be/bK_UMx8OLTo?t=465) **Geospatial functionality and Iceberg V3**
 
 Discussion on geospatial functionality, Iceberg V3 support, and handling of 
 geometry types, linked to [PR 
 #27893](https://github.com/trinodb/trino/pull/27893).
 
-[09:15](https://youtu.be/bK_UMx8OLTo?t=555) New language features (SQL/JSON, Named args, CASE, PIVOT)
+[09:15](https://youtu.be/bK_UMx8OLTo?t=555) **New language features (SQL/JSON, Named args, CASE, PIVOT)**
 
-Review of several PRs from Martin for new language features:
+Request for review of several PRs from Martin for new language features:
 - [PR #29565](https://github.com/trinodb/trino/pull/29565): SQL/JSON simplified accessor.
 - [PR #29530](https://github.com/trinodb/trino/pull/29530): Named arguments for ordinary function calls.
 - [PR #29446](https://github.com/trinodb/trino/pull/29446): Support for extended CASE expressions.
 - [PR #29404](https://github.com/trinodb/trino/pull/29404): Support for PIVOT.
 
-[11:30](https://youtu.be/bK_UMx8OLTo?t=690) Connector Updates (Teradata, Hudi)
+[11:30](https://youtu.be/bK_UMx8OLTo?t=690) **Connector Updates (Teradata, Hudi)**
 
 Status updates for the Teradata connector (no recent progress) and the Hudi 
 connector (ongoing refactoring into an external library).
