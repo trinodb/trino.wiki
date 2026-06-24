@@ -13,6 +13,15 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Meeting notes and other details are captured on this page. 
 * Support mosabua for hosting, video recording and editing, and notes at https://github.com/sponsors/mosabua
 
+# Trino contributor call 2026-06-24
+
+[📹 Video recording on YouTube with timestamps]()
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua) (Host and organizer),
+
+
 # Trino contributor call 2026-05-27
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/bK_UMx8OLTo)
