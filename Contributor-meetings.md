@@ -15,7 +15,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino contributor call 2026-06-24
 
-[📹 Video recording on YouTube with timestamps]()
+[📹 Video recording on YouTube with timestamps](https://youtu.be/fXyb7j7Nxn8)
 
 **Attendees**
 
@@ -27,11 +27,57 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics**
 
-* https://github.com/trinodb/trino/issues/30020
-* https://github.com/trinodb/trino/issues/20807
-* pettyjamesm  https://github.com/trinodb/trino/pull/29944
-* dprophet mentions  https://keda.sh/ for scaling
-* wendigo mentions new Trino online sandbox at  https://trysql.io/
+[00:00](https://youtu.be/fXyb7j7Nxn8?t=0) **Intro, Trino query UI, and JavaScript client publishing**
+
+Maanfred Moser introduces the call. The team discusses the upcoming release of
+the Trino query UI and the Trino JavaScript client to the trinodb namespace
+on the npm registry. They also discuss switching the default UI to the new
+one and deprecating the classic UI in a few releases.
+(Note: The unrecorded first part of the call also touched on Issue #30020
+regarding handling the Oracle Geometry type in Trino, and Issue #20807 to
+restrict column dropping operations on Hive tables).
+
+[00:48](https://youtu.be/fXyb7j7Nxn8?t=48) **Autoscaling, KEDA, and Resource-aware admission control**
+
+The team discusses scaling patterns for Trino. James (pettyjamesm) explains
+their use case where they run up to 70 concurrent queries per cluster and
+route ETL writes to dedicated write clusters. They discuss Kubernetes scaling
+using KEDA (https://keda.sh/), which was suggested by dprophet. They also
+review PR #29944 (Resource-aware query admission control based on memory/vCPU)
+by skagraw16. James notes that since Trino does not autoscale existing
+running queries when new nodes are added, it is essential for admission
+control to hold the query in WAITING_FOR_RESOURCES until resources are
+available.
+
+[08:24](https://youtu.be/fXyb7j7Nxn8?t=504) **Trino Maven plugin rewrite**
+
+Matteo discusses progress on the rewrite of the Trino Maven plugin to
+eliminate the Proviso dependency for plugin assemblies, replacing it with the
+default Maven assembly plugin. Proviso will still be used for server
+packaging.
+
+[09:12](https://youtu.be/fXyb7j7Nxn8?t=552) **TPC-DS Test Suite spec v4 updates**
+
+Manfred and Mateusz discusses updating the TPC-DS test suite data to version 4 of the
+specification, which involved regenerating statistics, plans, and missing
+queries. The team plans to run benchmarks to establish a new performance
+baseline.
+
+[10:26](https://youtu.be/fXyb7j7Nxn8?t=626) **Trino Statement Utils compatibility in Trino Gateway**
+
+The team discusses a bug in Trino Gateway where drift in the StatementUtils
+class caused routing failures for new keywords like SHOW BRANCHES. The class
+has been updated, and an integration test was added to verify compatibility
+and break the build if they drift again during Trino updates.
+
+[11:21](https://youtu.be/fXyb7j7Nxn8?t=681) **New Trino online sandbox: trysql.io**
+
+Wendigo introduces Martin's new browser-based Trino sandbox at trysql.io
+(https://trysql.io/). Running on WebAssembly, it allows users to test new SQL
+grammar additions directly in their browser without setting up a full Trino
+cluster.
+
+
 
 # Trino contributor call 2026-05-27
 
