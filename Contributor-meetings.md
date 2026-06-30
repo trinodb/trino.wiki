@@ -72,10 +72,9 @@ and break the build if they drift again during Trino updates.
 
 [11:21](https://youtu.be/fXyb7j7Nxn8?t=681) **New Trino online sandbox: trysql.io**
 
-Wendigo introduces Martin's new browser-based Trino sandbox at trysql.io
-(https://trysql.io/). Running on WebAssembly, it allows users to test new SQL
-grammar additions directly in their browser without setting up a full Trino
-cluster.
+Wendigo introduces Martin's new Trino sandbox at trysql.io
+(https://trysql.io/). It allows you to test queries on a live running Trino instance without
+running it yourself. It is used in the [blog post about new SQL grammar support](https://trino.io/blog/2026/06/26/summer-of-grammar)s.
 
 
 
