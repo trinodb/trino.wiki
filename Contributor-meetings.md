@@ -20,7 +20,18 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Attendees**
 
 [mosabua](https://github.com/mosabua) (Host and organizer),
+[dprophet](https://github.com/dprophet),
+[pettyjamesm](https://github.com/pettyjamesm),
+[wendigo](https://github.com/wendigo)
+[bbreak](https://github.com/bbreak))
 
+**Topics**
+
+* https://github.com/trinodb/trino/issues/30020
+* https://github.com/trinodb/trino/issues/20807
+* pettyjamesm  https://github.com/trinodb/trino/pull/29944
+* dprophet mentions  https://keda.sh/ for scaling
+* wendigo mentions new Trino online sandbox at  https://trysql.io/
 
 # Trino contributor call 2026-05-27
 
