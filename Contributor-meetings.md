@@ -35,7 +35,7 @@ grammar additions and the new trysql.io sandbox. Trino 483 adds further SQL
 features, including PIVOT, JSON dot notation, and three-dimensional geometry
 support. See the [Trino 483 release
 notes](https://trino.io/docs/current/release/release-483.html) for the complete
-release.
+release details and the [A pivotal summer blog post for demos](https://trino.io/blog/2026/07/18/a-pivotal-summer)
 
 [04:06](https://youtu.be/igKlodQgTqY?t=246) **New Trino web UI becomes the
 default**
