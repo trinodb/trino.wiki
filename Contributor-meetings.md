@@ -13,6 +13,85 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Meeting notes and other details are captured on this page. 
 * Support mosabua for hosting, video recording and editing, and notes at https://github.com/sponsors/mosabua
 
+# Trino contributor call 2026-07-22
+
+[📹 Video recording on YouTube with timestamps](https://youtu.be/igKlodQgTqY)
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua) (Host and organizer),
+[raunaqmorarka](https://github.com/raunaqmorarka),
+[OmerRaifler](https://github.com/OmerRaifler),
+
+**Topics**
+
+[00:00](https://youtu.be/igKlodQgTqY?t=0) **Trino 483 release and SQL
+improvements**
+
+Manfred and Raunaq review the recent release cadence and the SQL work in
+Trino 482 and 483. The [Summer of Grammar
+post](https://trino.io/blog/2026/06/26/summer-of-grammar) covers the Trino 482
+grammar additions and the new trysql.io sandbox. Trino 483 adds further SQL
+features, including PIVOT, JSON dot notation, and three-dimensional geometry
+support. See the [Trino 483 release
+notes](https://trino.io/docs/current/release/release-483.html) for the complete
+release.
+
+[04:06](https://youtu.be/igKlodQgTqY?t=246) **New Trino web UI becomes the
+default**
+
+The former preview UI is now the default web UI. The legacy UI remains
+available temporarily, but will be removed in a future release. Contributors
+are asked to report missing features or contribute them to the new UI. Query
+editing is planned as a follow-up improvement.
+
+[05:45](https://youtu.be/igKlodQgTqY?t=345) **Production memory fixes**
+
+Raunaq describes production heap-dump analysis that identified two memory
+problems. [PR #30372](https://github.com/trinodb/trino/pull/30372) reduces the
+Parquet writer's footprint for dictionary-encoded columns. [PR
+#30321](https://github.com/trinodb/trino/pull/30321) prevents large dynamic
+filter predicates from filling the compiler cache with generated classes.
+
+[09:02](https://youtu.be/igKlodQgTqY?t=542) **Anonymous S3 access**
+
+[PR #27758](https://github.com/trinodb/trino/pull/27758) adds the
+`s3.auth-type=ANONYMOUS` option for public S3 buckets. It lets users access
+public data such as ClickBench and NYC Taxi datasets without configuring
+credentials, and removes ClickBench's need to rely on the older HDFS
+filesystem path.
+
+[11:20](https://youtu.be/igKlodQgTqY?t=680) **CLI themes and Trino packages**
+
+The CLI now supports output color themes. Manfred also notes that
+[trino-packages](https://github.com/trinodb/trino-packages) has been updated
+for Trino 483, enabling users to build custom container images and tarballs
+from the latest release.
+
+[12:41](https://youtu.be/igKlodQgTqY?t=761) **Trino Gateway 21 and the spooled
+client protocol**
+
+The next Trino Gateway release is expected the following week. The spooled
+client protocol now works with Trino Gateway, including deletion of the
+object-storage files used for spooled results. The team requests help reviewing
+and testing the remaining Gateway changes.
+
+[13:54](https://youtu.be/igKlodQgTqY?t=834) **Client releases and build
+improvements**
+
+The group notes a recent Python client release and continuing work on the
+JavaScript components. Raunaq summarizes build-time improvements from updating
+Provisio and switching package generation to streaming with compression.
+Manfred explains that the Trino Maven plugin creates plugin ZIP archives with
+each plugin's dependencies, and plans to apply the same Provisio improvement
+to trino-packages.
+
+[17:20](https://youtu.be/igKlodQgTqY?t=1040) **Community call to action**
+
+The next contributor call is planned for the end of August. Contributors are
+encouraged to help review pull requests, test changes with their workloads and
+data, and share their experience on Slack.
+
 # Trino contributor call 2026-06-24
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/fXyb7j7Nxn8)
