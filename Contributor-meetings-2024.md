@@ -1,1 +1,610 @@
-foo
+# Trino Contributor Call, 13 Dec 2024
+
+[📹 Video recording on YouTube with timestamps](https://youtu.be/D_MXADK1-yE)
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua),  [xkrogen](https://github.com/xkrogen), [dprophet](https://github.com/dprophet), [monimiller](https://github.com/monimiller), [georgewfisher](https://github.com/georgewfisher), [robertzych](https://github.com/robertzych)
+
+**Topics, notes and action items**
+
+[0:00](https://www.youtube.com/watch?v=D_MXADK1-yE&t=0s) Introduction
+
+[0:49](https://www.youtube.com/watch?v=D_MXADK1-yE&t=49s) Trino Summit recap 
+
+* including keynote, AI panel, 
+* Python UDF demo and explanation, 
+* c# client and more
+
+[4:54](https://www.youtube.com/watch?v=D_MXADK1-yE&t=294s) C# client details
+
+[7:47](https://www.youtube.com/watch?v=D_MXADK1-yE&t=467s) JSON pushdown in Pinot connector
+
+* https://github.com/trinodb/trino/pull/23966
+* Need to find reviewers, mosabua to chime in as well
+
+[12:54](https://www.youtube.com/watch?v=D_MXADK1-yE&t=774s) Bulk data insertion with SQL
+
+* And Python in the demo 
+* demo from dprophet
+* discussion around how to bring this to the community
+* what next steps are coming in trino for this usecase of inserting lots of data using SQL
+
+[26:20](https://www.youtube.com/watch?v=D_MXADK1-yE&t=1580s) More details about Python user-defined functions
+
+[39:13](https://www.youtube.com/watch?v=D_MXADK1-yE&t=2353s) Spooling protocol and query level retry in FTE
+
+[42:21](https://www.youtube.com/watch?v=D_MXADK1-yE&t=2541s) Closing
+
+# Trino Contributor Call, 28 Nov 2024
+
+[📹 Video recording on YouTube with timestamps](https://www.youtube.com/watch?v=zbAsU6kM2Io)
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua), [wendigo](https://github.com/wendigo), [mosiac1](https://github.com/mosiac1)
+
+**Topics, notes and action items**
+
+[0:00](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=0s) Introduction
+
+[0:30](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=30s) HTTP/2 for internal communication by default
+
+* Users found issues
+* Deactivating by default in 467
+* Investigation ongoing, let us know
+
+[2:40](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=160s) Spooling protocol 
+
+* Shipped with docs in 466
+
+[5:08](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=308s) Apache Ranger plugin
+
+* Shipped with docs in 466
+* Blog post coming
+
+[5:50](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=350s) Java client library requirement 
+
+* Plan to update to Java 11 or 17 as requirement for newer version
+* Old versions still available
+* Asking for feedback if that causes any issues for anyone
+* Decompression with spooling gets more performance with Java 22+
+
+[9:03](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=543s) Kinesis, Phoenix, and Kudu connectors
+
+* Planning to remove Kinesis soon https://github.com/trinodb/trino/issues/23921
+* Also potentially for Phoenix (https://github.com/trinodb/trino/issues/24135)  and Kudu
+* Asking community if there are active users
+* And asking for help if we need to keep the connectors
+
+[10:12](https://www.youtube.com/watch?v=zbAsU6kM2Io&t=612s) Trino Summit 2024
+
+* Trino Summit coming soon - register now https://trino.io/blog/2024/11/22/trino-summit-2024-lineup
+
+# Trino Kubernetes operator discussion, 30 Oct 2024
+
+More details in <https://trino.io/blog/2024/10/10/operator>
+
+Minutes at https://github.com/trinodb/trino-k8s-operator/wiki/Contributor-meetings
+
+# Trino Contributor Call, 24 Oct 2024
+
+[📹 Video recording on YouTube with timestamps](https://youtu.be/G1Q1PkHgzCk)
+
+**Attendees**
+
+[martint](https://github.com/martint), [mosabua](https://github.com/mosabua), [wendigo](https://github.com/wendigo), [dprophet](https://github.com/dprophet), [dougb](https://github.com/dougb), [mosiac1](https://github.com/mosiac1), robert zych (raft)
+
+**Topics, notes and action items**
+
+[0:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=0s) Introduction <br>
+[0:30](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=30s) Trino Summit 2024 <br>
+
+* Call for speakers still open 
+* Free, virtual event in Dec
+* Register and sponsor
+* First sessions announced at https://trino.io/blog/2024/10/17/trino-summit-2024-tease
+
+[1:57](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=117s) Contribution process doc update<br>
+
+* See https://trino.io/development/process
+* Provide feedback, let others know
+
+[3:12](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=192s) Issues clean up<br>
+
+* Call for help
+
+[4:18](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=258s) Accumulo connector removal,  Kinesis connector
+
+* https://github.com/trinodb/trino/issues/23792
+* need to also discuss upgrade of removal of Kinesis connector
+
+[6:50](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=410s) Java 23 and JDBC driver 
+
+* will file issue about desire to upgrade requirement for JDBC driver to Java 11
+* java 23 in 464 as requirement
+
+[10:15](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=615s) k8s operator meeting
+
+* See https://trino.io/blog/2024/10/10/operator
+
+[11:05](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=665s) HTTP/2
+
+* HTTP/2 for internal communication in 463
+
+[12:10](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=730s) Views, Iceberg views, Coral, different query engines, Substrait and more
+
+* Iceberg view from Trino , doesnt work in Spark
+* Explanation of a lot of background and details
+* Coral library
+* Substrait project
+* mosabua to file issue about Coral on by default
+* mosabua to file issue about Coral support in Iceberg, Delta Lake
+
+[30:21](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=1821s) Pushdown connectors, JSON functions, and Pinot connector
+
+* pinot pushdown - robert zych/raft
+* working on pushdown via brokers, chat with wendigo
+* long discussion and explanations
+* json - new and old functions
+
+contains(array, json_extract_scalar(jsonColumn, ‘$.key’)) ->
+json_match(jsonColumn, ‘$.key in array’)
+
+json_array_contains(json_extract(jsonColumn, ‘$.array’), value) ->
+json_match(jsonColumn, ‘$.array[*] = value’)
+
+[56:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=3360s) LDAP group provider plugin was taken over<br>
+[57:00](https://www.youtube.com/watch?v=G1Q1PkHgzCk&t=3420s) Open API spec for Trino client API<br>
+
+# Trino Contributor Call, 26 Sep 2024
+
+[📹 Video recording on YouTube with timestamps](https://youtu.be/AHRDSseNu7c)
+
+**Attendees**
+
+[martint](https://github.com/martint), [dain](https://github.com/dain), [mosabua](https://github.com/mosabua), [xkrogen](https://github.com/xkrogen), [wendigo](https://github.com/wendigo), [nineinchnick](https://github.com/nineinchnick), [dprophet](https://github.com/dprophet), [mosiac1](https://github.com/mosiac1), [osscm](https://github.com/osscm), [vagaerg](https://github.com/vagaerg), [losipiuk](https://github.com/losipiuk), [dougb](https://github.com/dougb), Saravanan Arumugam
+
+**Topics, notes and action items**
+
+* File system switch
+  * Breaking change for users done in 458
+  * Always ready for feedback
+* Java 23 
+  * Coming soon
+  * Container runtime change is in 459
+  * Requirement switch coming in a few releases, looking for reports of any issues
+* Submit proposals for Trino Summit
+* Trino Gateway 11 is out
+* Removal of atop connector - will be 460, no concerns from attendees
+* Removal of localfile connector - is in 459, no concerns from attendees
+* Removal of Raptor connector
+   * Agreed to proceed
+   * Enables codebase clean up 
+   * mosabua to create PR, https://github.com/trinodb/trino/pull/23588
+* Project Swift update
+  * From wendigo
+  * most spooling features are in current releases
+  * JDBC and CLI clients support it 
+  * opt in feature, backward compatible
+  * s3/azure/gcs for spooling supported
+  * supports server side encryption 
+  * performance work on clients next
+  * Trino Community Broadcast and docs with more info coming soon
+  * Implementation help for clients coming
+  * work on go, python and js coming
+* Aircompressor
+  * 3.0 in 458 uses native binaries and FFI from java 22
+  * Looking for feedback and report of any issues
+* Add LDAP Group Provider
+  * mosiac1 cleaned up PR
+  * looking for help in getting it finalize
+  * dain and electrum will help
+  * community help also welcome
+  * https://github.com/trinodb/trino/pull/20157
+  * http group provider potentially to be contributed by vagaerg
+* Richer identity info for access control
+  * dprophet talks about attaching more info to user identity for access control/security
+  * dain and others provide help and info
+  * pablo and team to create proposal with storing attributes and sql functions to retrieve
+  * desired to have similar function like current user, current group, parameterized
+  * for row filtering and column masking
+  * current role statement - mosabua to add docs
+* SQL statement analysis after run
+  * topic from dprophet
+  * xkrogen has similar need, uses data lineage from query history info and analyses that
+  * what tables and data where accessed by a specific query
+  * directly and in expressions
+* Query column limit when running MERGE over Iceberg table
+  * problem mentioned by dougb
+  * https://github.com/trinodb/trino/issues/15848
+  * mosabua to loop in electrum to help on merge statement (discussed with Dain in past)
+  * merge explodes and run into limits earlier
+  * separate problem - Bytecode generation limit - Dain is looking at potentially,
+    very complex, also solutions further up stack and some work is done in Project Hummingbird
+
+# Trino Contributor Call, 22 Aug 2024
+
+[📹 Video recording on YouTube with timestamps](https://youtu.be/0WTE0JQWk9U)
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua), [electrum](https://github.com/electrum), [colebow](https://github.com/colebow)
+[xkrogen](https://github.com/xkrogen), [dain](https://github.com/dain), [bitsondatadev](https://github.com/bitsondatadev), [lxynov](https://github.com/lxynov), [pettyjamesm](https://github.com/pettyjamesm), [koszti](https://github.com/koszti)
+
+**Topics, notes and action items**
+
+* Update on [trino-js-client](https://github.com/trinodb/trino-js-client) status
+* Work on Preview Web UI in Trino
+  * Shipping with 454
+  * https://trino.io/docs/current/admin/preview-web-interface.html
+  * mosabua showed live
+  * only scaffolding in place
+  * theme still needs to be adjusted more
+  * roadmap item for more info https://github.com/trinodb/trino/issues/22697
+* Trino Gateway 10 and related updates
+  * https://trinodb.github.io/trino-gateway/release-notes/#trino-gateway-10-24-july-2024
+  * Based on airlift now
+  * Lots of progress
+* Not discussed proposed topic: Discuss proposal to work on CBO improvements - see https://github.com/trinodb/trino/issues/21785, proposed by devozerov
+
+* Process and transparency improvements
+  * raised by xkrogen, his specific PRs are discussed
+  * mosabua and dain talk more about upcoming planned efforts along more meetings, more transparency, website updates
+  * Issue management needs to improve, more in https://github.com/trinodb/trino/issues/23121
+  * Reviews, contributor learning, path to maintainership, issue and PR backlog, and more 
+* Details for upcoming switch for file system support (disable legacy)
+* Slack, matrix, community chat and community knowledge
+  * Look at reducing slack channels since a bunch of them are very quiet, see https://github.com/trinodb/trino/issues/23122
+
+# Trino Contributor Call, 25 Jul 2024
+
+[📹 Video recording on YouTube with timestamps](https://youtu.be/G6H6A3PP_sc)
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua), [dprophet](https://github.com/dprophet), [kmurra](https://github.com/kmurra)
+[xkrogen](https://github.com/xkrogen), [dain](https://github.com/dain), [martint](https://github.com/martint),  [wendigo](https://github.com/wendigo), [bitsondatadev](https://github.com/bitsondatadev), [nineinchnick](https://github.com/nineinchnick)
+
+**Topics, notes and action items**
+
+* Trino Summit call for speakers, sponsors, and registration - https://trino.io/blog/2024/07/11/trino-summit-2024-call-for-speakers
+* Packaging roadmap item in progress - https://github.com/trinodb/trino/issues/22597
+* Contributor matrix coming to the website - https://github.com/trinodb/trino/issues/22625
+* Effort to refresh UI - https://github.com/trinodb/trino/issues/22697 
+* Upcoming switch to file system support from Trino and deactivating old Hive/Hadoop code 
+   * Will switch soon
+   * Breaking change
+   * Old setup will only be for HDFS
+   * Azure, S3, GCS, .. will be on new fs
+   * Different properties
+* Lateral column aliasing work
+  * initially requested by kmurra
+  * kmurra will not be able to dedicate too much resources
+  * Changes SQL scoping rules, difficult to implement
+  * Implementation varies between engines, not part of SQL standard
+  * No decision on path forward made
+  * kmurra will try to do some more research and write it up for martint
+  * kmurra will connect martint to SQL standard body stakeholders
+* New scheduling driver for workers
+  * Based on ideas from fair scheduling algorithm from Linux
+  * Seems to have problems with some edge conditions
+  * martint asking for issue reports and contact if anyone finds problems
+  * goal is to replace old scheduling algorithm
+  * Part of project hummingbird
+* Query rewriting and changes from dprophet and xkrogen
+* AI trained expert system for Trino - idea from bitsondatadev
+
+# Trino Contributor Call, 27 Jun 2024
+
+[📹 Video recording on YouTube](https://youtu.be/NX2GN3cfSqQ)
+
+[mosabua](https://github.com/mosabua), [jkylling](https://github.com/jkylling), [dprophet](https://github.com/dprophet)
+[xkrogen](https://github.com/xkrogen), [dain](https://github.com/dain), [martint](https://github.com/martint),  [wendigo](https://github.com/wendigo), [sajjoseph](https://github.com/sajjoseph), [bitsondatadev](https://github.com/bitsondatadev), [mattheusv](https://github.com/mattheusv)
+
+**Topics, notes and action items**
+
+* Recap of Trino Contributor Congregation
+* Project Swift - https://github.com/trinodb/trino/issues/22271 and HTTP/2 support
+* bitsondatadev - wants to help out more again, specifically around Iceberg and Trino
+* Discussed easier install of local Trino for learning - bitsondatadev will create issue with more info
+* Discussed packaging - mosabua will create issue as follow up from congregation 
+* mattheusv asked about help with https://github.com/trinodb/trino/pull/22099 - bitsondatadev will help
+* Trino connector
+   * sajjoseph talked about usage and incoming PR
+   * https://github.com/trinodb/trino/issues/21791
+   * Related issue https://github.com/trinodb/trino/issues/19598 - dain will to look at, erik to send PR, pablo to explain more
+   * sajjoseph also mentioned usage of https://github.com/OpenHFT/Chronicle-Queue in his fork
+
+# Trino Contributor Congregation, 14 June 2024
+
+In person only event in Boston following Trino Fest. Contact Manfred Moser for invite and registration info.
+9:00 - 14:00 EST
+
+* Slide deck for agenda available at https://trino.io/assets/blog/trino-fest-2024/trino-contributor-congregation-202406.pdf
+* Trino Gateway slide deck available at https://trinodb.github.io/trino-gateway/assets/misc/trino-gateway-status-at-tcc-202406.pdf
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua), [dain](https://github.com/dain), [colebow](https://github.com/colebow), [jkylling](https://github.com/jkylling), [dprophet](https://github.com/dprophet), [findinpath](https://github.com/findinpath), [xkrogen](https://github.com/xkrogen), [alprusty](https://github.com/alprusty), [marton-bod](https://github.com/marton-bod), [osscm](https://github.com/osscm), [wendigo](https://github.com/wendigo), [andythsu](https://github.com/andythsu), [vishalya](https://github.com/vishalya), [mattstep](https://github.com/mattstep), [georgewfisher](https://github.com/georgewfisher), [Ishan](https://github.com/Riddle4045), [Oleg Savin](https://github.com/olegsavin), [James Petty](https://github.com/pettyjamesm), 
+Chenren	Shao, Dai Osaki, Ruhollah Farchtchi, Xuanyu Zhan, [Y Ethan Guo](https://github.com/yihua), Lei Xu, Vijaj Chakilam and others.
+
+**Topics, notes and action items**
+
+Planning was to talk about the following items: 
+
+* Trino project status and future, looking for contributors and maintainers, [martint](https://github.com/martint) 
+* Trino Helm chart status, [mosabua](https://github.com/mosabua)
+* Trino K8s operator project, [osscm](https://github.com/osscm)/Manish and [mosabua](https://github.com/mosabua)
+* Trino Gateway update with roadmap and planning discussion, [mosabua](https://github.com/mosabua)
+* Desire in Trino Gateway to have unauthenticated REST endpoint on Trino with info about worker count and number of running queries [mosabua](https://github.com/mosabua) and TGW team
+* Iceberg aggregation pushdown presented and discussed by [osscm](https://github.com/osscm)/Manish
+* Incremental refresh on materialized views in Iceberg and beyond [osscm](https://github.com/osscm)/Manish/Marton
+* Open Policy Agent standard policies for relational data domain, related tooling and more [vagaerg](https://github.com/vagaerg), [dprophet](https://github.com/dprophet)
+* [HTTP/2 support](https://github.com/trinodb/trino/issues/21793) development, testing, and collaboration [dain](https://github.com/dain)
+* [Trino connector](https://github.com/trinodb/trino/issues/21791) progress update and discussion ideally [mosabua](https://github.com/mosabua)
+
+Recap notes by mosabua, who will also follow up with lots of action items in the form of github issues and follow up meetings and conversations
+
+* Reassurance of Trino as a project of individuals, the strong commitment to the Apache license and the clarification around the CLA was well received. Manfred will work on updates to the website to make this clear for a larger audience.
+* Forks of Trino
+  * Everyone admitted to maintaining a fork
+   * The call to get more changes upstream was well received. 
+   * There was a longer discussion around PR review, expectations of quality and more. 
+   * Work on rebasing is considerable for everyone and we offered to help with management justification around reducing the delta in the fork by contributing more and faster to Trino itself.
+* Contributor, reviewer, subproject maintainer, and maintainer
+   * The call out to get more people to help by reviewing was received and we should follow up.
+   * We agreed to try and establish a maintained list of experts for specific parts of the system to allow easier determination who to pull in for reviews.
+* Discussed subproject maintainer setup - well received
+   * Explained the need to earn trust and build relationships as contributor and importantly also reviewer. The list of experts can help people participate and Dain suggested we create another slack channel for core dev work rather than random dev as found in the current #dev channel. 
+* Releases and breaking changes
+   * Correctness fixes also seen as breaking changes 
+   * Rebasing to newer releases is typically done one release at a time and when issues are found the next newer release is tried. This can result in chains of rebases until a good release is found.
+   * We agreed to try and figure out how we can receive that information from other forks 
+   * We need to discuss how to then use that information and potentially update release notes or some other documentation so that users can determine the quality of a specific release. Of course this is problematic since what constitutes a breaking issue varies widely. 
+* Native file system support is slowly being adopted. So far no issues but we called out to report issues and send fixes.
+* Java 22 adoption was questioned quite a bit. Some claim that they will have to hold back until the next Java LTS is used. The fact that this is transparent in the container and pointing that out seemed to help. We explain all the benefits and people reluctantly agreed that the fast pace of release and innovation is better than any alternative, so we just need to fine tune and adjust to feedback and issues.
+* Iceberg - There is clear interest in ensuring Apache Iceberg keeps innovating. More details to follow
+* Kubernetes - Numerous K8s operators exist, there is clear desire to have one operator in the Trino project, choice of implementation language is not so clear, Go is better since it is the native K8s language and has more support for operators, Java might fit better into the Trino community, Apple is interested in contributing their Go-based operator and also able to provide a subproject maintainer looking after the project Manfred should organize a follow up meeting with Apple, Stackable, Ubuntu, Starburst and others to sort out next steps
+* Packaging
+   * Only one company seems to be using the RPM, and they use the RPM in a docker container. Removing RPM could motivate them to refactor to the actual docker container and add their customisations 
+   * Reproducible builds for Trino also allows anyone to build the exact RPM our build would produce
+   * We might be fine with just removing the publishing and update docs initially 
+   * A second phase could be to move the RPM out into a separate repo (like the trino-packages repo approach from Manfred)
+   * We discussed multiple packages with less plugins and documenting how to add more for tarball and container, at this stage this looks like unavoidable work since we are adding more connectors and some are large due to FFI usage and native libraries (Lancedb), core will also get bigger for the same reason and usage in aircompressor
+* Trino connector -  Bloomberg and Comcast are collaborating already and will send PR soon, Saj was not in attendance so not much more discussion happened
+*  HTTP/2 -  wendigo provided update that we are close for internal communication, positive feedback from all, potentially need to consider opt in configuration at first to allow wide testing
+* Client protocol
+   * Dain and Mateusz talked about thought on performance improvements, 
+   * Everything was well received as overdue ;-)
+   * V2 protocol is also requested but no reason is really given, v1 improvements and other tooling might be sufficient
+* OPA
+   * Bloomberg talked about their efforts and work with Dain and others. 
+   * They have dedicated engineers on it
+   * Location of the code on trinodb would still help them progress faster so we should consider setting these repos up and making the subproject maintainers for the work around OPA standard format, rego scripts and tips to start the whole thing with Trino and OPA 
+* Trino Gateway
+   * Update of the progress was appreciated
+   * Numerous attendants already use it or are planning to use it soon
+   * Vision for the project overall is rather large and things are to be determined
+   * Team got info from Dain on how to proceed around cluster status and authentication 
+   * Functionality and library sharing with Trino will have to be looked at closer and it potentially tricky and a lot of work, airlift adoption helps
+
+# Trino Contributor Call, 23 May 2024
+
+[📹 Video recording with time stamps on YouTube](https://www.youtube.com/watch?v=0sWe5utSIqA)
+
+**Attendees**
+
+[mosabua](https://github.com/mosabua), [electrum](https://github.com/electrum), [dain](https://github.com/dain), [nineinchnick](https://github.com/nineinchnick), [brianwmunz](https://github.com/brianwmunz), [dprophet](https://github.com/dprophet), [findinpath](https://github.com/findinpath), [xkrogen](https://github.com/xkrogen), [jkylling](https://github.com/jkylling), [alprusty](https://github.com/alprusty), [marton-bod](https://github.com/marton-bod), [vgankidi](https://github.com/vgankidi), [osscm](https://github.com/osscm), [vagaerg](https://github.com/vagaerg), [walterddr](https://github.com/walterddr), [lxynov](https://github.com/lxynov), [mgorsk1](https://github.com/mgorsk1) Praveen Sadhu, Josh Yeh
+
+**Topics, notes and action items**
+
+
+* Jan Was ([nineinchnick](https://github.com/nineinchnick)) as new subproject maintainer for go client, grafana plugin, and helm chart
+* Trino Fest and Trino Contributor Congregation in June - next Trino Contributor Call in July
+* OpenLineage event listener plugin - PR finalization discussion - https://github.com/trinodb/trino/pull/21265, [mgorsk1](https://github.com/mgorsk1), [alprusty](https://github.com/alprusty), 
+* Trino to Trino connector update 
+   * Incoming PR soon from https://github.com/sajjoseph/trino/tree/add-trino-to-trino-connector
+   * Further features to come from others as well
+* LDAP group provider plugin
+   * https://github.com/trinodb/trino/pull/20157
+   * Author will pull out overloaded feature of mapping groups and roles, dain will then review towards merge
+* Discussion around realtime dashboards
+* Memory and Arrow connector discussion
+* Discussion around embedding query engine (LocalQueryRunner test class)
+* Pushdown and query passthrough
+   * https://github.com/trinodb/trino/blob/master/core/trino-spi/src/main/java/io/trino/spi/connector/ConnectorMetadata.java#L1064
+   * Varies across connectors, see for example https://trino.io/docs/current/connector/postgresql.html#pushdown
+   * https://trino.io/docs/current/connector/postgresql.html#query-varchar-table
+* Iceberg split rate limiting
+   * https://github.com/trinodb/trino/pull/18214 dain or findepi to look 
+* Client option for redirect
+   * https://github.com/trinodb/trino/pull/21027 electrum to follow up
+* Agg pushdown for Iceberg
+   * https://github.com/trinodb/trino/pull/15832, electrum or findepi to look
+* Add retry and jmx metrics while generating Thrift's delegation token [osscm]
+   * https://github.com/trinodb/trino/pull/21000 electrum to look/merge
+* Support for storage table management of materialized views
+   * https://github.com/trinodb/trino/issues/21797
+   * agreed to proceed with series of PRs, starting with language, then SPI, then connector
+   * osscm to figure out next steps on their team, martint to help with initial PR
+* Vectorized instruction usage and Java 22-related update (virtual threads)
+   * https://github.com/trinodb/trino/pull/21465
+
+# Trino Contributor Call, 24 Apr 2024
+
+**Attendees**
+
+[martint](https://github.com/martint), [mosabua](https://github.com/mosabua), [sajjoseph](https://github.com/sajjoseph),  [wendigo](https://github.com/wendigo), [nineinchnick](https://github.com/nineinchnick), [brianwmunz](https://github.com/brianwmunz), [bitsondatadev](https://github.com/bitsondatadev), [xkrogen](https://github.com/xkrogen), [virajjasani](https://github.com/virajjasani), [stoty](https://github.com/stoty), [kmurra](https://github.com/kmurra)
+
+**Topics, notes and action items**
+
+[📹 Video recording with time stamps on YouTube](https://youtu.be/k_6A0eOUv10)
+
+* Status of upgrade to required Java 22
+   * Trino works with Java 22
+   * Trino 444 uses Java 22 in docker container
+   * Requirement for Java 22 in general to follow in 446, 447, or 448
+   * Java 23 also used in testing
+   * No issues reports so far
+* Discuss Phoenix connector usage
+   * Security issue cause Trino project to contemplate removal
+   * martint, mosabua and bitsondatadev discuss options about deprecating, reducing impact or removing connector
+   * wendigo explain current and past approaches and issues, looking for help
+   * stoty and virajjasani explain options and offer to help
+   * see https://github.com/trinodb/trino/pull/20739 and others
+   * mosabua to follow up on how to proceed with wendigo and martint
+   * we are looking for people to help and people who use the connector
+   * reasonable for connector to require phoenix 5.2.0 and explicitly declare and manage dependencies for newer hadoop, phoenix and hbase
+* Incremental refresh materialized views ([#18673](https://github.com/trinodb/trino/issues/18673), [#20959](https://github.com/trinodb/trino/pull/20959))
+  * mosabua explains that work is ongoing but nothing is there to report
+* Lateral column alias support
+   * kmurra explains proposal and discusses with martint
+   * various complications such as shadowing aliases, usage in aggregation and window functions, and more
+   * kmurra will file issue with research on how it works on other engines and more
+   * kmurra to reach out to SQL spec workgroup
+   * martint will help with input and eventually review of PR for planner and parser
+* Trino REST API improvement
+  * sajjoseph explains nextURI data in HTTP header values for usage with blue/green deployment and more behind load balancer or Trino Gateway
+  * he will file issue to discuss more and probably send a PR 
+  * same for some performance improvements
+
+# Trino Contributor Call, 21 Mar 2024
+
+9am PST
+
+**Attendees**
+
+[martint](https://github.com/martint), [electrum](https://github.com/electrum), [dain](https://github.com/dain), [mosabua](https://github.com/mosabua), [sajjoseph](https://github.com/sajjoseph), [jkylling](https://github.com/jkylling), [amoghmargoor](https://github.com/amoghmargoor), [marton-bod](https://github.com/marton-bod), [vgankidi](https://github.com/vgankidi), [osscm](https://github.com/osscm), [wendigo](https://github.com/wendigo), [monimiller](https://github.com/monimiller), [oneonestar](https://github.com/oneonestar), [alprusty](https://github.com/alprusty), [nineinchnick](https://github.com/nineinchnick), [Praveen2112](https://github.com/Praveen2112), [brianwmunz](https://github.com/brianwmunz), xingyuanlin, yathi, manoj narayanan, kasun indrasiri and others
+
+**Topics, notes and action items**
+
+* Request for speaker submissions for Trino Fest - call out by mosabua
+* Trino Contributor Congregation after Trino Fest in person in Boston - call out to contact mosabua about attedance
+* Discuss plans to move to Java 22, explained by mosabua, wendigo, martint, dain:
+  * https://trino.io/blog/2024/03/13/java-22
+  * https://github.com/trinodb/trino/issues/20980
+  * Build and runtime already work with Java 22
+  * One of next release will ship docker container with Java 22
+  * A few releases later we will switch to Java 22 as requirement, looking for feedback and testers
+  * going to include native code via aircompressor using foreign function support
+  * Java 22 should reduce locking problems from gzip
+  * JDBC driver and CLI will continue to stay with Java 8
+  * various other code base segments will see new language and library feature adoption
+  * V2 protocol might see adoption of new language and library features
+  * preview features will only be adopted if we see significant benefits
+  * we will also adopt Java 23, 24, 25 and so on soon after they are released
+* Update on file system lead and related work - update from electrum
+  * removal of Hadoop/Hive library usage completed in new native file system support, massive project and refactor
+  * new FileSystemAPI is well designed, simple, clean, tested, no unneeded complexity
+  * electrum acts as lead 
+  * not all legacy features moved
+  * looking for feedback from testing
+  * docs will be updated more by mosabua
+  * see https://trino.io/docs/current/object-storage.html
+  * old hdfs code will only be for HDFS, other object storage usage will use new
+  * currently planning to have all system disabled by default and require manual activation, looking for feedback on that behavior
+  * s3 security mapping and other improvements in progress or based on input
+* OpenTelemetry
+  * proven to be VERY useful
+  * great TCB episode, https://trino.io/episodes/57
+  * looking for practical experience and PRs to add in other important places
+* Merged separation of IR and AST - discussed by martint
+  * separation of IR (internal representation) and AST (abstract syntax tree)
+  * massive internal refactor
+  * fixed many latent, dormant bugs
+  * brings numerous performance improvements
+  * great code simplification and improvement
+  * separated as of 442 release, after series of very large PR, 
+  * more cleanup work still ongoing, opportunity for future changes on IR, brings performance improvement, 
+  * avoids lots of duplicate transforms, 
+  * also removes internal caching needs, 
+  * still a month or two of work ongoing, looking for feedback after that in terms of people working on separate forks and so on
+* Discuss OkHTTP related regression around redirect - mosabua, electrum and wendigo
+  * https://github.com/trinodb/trino/issues/21026 
+  * Brought issue in Trino Gateway sync
+  * Two separate fixes now available
+  * electrum and mosabua to follow up and sync and help with review and decision making, 
+  * redirect with auth can be considered a security risk, might want to restore old behavior, 
+  * might also have to go through clients and update them if possible, needs to potentially be made explicit, 
+  * also chat about http client in jdbc driver and other clients,
+  * jetty client is too heavy, jdbc driver should probably use jvm http client
+* Iceberg Aggregate Pushdown - mosabua and osscm will lead discussion to establish approach and then drive into more features and other connectors
+* Call for reviewers, contributors, and maintainers - from mosabua, contact for guidance
+* mosabua to plan next call in a few weeks
+* Next call will be recorded and available on youtube channel
+
+# Trino Contributor Call, 1 Feb 2024
+
+9am PST
+
+**Topics**
+
+* Upgrade to Java 21 with Trino 436
+* Test improvements initiative and [developer guide for testing](https://github.com/trinodb/trino/pull/19854)
+* Trino Gateway progress update
+* Trino Kubernetes Operator
+* Default time precision switch to 6 https://github.com/trinodb/trino/pull/20290
+* Parallel data transfer (aka V2 protocol) between clients and coordinator (+workers) in JDBC/CLI/other client interfaces.
+* Parquet column encryption support
+* [#18384 Rewrite partial top-n node to LimitNode or LastNNode](https://github.com/trinodb/trino/pull/18384)
+
+**Attendees**
+
+[martint](https://github.com/martint), [electrum](https://github.com/electrum), [dain](https://github.com/dain), [mosabua](https://github.com/mosabua), [sajjoseph](https://github.com/sajjoseph), [rice668](https://github.com/rice668), alok, [i-93](https://github.com/i-93), [colebow](https://github.com/colebow), [jkylling](https://github.com/jkylling), [amoghmargoor](https://github.com/amoghmargoor), [marton-bod](https://github.com/marton-bod), [vgankidi](https://github.com/vgankidi), [osscm](https://github.com/osscm)
+
+**Notes and action items**
+
+* Update on Java 21 provided, all done, no negative feedback from community
+* Test improvements initiative and [developer guide for testing](https://github.com/trinodb/trino/pull/19854) is in progress and living document for further improvements
+* Trino Gateway completed release 5, lots more improvements and progress ongoing, dev sync every second Wednesday, release 6 coming soon
+* Trino Kubernetes operator - mosabua to start conversation to move forward similar to Trino Gateway subproject, looking for initial code contributions and then ongoing support and maintenance
+* Default time precision change to 6
+  * PR https://github.com/trinodb/trino/pull/20290
+  * amoghmargoor will link to github issue
+  * mosabua to update to roadmap issue and add tasks with martint and others
+  * feature will need a switch since this will be NOT be backwards compatible
+  * lots of impact on connectors, functions, and so on
+  * testing need will be significant
+* Client protocol
+  * no active work going on according to dain
+  * parallel transfer to clients probably best to use object storage filesystem as proxy, parallel write by trino, parallel read by client
+  * mostly aimed at python and related workloads
+  * streaming in parallel from memory is not restartable
+  * lots of discussion about Arrow/ADBC, not suitable as protocol for Trino since has limited scope below what Trino offers in terms of data types and such, also tightly tied to Spark only, very limited interoperability, security issues
+  * in the long run Trino might end up with arrow support for import/export or so, only for interoperability due to problems of Arrow, 
+  * Arrow not suitable for native use in Trino
+* Separate aspect is trino to trino cluster communication
+  * jdbc just a current approach
+  * potential to create separate protocol for trino to trino
+  * communication in cluster is implementation details, arrow not suitable at all, no benefits
+* Parquet column encryption
+  * in progress with amoghmargoor, 
+  * blocked by hadoop dependency, 
+  * trino filesystem no longer uses hadoop deps
+  * amoghmargoor will reimplement in collab with electrum
+  * mosabua followed up - details at https://github.com/trinodb/trino/pull/20069
+* Alluxio caching
+  * PR for Delta Lake from jkylling is ready for merge
+  * PR for docs in progress with mosabua
+  * Iceberg and Hive support coming in quick follow up PRs
+  * Rubix removal PR is ready as well
+  * Potential for everything to land together in 439
+  * mosabua to follow up on coordination 
+* Iceberg agg pushdown
+  * osscm working with findepi on multiple PRs
+  * including work in Iceberg project, and ideas for future PRs
+  * electrum to help
+* Secondary index and aggregate index, Iceberg
+  * osscm working with Iceberg and Trino community
+  * rice668 working on another(?) implementation
+  * mosabua to connect and start thread with electrum and findepi
+* Rewrite partial top-n node to LimitNode or LastNNode
+  * PR from rice668
+  * Assumption of all files being sorted and having correct ordering might be problematic
+  * martint to chime in with input and potential ideas, https://github.com/trinodb/trino/pull/18384 
+  * mosabua to help coordinate meeting / sync
+
+# Prior events
+
+Prior events include various calls and the first Trino Contributor Congregation at Trino Summit 2022.
