@@ -53,9 +53,8 @@ the enterprise account. See [PR
 legacy framework, [PR #30846](https://github.com/trinodb/trino/pull/30846)
 reducing the product test bundle from 5 GB to 250 MB, and [PR
 #30863](https://github.com/trinodb/trino/pull/30863) running the suites in
-parallel. Both Trino and Trino Gateway now also use a merge queue for
-maintainers, which everyone on the call agrees is hard to give up once you have
-it.
+parallel. Trino now also uses a merge queue for maintainers, which everyone on
+the call agrees is hard to give up once you have it.
 
 [02:38](https://youtu.be/p6h-Ievj3C0?t=158) **Engine performance work in Trino**
 
@@ -332,7 +331,6 @@ A question about updating the Hadoop dependency to 3.3.6 is directed to the
 only remaining real Hadoop dependency is HDFS, since everything else has been
 replaced with Trino's own code. Hadoop is still used in tests, where being fully
 up to date matters less.
-
 
 # Trino contributor call 2026-07-22
 
