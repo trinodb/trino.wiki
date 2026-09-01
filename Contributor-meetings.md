@@ -13,6 +13,325 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Meeting notes and other details are captured on this page. 
 * Support mosabua for hosting, video recording and editing, and notes at https://github.com/sponsors/mosabua
 
+# Trino contributor call 2026-08-26
+
+[📹 Video recording on YouTube with timestamps](https://youtu.be/p6h-Ievj3C0)
+
+**Attendees**
+
+* Manfred Moser ([mosabua](https://github.com/mosabua), host and organizer)
+* Erik Anderson ([dprophet](https://github.com/dprophet))
+* Dain Sundstrom ([dain](https://github.com/dain))
+* Kent Murra ([kmurra](https://github.com/kmurra))
+* Raunaq Morarka ([raunaqmorarka](https://github.com/raunaqmorarka))
+* Omer Raifler ([OmerRaifler](https://github.com/OmerRaifler))
+* Nitesh Yadav ([niteshy](https://github.com/niteshy))
+* Oussama Ben Nasr ([oucemabennasr](https://github.com/oucemabennasr))
+
+**Topics**
+
+[00:00](https://youtu.be/p6h-Ievj3C0?t=0) **Trino release status after 483**
+
+No new Trino release since
+[483](https://trino.io/docs/current/release/release-483.html), which shipped
+just before the previous contributor call and added a large batch of new SQL
+statements. The call therefore focuses on the wider Trino ecosystem rather than
+the engine release itself.
+
+[00:52](https://youtu.be/p6h-Ievj3C0?t=52) **Product test framework on JUnit,
+faster CI, and the merge queue**
+
+Dain and David replaced the TestNG-based product test framework with a new one
+based on JUnit, and updated essentially every Docker image used by it. Follow-up
+work reorganized the GitHub Actions jobs, cutting a full CI run from about an
+hour to roughly 35 minutes by using more of the 500 concurrent jobs available on
+the enterprise account. See [PR
+#30096](https://github.com/trinodb/trino/pull/30096) for the initial migration,
+[PR #30557](https://github.com/trinodb/trino/pull/30557) for the removal of the
+legacy framework, [PR #30846](https://github.com/trinodb/trino/pull/30846)
+reducing the product test bundle from 5 GB to 250 MB, and [PR
+#30863](https://github.com/trinodb/trino/pull/30863) running the suites in
+parallel. Both Trino and Trino Gateway now also use a merge queue for
+maintainers, which everyone on the call agrees is hard to give up once you have
+it.
+
+[02:38](https://youtu.be/p6h-Ievj3C0?t=158) **Engine performance work in Trino**
+
+Raunaq reports that most of the interesting recent engine work comes from Dain,
+in particular storing boolean arrays in blocks as packed bit maps for a
+significant efficiency gain. See [PR
+#30299](https://github.com/trinodb/trino/pull/30299) and [PR
+#30185](https://github.com/trinodb/trino/pull/30185). Further related pull
+requests with good expected gains are still under review.
+
+[03:32](https://youtu.be/p6h-Ievj3C0?t=212) **Iceberg branch management**
+
+Kent describes branching support as the feature his team at Remitly is most
+interested in. He plans to pick up the stalled [PR
+#28464](https://github.com/trinodb/trino/pull/28464) from SebastienN15, redo it,
+and credit the original author. The SQL syntax for creating and managing
+branches already exists in Trino and only needs to be plumbed through to the
+Iceberg connector. For review support on branching,
+[ebyhr](https://github.com/ebyhr) is the maintainer most familiar with the area.
+
+[05:12](https://youtu.be/p6h-Ievj3C0?t=312) **Trino Grafana data source plugin
+1.1.1**
+
+The [Grafana data source plugin](https://github.com/trinodb/grafana-trino) is
+unblocked again. Jan Waś, with help from an external contributor, got the test
+suite and the compatibility tests for older and newer Grafana versions working
+again. [v1.1.0](https://github.com/trinodb/grafana-trino/releases/tag/v1.1.0)
+adds row support and client tags, revamps the SDK, and fixes the OAuth handling;
+[v1.1.1](https://github.com/trinodb/grafana-trino/releases/tag/v1.1.1) follows
+up with further changes. More features and improvements are in progress. Note
+that this plugin lets you visualize Trino data in Grafana, not the other way
+around.
+
+[06:22](https://youtu.be/p6h-Ievj3C0?t=382) **Native OpenTelemetry metrics from
+Airlift**
+
+Dain extended Airlift and jmxutils so that Trino natively exports OpenTelemetry
+metrics, including exponential histograms, in addition to the OpenTelemetry
+spans it already emitted. This is considerably better than having an
+OpenTelemetry collector scrape JMX and convert the result. A further pull
+request that exports logs over OpenTelemetry is still stalled.
+
+[08:38](https://youtu.be/p6h-Ievj3C0?t=518) **trino-js-client 0.3.1 and restored
+npm publishing**
+
+Publishing of [trino-js-client](https://github.com/trinodb/trino-js-client) to
+the npm registry works again after close to a year of being blocked. The current
+release is
+[v0.3.1](https://github.com/trinodb/trino-js-client/releases/tag/v0.3.1),
+published under the new `@trinodb` scope as `@trinodb/trino-js-client`. A batch
+of dependencies was updated, more updates are queued, and removing the Axios
+dependency entirely is under consideration.
+
+[09:38](https://youtu.be/p6h-Ievj3C0?t=578) **trino-query-ui 0.1.5 and a query
+editor for the web UI**
+
+The same publishing fix landed for
+[trino-query-ui](https://github.com/trinodb/trino-query-ui), now released as
+[0.1.5](https://github.com/trinodb/trino-query-ui/releases/tag/0.1.5). Manfred
+and Peter Kosztolanyi are aligning its dependencies with the Trino web UI, after
+which the query editor component gets added to the new default Trino web UI. The
+component is standalone, so it can be started locally and pointed at a Trino
+cluster without waiting for the integration. Thanks go to George Fisher for the
+original contribution. Help from anyone comfortable with JavaScript is very
+welcome. One quirk to sort out is that trino-query-ui currently bundles its own
+JS client instead of using trino-js-client; the two will likely be merged.
+
+[11:05](https://youtu.be/p6h-Ievj3C0?t=665) **Query UI in Trino Gateway and
+standardizing on MUI**
+
+Adding the query UI to Trino Gateway came up in discussion and is planned. The
+Trino ecosystem is standardizing on Material UI, and the Trino Gateway UI does
+not use MUI yet, so it needs to be reworked first.
+
+[12:12](https://youtu.be/p6h-Ievj3C0?t=732) **Versioning for the JavaScript
+components**
+
+Both JavaScript components currently carry 0.x versions despite being usable.
+Manfred asks whether moving to the Trino model of a single incrementing number
+makes sense instead of following the semantic versioning tradition of the
+JavaScript ecosystem. The consensus is that semantic versioning matters for
+components other things build on, and these are leaves that only sit on the
+client protocol and do not advertise Trino compatibility through their version
+anyway. A switch is likely with one of the next releases.
+
+[14:32](https://youtu.be/p6h-Ievj3C0?t=872) **Trino Gateway 21 release**
+
+[Trino Gateway 21](https://github.com/trinodb/trino-gateway/releases/tag/21) was
+released the night before the call. It adds LDAP bind without user search ([PR
+#1205](https://github.com/trinodb/trino-gateway/pull/1205)), working JWT support
+with client certificate authentication ([PR
+#1022](https://github.com/trinodb/trino-gateway/pull/1022)), and SQL request
+body fixes. The spooling protocol now works cleanly for most configurations,
+including deletion of the spooled files on object storage, which previously went
+stale because some forwarding rules did not pass the requests through. Following
+Trino, PowerPC container images are no longer built. Changes for Gateway 22 are
+already lined up, with a release expected end of September or in October.
+
+[16:15](https://youtu.be/p6h-Ievj3C0?t=975) **Airlift configuration validation
+and HTTPS-only defaults**
+
+Manfred asks about an Airlift update that now fails startup when a configuration
+property is unknown or unused, which held up the Trino Gateway 21 Helm chart.
+Dain explains this was a deliberate design change: when HTTP is disabled, the
+related HTTP options are no longer available, so setting an HTTP port alongside
+HTTPS breaks startup. The intent is that everyone should use HTTPS everywhere
+and not see HTTP options printed when they are unused. Manfred takes an action
+to clean up the affected test case and to check whether the change is called out
+in the Trino release notes.
+
+[18:45](https://youtu.be/p6h-Ievj3C0?t=1125) **Nested LDAP group resolution in
+Trino Gateway**
+
+Omer Raifler is working on nested LDAP group resolution for Trino Gateway, see
+[PR #1197](https://github.com/trinodb/trino-gateway/pull/1197). It is in code
+review with Pravin and expected to merge soon.
+
+[19:08](https://youtu.be/p6h-Ievj3C0?t=1148) **How to propose a feature before
+building it**
+
+Omer asks where to socialize a design document before opening a pull request.
+The advice is to raise it in the `#core-dev` channel on [Trino
+Slack](https://trino.io/slack) first, and to file an issue when more discussion
+is needed so the plan is findable later. Getting agreement on direction before
+investing serious time avoids wasted work when an approach turns out not to fit,
+and it also gauges whether anyone is willing to review it. Very esoteric
+features can end up with no reviewer available at all. Examples discussed
+include a query result cache for Trino Gateway, which has a backlog issue but no
+implementation, and driver support for AWS load balancer OAuth, where the token
+arrives in an Amazon-specific header without the `Bearer` prefix. A small
+configurable option for which header the JWT bearer token is read from is
+floated as a possible fix.
+
+[25:08](https://youtu.be/p6h-Ievj3C0?t=1508) **Trino Gateway high availability
+and split brain**
+
+Erik describes wiping out a single-instance Trino Gateway through VM sizing and
+losing availability for around 90 seconds while a JVM memory dump was written.
+Running multiple Gateway instances in Kubernetes for resiliency currently causes
+a split brain. The known problems are keeping the database and the per-instance
+caches from going stale, and the UI. A related failure mode is losing the
+backing database, after which the Gateway fails without telemetry that would
+show what went wrong.
+
+[26:38](https://youtu.be/p6h-Ievj3C0?t=1598) **Constant specialized and columnar
+scalar functions**
+
+Dain walks through two pull requests that make functions faster. [PR
+#30300](https://github.com/trinodb/trino/pull/30300) adds constant specialized
+functions, where a constant argument is bound into the function instance so
+things like regular expressions can be precompiled without engine-specific
+types, with care taken not to blow up the caches by specializing on every
+possible constant value. [PR
+#30301](https://github.com/trinodb/trino/pull/30301) adds columnar scalar
+functions that operate on whole blocks. Naming is still open, since "scalar"
+only means not aggregate, window, or table function; "batch", "factorized", or
+"vector scalar" were suggested. The speedups are substantial for functions that
+just manipulate blocks, such as unnesting deeply nested fields or array
+manipulation, in some benchmarks by orders of magnitude. Applying it everywhere
+is not automatic, because the existing code generation already auto-vectorizes
+well, so it needs significant benchmarking.
+
+[31:35](https://youtu.be/p6h-Ievj3C0?t=1895) **Benchmarking with AI and a new
+regular expression engine**
+
+Benchmarking is far easier than it used to be, since an AI agent can drive cloud
+instances and produce results across platforms instead of hand-configuring
+remote JMH runs. Dain has been building a new regular expression engine since
+January, benchmarked across two ARM generations and Intel against a large
+corpus. Trino already uses a fork of Joni with Trino-specific extensions, so it
+has its own regular expression engine and language; the new one is based on RE2
+plus additional algorithms from other engines and is significantly faster.
+
+[32:28](https://youtu.be/p6h-Ievj3C0?t=1948) **Parquet filter pushdown and
+virtual threads**
+
+Two more in-flight changes: [PR
+#30303](https://github.com/trinodb/trino/pull/30303) pushes filters down into
+Parquet, a significant win for needle-in-a-haystack queries and neutral
+otherwise, and [PR #30477](https://github.com/trinodb/trino/pull/30477) switches
+split execution to virtual threads. The virtual threads change is not a
+performance win by itself; it makes it possible to rewrite operators in a
+blocking style instead of the current yield-and-replay gymnastics.
+
+[33:40](https://youtu.be/p6h-Ievj3C0?t=2020) **Large pull requests, the Guice
+fork, and AI-assisted review**
+
+Several of these changes are very large, and landing them is a real problem. The
+regular expression engine alone is around 50,000 lines. Mateusz has been working
+on a fork of Guice in Airlift since Google abandoned it, modernizing it and
+removing ancient dependencies such as old ASM versions with known
+vulnerabilities, and the first pull request is around 100,000 lines, see
+[airlift PR #2114](https://github.com/airlift/airlift/pull/2114). Reviewing at
+this scale increasingly means using AI for the review alongside strong test
+coverage and benchmarks. Manfred cautions against rewriting too much in-house,
+with the counterpoint that in these cases the upstream projects are unmaintained
+and the APIs stay the same. Well-executed rewrites may also attract other users
+and contributors.
+
+[36:40](https://youtu.be/p6h-Ievj3C0?t=2200) **Java 28 and Project Valhalla**
+
+Trino sits on Java 25 and did not upgrade to 26. It will likely skip 27 as well
+and target Java 28 next year, which is expected to carry the Project Valhalla
+work and significant performance opportunities with it. Mateusz has already
+started work towards Java 28.
+
+[37:12](https://youtu.be/p6h-Ievj3C0?t=2232) **Identity propagation and
+credential exchange for connectors**
+
+Erik raises the long-standing need to push the identity Trino receives down into
+the storage layer, for Apache Polaris and Iceberg as well as for a
+Trino-to-Trino connector, so that quality of service levels on S3 and file
+transfers can be set per identity. Knowing a user's identity is not enough,
+because entitlements live in the underlying system and each system has its own
+token format, so a token exchange is required. The earlier attempt in [PR
+#29538](https://github.com/trinodb/trino/pull/29538) was abandoned. Separately,
+[PR #30125](https://github.com/trinodb/trino/pull/30125) from gertjanal
+implements OAuth2 token exchange to obtain per-user credentials for the AI
+functions. Dain's feedback there was that the AI-specific version is too narrow
+and the right shape is a generic plugin interface, a credential resolver that
+lets any connector exchange the user identity for a token, with a handful of
+built-in implementations and room to extend. That covers Polaris, Iceberg REST
+catalogs, PostgreSQL, Cassandra, and more. The known cost is that per-user
+credentials force per-user data, which effectively disables shared caches, as
+already seen in the Hive connector. The agreed next step is to coordinate on
+Slack and have the contributor build it with Dain reviewing. Since the call,
+gertjanal opened [PR #30944](https://github.com/trinodb/trino/pull/30944), which
+introduces a `CredentialProviders` SPI with OIDC token exchange and basic auth
+providers.
+
+[44:48](https://youtu.be/p6h-Ievj3C0?t=2688) **Trino-to-Trino connector**
+
+Manfred points out [PR #30290](https://github.com/trinodb/trino/pull/30290) from
+kkd927, a read-only Trino connector for remote clusters, which appears to be
+inspired by but separate from the work Erik and Saj have been doing. The
+umbrella [issue #21791](https://github.com/trinodb/trino/issues/21791) collects
+the characteristics, the known bottlenecks, and the planned improvements for a
+Trino-to-Trino connector, and exists to pull the various stakeholders together,
+so getting something into Trino itself avoids repeated reimplementation. Erik's
+blocker is the same token exchange discussed earlier, since the current approach
+needs a superuser role account that can impersonate any user. The other
+bottleneck is transport: row-by-row transfer is far too slow and something
+compressed and columnar is needed.
+
+[46:35](https://youtu.be/p6h-Ievj3C0?t=2795) **Apache Arrow for result
+transfer**
+
+Kent suggests Apache Arrow as a transport candidate, noting existing interest in
+Arrow support at the driver level, as Snowflake does for its JDBC driver, with
+Flight SQL as another option. AI workloads move large volumes of data, so
+compressing by column beats the row-level compressed JSON used today.
+
+[47:55](https://youtu.be/p6h-Ievj3C0?t=2875) **Keystore-based S3 credentials in
+Airlift**
+
+Nitesh Yadav asks for direction on [PR
+#30638](https://github.com/trinodb/trino/pull/30638) and [airlift PR
+#2100](https://github.com/airlift/airlift/pull/2100), which add keystore-based
+S3 credentials because the existing Airlift secret provider does not support the
+Hadoop key format. Mateusz responded on the Airlift pull request that this is a
+legacy format that should not be added upstream. The guidance on the call is
+that Airlift's secret provider mechanism is extensible, so this can be shipped
+as a plugin without rebuilding anything; it is straightforward to write one that
+resolves configuration secrets from AWS Secrets Manager or similar. This applies
+to static credentials bound into configuration at startup, not to live per-user
+credential exchange, which is the separate and harder problem discussed earlier.
+Nitesh will follow up in the `#core-dev` Slack channel with Dain, David, and
+Mateusz.
+
+[51:55](https://youtu.be/p6h-Ievj3C0?t=3115) **Updating the Hadoop dependency**
+
+A question about updating the Hadoop dependency to 3.3.6 is directed to the
+`#core-dev` Slack channel. Dependency updates are generally welcome, and the
+only remaining real Hadoop dependency is HDFS, since everything else has been
+replaced with Trino's own code. Hadoop is still used in tests, where being fully
+up to date matters less.
+
+
 # Trino contributor call 2026-07-22
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/igKlodQgTqY)
