@@ -23,7 +23,7 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics**
 
-* No Trino new Trino release
+* No Trino new Trino or Trino Gateway releases
 * [@trinodb/trino-js-client 1.0.0](https://github.com/trinodb/trino-js-client/releases/tag/v1.0.0)
 * [@trinodb/trino-query-ui 1.0.0](https://github.com/trinodb/trino-query-ui/releases/tag/1.0.0)
 * [@trinodb/trino-query-ui 2.0.0](https://github.com/trinodb/trino-query-ui/releases/tag/2.0.0)
