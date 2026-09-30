@@ -15,6 +15,23 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Minutes for 2026 call following
 * See also https://github.com/trinodb/trino/wiki/Contributor-meetings-2024 and https://github.com/trinodb/trino/wiki/Contributor-meetings-2025
 
+# Trino contributor call 2026-09-30
+
+**Attendees**
+
+* Manfred Moser ([mosabua](https://github.com/mosabua), host and organizer)
+
+**Topics**
+
+* No Trino new Trino release
+* [@trinodb/trino-js-client 1.0.0](https://github.com/trinodb/trino-js-client/releases/tag/v1.0.0)
+* [@trinodb/trino-query-ui 1.0.0](https://github.com/trinodb/trino-query-ui/releases/tag/1.0.0)
+* [@trinodb/trino-query-ui 2.0.0](https://github.com/trinodb/trino-query-ui/releases/tag/2.0.0)
+* [Trino Grafana Data Source Plugin 1.2.0](https://github.com/trinodb/grafana-trino/releases/tag/v1.2.0)
+* [Numerous trino-go-client releases](https://github.com/trinodb/trino-go-client/releases)
+* [trino-python-client 0.340.0]((https://github.com/trinodb/trino-python-client/releases/tag/0.340.0)
+* New [Trino user testimonials](https://trino.io/users) on website - Blinkit, Datadog, OpenAI, 
+
 # Trino contributor call 2026-08-26
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/p6h-Ievj3C0)
