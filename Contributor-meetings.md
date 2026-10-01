@@ -17,20 +17,237 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino contributor call 2026-09-30
 
+[📹 Video recording on YouTube with timestamps](https://youtu.be/-6HmZ6GFJmA)
+
 **Attendees**
 
 * Manfred Moser ([mosabua](https://github.com/mosabua), host and organizer)
+* Dain Sundstrom ([dain](https://github.com/dain))
+* Erik Anderson ([dprophet](https://github.com/dprophet))
+* Kent Murra ([kmurra](https://github.com/kmurra))
+* Peter Kosztolanyi ([koszti](https://github.com/koszti))
+* Jan Waś ([nineinchnick](https://github.com/nineinchnick))
+* Roey Ogen ([RoeyoOgen](https://github.com/RoeyoOgen))
+* Ben Breakstone ([bbreak](https://github.com/bbreak))
+* Tony Baeg ([tbaeg](https://github.com/tbaeg))
+* Darin Chandler
 
 **Topics**
 
-* No Trino new Trino or Trino Gateway releases
-* [@trinodb/trino-js-client 1.0.0](https://github.com/trinodb/trino-js-client/releases/tag/v1.0.0)
-* [@trinodb/trino-query-ui 1.0.0](https://github.com/trinodb/trino-query-ui/releases/tag/1.0.0)
-* [@trinodb/trino-query-ui 2.0.0](https://github.com/trinodb/trino-query-ui/releases/tag/2.0.0)
-* [Trino Grafana Data Source Plugin 1.2.0](https://github.com/trinodb/grafana-trino/releases/tag/v1.2.0)
-* [Numerous trino-go-client releases](https://github.com/trinodb/trino-go-client/releases)
-* [trino-python-client 0.340.0]((https://github.com/trinodb/trino-python-client/releases/tag/0.340.0)
-* New [Trino user testimonials](https://trino.io/users) on website - Blinkit, Datadog, OpenAI, 
+[00:00](https://youtu.be/-6HmZ6GFJmA?t=0) **Welcome and trino-js-client 1.0.0**
+
+The JavaScript client is now published in the `@trinodb` scope as
+[@trinodb/trino-js-client
+1.0.0](https://github.com/trinodb/trino-js-client/releases/tag/v1.0.0). The
+JavaScript components now use major versions only, just like Trino, and leave
+the decision about breaking changes to the consumer. The release documents which
+projects use the client, adds tests, and declares Node 24 as the tested version.
+It builds on the modernization in the 0.3.x releases from a month ago. Next
+steps include removing Axios, adding Trino data types, and exporting header
+names, in preparation for use in trino-query-ui.
+
+[02:32](https://youtu.be/-6HmZ6GFJmA?t=152) **trino-query-ui 1.0.0 and 2.0.0**
+
+[@trinodb/trino-query-ui
+1.0.0](https://github.com/trinodb/trino-query-ui/releases/tag/1.0.0) aligned
+the dependencies with Trino, fixed the Monaco worker, and got npm publishing
+working with the new registry and GitHub organization configuration.
+[2.0.0](https://github.com/trinodb/trino-query-ui/releases/tag/2.0.0) adds UI
+changes and cleanups, and ships the TypeScript declarations to simplify
+embedding the component in the Trino web UI and elsewhere. The query UI still
+embeds its own minimal client, and the plan is to replace it with
+trino-js-client.
+
+[04:10](https://youtu.be/-6HmZ6GFJmA?t=250) **Trino Grafana data source plugin
+1.2.0**
+
+[Trino Grafana data source plugin
+1.2.0](https://github.com/trinodb/grafana-trino/releases/tag/v1.2.0) adds
+support for private data source connect, which makes the plugin suitable for
+production use in Grafana Cloud. It follows the recent 1.1.0 and 1.1.1 releases.
+
+[04:59](https://youtu.be/-6HmZ6GFJmA?t=299) **trino-go-client releases**
+
+The Go client is currently the most active client project, with a series of
+releases up to
+[v0.337.0](https://github.com/trinodb/trino-go-client/releases/tag/v0.337.0).
+Much of the work comes from Sylwester Lachiewicz
+([slachiewicz](https://github.com/slachiewicz)), also known from the Maven
+community. The client is now close to the JDBC driver in features and quality
+and performs very well.
+
+[05:55](https://youtu.be/-6HmZ6GFJmA?t=355) **trino-python-client 0.340.0**
+
+[trino-python-client
+0.340.0](https://github.com/trinodb/trino-python-client/releases/tag/0.340.0)
+was cut by Mateusz Gajewski ([wendigo](https://github.com/wendigo)) and
+includes a number of fixes and improvements, and an option to opt out of
+insecure connections.
+
+[07:07](https://youtu.be/-6HmZ6GFJmA?t=427) **Authenticated statement endpoint
+for the web UI**
+
+Peter presented [PR #31023](https://github.com/trinodb/trino/pull/31023), which
+adds a web UI endpoint for running queries. The query UI cannot use the
+`/v1/statement` endpoint for good reasons around authentication. The PR exposes
+the needed parts of the statement protocol under the web UI path, where the UI
+is authenticated. It is a blocker for embedding the query UI in Trino, and the
+same approach helps when running the query UI in Trino Gateway. Dain noted that
+this is a useful first step, and that the endpoint can later evolve
+independently of the client protocol, since it only needs to match the web UI
+that ships with it. Reviews are welcome.
+
+[11:07](https://youtu.be/-6HmZ6GFJmA?t=667) **New Trino user testimonials**
+
+The [Trino users page](https://trino.io/users) now includes testimonials from
+Blinkit, a large e-commerce platform in India, Datadog, which uses Trino
+internally, offers a Trino integration, and contributes Iceberg improvements,
+and OpenAI, which runs a massive interactive data lake on Trino for agents and
+people. The OpenAI testimonial comes from Eric Hwang, one of the original
+creators of Presto at Facebook.
+
+[12:52](https://youtu.be/-6HmZ6GFJmA?t=772) **PostgreSQL support in the DB
+session property manager**
+
+Roey presented [PR #31015](https://github.com/trinodb/trino/pull/31015) for
+[issue #31013](https://github.com/trinodb/trino/issues/31013). The database
+backed session property manager exists but was undocumented and only supports
+MySQL. The PR adds the same factory approach used by the database resource group
+manager, so PostgreSQL and other databases work as well. Combined with resource
+group selectors, session properties can cap memory and CPU for queries at
+runtime, not just at admission. Erik's team built a similar PostgreSQL backed
+manager internally but never open sourced it, because users can override session
+properties in their queries. Options include setting properties in Trino Gateway
+with an external routing service, blocking changes with the system access
+control, or a future extension that enforces properties over user values. Erik
+noted that users can bypass Trino Gateway and connect to the coordinators
+directly, so enforcement belongs in Trino itself, while Roey noted that this
+depends on whether only the gateway endpoint is exposed. Roey is happy to extend
+the PR and is following up on the core-dev channel.
+
+[18:47](https://youtu.be/-6HmZ6GFJmA?t=1127) **Iceberg branch management pull
+requests**
+
+Kent is looking for guidance on getting Iceberg branching support merged, which
+is a high priority for his team. The current work from stefan-toubia consists of
+[PR #30977](https://github.com/trinodb/trino/pull/30977), which uses the table
+schema when reading branches as required by the Iceberg specification, and the
+stacked [PR #31135](https://github.com/trinodb/trino/pull/31135), which adds
+branch management. Both need conflicts resolved, fixup commits squashed, and
+commit messages fixed with a title of at most 50 characters and a body wrapped
+at 72 characters. The smaller PR #30977 should go in first. Yuya is the
+maintainer familiar with the area, so Kent pings him directly, and Manfred
+follows up on the maintainers channel. The consensus is to give the original
+author time to finish the work rather than re-implementing it.
+
+[26:00](https://youtu.be/-6HmZ6GFJmA?t=1560) **Next Trino release and a release
+notes skill**
+
+Trino 483 shipped two months ago and no release notes pull request for the next
+release exists yet. Erik is waiting on the new custom secrets provider
+interface, documented in [PR
+#30692](https://github.com/trinodb/trino/pull/30692) and not yet in a release.
+Manfred asks the maintainers about release plans. He uses an AI skill from his
+[getting-stuff-done
+repository](https://github.com/simpligility/getting-stuff-done) to create and
+update the Trino Gateway release notes pull request, and plans to try a version
+for Trino. Dain would like to see releases further automated, which is now
+achievable with enough attention.
+
+[29:22](https://youtu.be/-6HmZ6GFJmA?t=1762) **Test infrastructure and merge
+queue**
+
+The merge queue and the new product test infrastructure make CI much more
+reliable and faster. The remaining failures mostly come from overloaded external
+services such as Databricks and Snowflake.
+
+[30:13](https://youtu.be/-6HmZ6GFJmA?t=1813) **ODBC driver testing and AI for
+driver testing**
+
+Erik reports that merging the [Trino ODBC
+driver](https://github.com/trinodb/trino-odbc) is delayed by automated testing,
+with full test coverage and CI setup for OAuth 2.0 tokens still missing. Dain
+recommends letting AI build a test suite that compares results from several
+other drivers against the same queries and tables, since drivers with reference
+implementations are well suited for this approach.
+
+[33:07](https://youtu.be/-6HmZ6GFJmA?t=1987) **Go client feature parity and
+Grafana plugin releases**
+
+A detailed comparison of the Go client with the JDBC driver as reference
+implementation showed a bigger gap than expected, and work towards feature
+parity is ongoing. The refactored test suite is about ten times faster. The Go
+client includes a full spooling protocol implementation that can be used
+directly for high throughput reading, beyond what the JDBC driver offers. Jan
+plans to cut version 1 once parity is reached. For the Grafana plugin, the new
+end-to-end tests across Grafana versions enable regular releases. Each release
+goes through a manual review by Grafana with strict dependency and security
+checks, which takes from two days to two weeks.
+
+[37:29](https://youtu.be/-6HmZ6GFJmA?t=2249) **OpenTelemetry logging and real
+histograms in Airlift**
+
+Dain merged native OpenTelemetry log export into Airlift with [PR
+#2037](https://github.com/airlift/airlift/pull/2037), including capture of all
+startup messages. It is not yet tested in production. He also added OpenMetrics
+exponential histogram support with [PR
+#2047](https://github.com/airlift/airlift/pull/2047), using a minimal manual
+protobuf exporter. This allows Trino to collect histograms instead of a more
+expensive data structure and improves integration with observability platforms.
+Both changes ship in a future Trino release.
+
+[39:16](https://youtu.be/-6HmZ6GFJmA?t=2356) **Regulator regular expression
+engine**
+
+Dain opened [PR #31316](https://github.com/trinodb/trino/pull/31316) to
+integrate Regulator, a new pure Java regular expression engine. It started as a
+port of RE2, adds optimizations from many other engines, uses the Java Vector
+API heavily, and runs about twice as fast as native RE2. It supports RE2 syntax,
+Java regular expressions, and the Trino regular expression dialect. Dain shared
+tips on guiding AI with high performance Java work, such as comparing generated
+assembly and checking cache behavior.
+
+[42:10](https://youtu.be/-6HmZ6GFJmA?t=2530) **Feature parity check before
+removing the legacy web UI**
+
+Manfred and Peter plan to use AI to compare the legacy and the new web UI for
+feature parity. No missing features have been reported, and the goal is to
+remove the legacy UI in a release or two.
+
+[42:59](https://youtu.be/-6HmZ6GFJmA?t=2579) **New classfile library in
+Airlift**
+
+Dain added a new classfile library to Airlift that replaces the bytecode library
+for code generation and uses the modern Java class file API. It automatically
+splits large methods, so the "method too large" error goes away. AI-driven scale
+tests of the Trino compiler establish limits such as the maximum number of group
+by columns.
+
+[43:56](https://youtu.be/-6HmZ6GFJmA?t=2636) **Trino Gateway bug with
+compressed prepared statements**
+
+Manfred mentioned a Trino Gateway bug discussed earlier that day. Trino
+compresses large prepared statements, and the gateway checked for the
+compression prefix before decoding the header, so routing failed for those
+queries. [PR #1289](https://github.com/trinodb/trino-gateway/pull/1289) fixes
+the decode order.
+
+[44:27](https://youtu.be/-6HmZ6GFJmA?t=2667) **Debugging query performance with
+traces**
+
+Erik asked about standard approaches for troubleshooting query performance, as
+more AI agents connect to Trino. Jan clarified that the Grafana plugin is for
+querying data from Trino, not for monitoring Trino itself. For problematic
+queries, he recommends per-query data such as traces or an event listener that
+categorizes query statistics. Dain suggests capturing full traces from repeated
+runs on a separate cluster with a collector such as the Grafana LGTM stack, and
+giving them to an AI for analysis, ideally with a similar benchmark dataset to
+iterate on. Erik's team already open sourced the HTTP event listener and ingests
+all query events, and has looked at tail sampling. Since full tracing at
+production scale overwhelms observability systems, a per-query flag to fully
+trace a query and send it to a dedicated collector would be valuable. Roey
+suggested using Trino Gateway to route selected queries, for example by query
+fingerprint, to a production cluster with tracing enabled.
 
 # Trino contributor call 2026-08-26
 
