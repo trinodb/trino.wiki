@@ -17,18 +17,253 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino contributor call 2026-10-28
 
+[📹 Video recording on YouTube with timestamps](https://youtu.be/Rcmn0-golIg)
+
 **Attendees**
+
+* Manfred Moser ([mosabua](https://github.com/mosabua), host and organizer)
+* Erik Anderson ([dprophet](https://github.com/dprophet))
+* Kent Murra ([kmurra](https://github.com/kmurra))
+* Jan Waś ([nineinchnick](https://github.com/nineinchnick))
+* Omer Raifler ([OmerRaifler](https://github.com/OmerRaifler))
+* Tony Baeg ([tbaeg](https://github.com/tbaeg))
 
 **Topics**
 
-* [Trino 484](https://trino.io/docs/current/release/release-484.html)
-* [Trino Gateway 22](https://trinodb.github.io/trino-gateway/release-notes/#22)
-* [Trino Grafana plugin releases](https://github.com/trinodb/grafana-trino/releases) 
-* [Git connector 1.0](https://github.com/nineinchnick/trino-git/releases/tag/v1.0)
-* [Trino OpenAPI](https://github.com/nineinchnick/trino-openapi/releases/tag/v2.2)
-* [Trino go client 1.0.0 and beyond](https://github.com/trinodb/trino-go-client/releases) and [Trino Community Broadcast 79](https://trino.io/episodes/79)
-* New Trino user testimonial - [Wordfully](https://trino.io/users#wordfully)
-* New client tool - [Tabularis](https://trino.io/ecosystem/client-application#tabularis)
+[00:00](https://youtu.be/Rcmn0-golIg?t=0) **Welcome and Trino 484**
+
+[Trino 484](https://trino.io/docs/current/release/release-484.html) was
+released on October 15 and contains all changes since July. Well over 500 pull
+requests were merged, so many that the pull request description for the release
+notes could not hold all the links. A lot of the work was co-developed with AI
+coding tools. The release includes breaking changes, many of them correctness
+fixes, security improvements, further web UI improvements ahead of removing the
+legacy web UI, updates to the CLI and Docker container, removal of the PowerPC
+build, and many connector changes, especially for the lakehouse connectors like
+Iceberg and Hive. Read the release notes before upgrading and report how it
+goes.
+
+[01:59](https://youtu.be/Rcmn0-golIg?t=119) **Trino Gateway 22**
+
+[Trino Gateway 22](https://trinodb.github.io/trino-gateway/release-notes/#22)
+ships multiple authentication methods, much improved OAuth authentication, tags
+for clusters that can be used in routing rules, database connection pooling,
+and UI changes such as a login page. Many changes are already queued up for
+Trino Gateway 23.
+
+[02:50](https://youtu.be/Rcmn0-golIg?t=170) **Trino Grafana data source plugin
+1.4.1**
+
+Jan reported that the [Trino Grafana data source
+plugin](https://github.com/trinodb/grafana-trino/releases) jumped from 1.2 to
+1.4.1. The intermediate versions did not pass the Grafana review that is
+required before a plugin is listed in the Grafana catalog. After applying all
+requested changes, the plugin passed the review and is available in the
+catalog, secure, and feature complete. The reviews are anonymous. The last
+review went quickly, so future releases should be on a regular cadence. Two
+more pull requests are queued for the next version.
+
+[04:31](https://youtu.be/Rcmn0-golIg?t=271) **Git connector 1.0**
+
+Jan released [version 1.0 of the Git
+connector](https://github.com/nineinchnick/trino-git/releases/tag/v1.0). It is
+the first connector he wrote to learn the Trino SPI, and he recommends writing
+a connector as an entry point into Trino development. The connector is
+experimental, since querying a git repository with SQL needs particular use
+cases, but it is a good exercise to practice SQL and learn the git data model.
+For 1.0 he applied all conventions from the Trino codebase so it is ready to
+contribute upstream, which also makes it easier to maintain, and fixed the
+issues found along the way. He does not think experimental connectors like this
+should be part of Trino because of the maintenance cost for every release.
+Manfred asked how the connector works in a distributed cluster. Every worker
+that a query is distributed to clones the repository as a shallow clone and
+fetches only what the query needs. Some queries push down specific commits.
+Concurrent queries do not clobber the local working copy, so the connector is
+safe to install in a cluster used for other things. Jan noted that accounting
+for Trino as a distributed system is half the fun of writing connectors.
+
+[09:03](https://youtu.be/Rcmn0-golIg?t=543) **Connectors and clients on the
+ecosystem pages, and Tabularis**
+
+Manfred would like more maintainers and all connectors in an official codebase,
+not necessarily in core, so they are easier to find. Both of Jan's connectors
+are already on the [ecosystem pages](https://trino.io/ecosystem/). Everyone who
+maintains a connector outside the official codebase should add it there and
+follow Jan's example of keeping it up to date with Trino releases, since the SPI
+changes and a connector must match the Trino release in use. A new client
+application,
+[Tabularis](https://trino.io/ecosystem/client-application#tabularis), supports
+Trino with a plugin and runs on macOS, Windows, and Linux.
+
+[11:04](https://youtu.be/Rcmn0-golIg?t=664) **New Trino user testimonial from
+Wordfully**
+
+[Wordfully](https://trino.io/users#wordfully) joined the users page. Their ML
+team uses Trino to power Wordfully Ray 2.0 and for benchmarks with Parquet files
+on Amazon S3, a very common Trino use case.
+
+[11:50](https://youtu.be/Rcmn0-golIg?t=710) **Trino OpenAPI connector 2.2**
+
+Jan released [Trino OpenAPI
+2.2](https://github.com/nineinchnick/trino-openapi/releases/tag/v2.2). The
+name confuses people with OpenAI, but the connector is configured by writing an
+OpenAPI spec. An existing spec from the API usually needs custom extensions so
+the connector knows about pagination and how path parameters map to fields in
+responses, which allows predicate pushdown on those fields. The connector is
+an experiment in mapping HTTP JSON APIs with path and query parameters to SQL
+schemas, tables, columns, and data types, and in hiding API complexities such
+as endpoints that only filter on a few fields. It is ambitious and has caveats,
+and HTTP APIs are not suited for large amounts of data, but it fits the
+federation use case of Trino. Jan is testing it with the GitHub API as a
+modern replacement for the handcrafted GitHub connector that powers the
+[trinodb/reports](https://github.com/trinodb/reports) repository, which
+collects data about the Trino repository, its CI jobs, and pull requests. The
+connector caches all requests, has a set of pushdowns, and honors API rate
+limits, which matters for the aggressive GitHub limits. Version 2.2 is the
+result of clearing the whole issue backlog on one Saturday. Multiple catalogs
+with different OpenAPI endpoints can be combined in one query, and the main use
+case is moving data from APIs into Trino with `INSERT INTO ... SELECT` without
+third party clients.
+
+[20:06](https://youtu.be/Rcmn0-golIg?t=1206) **trino-go-client 1.4 and feature
+parity with the JDBC driver**
+
+Jan was a guest on [Trino Community Broadcast 79](https://trino.io/episodes/79)
+to talk about trino-go-client 1.0.0, and the client is [already at
+1.4](https://github.com/trinodb/trino-go-client/releases), with 14 new pull
+requests opened the day before the call. The client reached feature parity
+with the JDBC driver, which is the reference implementation, including all
+authentication methods, the direct and the spooling protocol, the latest
+protocol changes from Trino 484, and the interactive OAuth mode that opens a
+browser to log in. It is used in the Grafana plugin, and the version numbers
+of the two projects coincidentally match. Jan noted that most of these features
+were added for parity rather than on community request, so it is unclear if
+anyone uses them.
+
+[22:00](https://youtu.be/Rcmn0-golIg?t=1320) **A feature list for client
+implementations**
+
+Manfred asked whether a master list of client features could be shared, since
+it would help the JavaScript client, the Python client, and Erik's ODBC driver,
+and help with test cases. Erik used the Go client as the reference to find
+what was missing in the ODBC driver, which keeps delaying his big pull request,
+and he also plans to push out a .NET driver eventually. Jan advised to
+prioritize the core features needed for day-to-day use over exotic enterprise
+features like Kerberos, which has good library support in Go but is far away in
+the JavaScript world. Which features matter depends on the client. OAuth
+interactive mode is a requirement for a JavaScript client used in interactive
+applications like the query UI, but not for the Go client that runs in
+unsupervised backend services. The spooling protocol for large result sets
+matters less for a UI that only presents aggregates.
+
+[26:30](https://youtu.be/Rcmn0-golIg?t=1590) **State of trino-js-client and
+trino-query-ui**
+
+Manfred summarized the JavaScript work. The
+[trino-js-client](https://github.com/trinodb/trino-js-client) is not used
+directly in Trino, but in a number of open source and commercial web
+applications. The [trino-query-ui](https://github.com/trinodb/trino-query-ui)
+React component is a full SQL editor that currently does not use the JS
+client. The next steps are to use the client in the query UI to avoid
+duplicated code, and then to embed the query UI in the Trino preview web UI so
+users can run queries from the browser. Working prototypes exist, but
+authentication needs to be sorted out, since it can be handled by the preview
+UI, the React component, or the client. The query UI should later also run in
+Trino Gateway, where a query may be routed to different clusters. Upstream
+pull requests go to tools like the SQL formatter to support the Trino SQL
+dialect. Help with pull requests and testing is welcome.
+
+[28:59](https://youtu.be/Rcmn0-golIg?t=1739) **Workload identities for Trino
+and the clients**
+
+Erik raised that client credentials are dangerous and regulatory bodies mandate
+moving to IAM identities. Their Kubernetes clusters run SPIFFE and SPIRE
+identities and IAM policies, so IAM identities need to be supported in Trino and
+passed through and verified by clients like the Go client, across AWS and GCP.
+Workload identities also isolate whether a human or an AI workload is accessing
+Trino, since Trino was never designed for AI access to billions of data sources.
+A client is needed as the place to start before rolling it out to the JDBC
+driver and the other clients. Kent wants to discuss this offline, since his team
+has the same goal of letting AI use Trino safely. Permissions for AI should
+derive from the user with extra restrictions based on where the bot runs and
+what it connects to, for example a Slack bot that must never return PII. Their
+team is looking at extending the identity object in the authentication layer in
+a custom plugin, which the current authentication and authorization model does
+not support well. Erik added that Bloomberg heavily forked the identity model
+and needs to move back to industry standards, since maintaining forks is costly,
+and that he is working on wireframes for a project called Trinoculars for
+authorization with IAM identities and AI agents. People increasingly have Claude
+create dashboards instead of using dashboarding tools, and Kent's company is
+dropping one of its Tableau and Mode subscriptions, which is one more reason to
+have good clients. Manfred noted that the CLI and the JDBC driver in the core
+codebase have been the leading implementations, and that a feature in another
+client eventually has to flow back into core without breaking shipped clients.
+Jan pointed out that the Go client allows replacing the complete HTTP client, so
+a custom authentication method can be plugged in. He is the only reviewer for
+the Go client and might not know all the conventions of the JDBC driver, so he
+recommends starting the discussion with a pull request for the JDBC driver in
+the Trino repository, where more maintainers give feedback. He is open to pull
+requests for the Go client and strongly in favor of workload identities over
+stored credentials.
+
+[38:02](https://youtu.be/Rcmn0-golIg?t=2282) **MCP servers for Trino**
+
+Manfred mentioned the earlier discussion about an official MCP server for
+Trino. The AI functions in Trino are a small step, and various community MCP
+servers exist, some of them impressive, including ones that manage clusters.
+Official MCP servers in the Trino project would be nice, but there is no
+bandwidth. Some people just use the CLI with skills, but the advantage of MCP
+is that the AI agent never gets access to the credentials. Erik uses subagents
+that must not read environment variables and only load secrets from a
+dedicated directory.
+
+[40:09](https://youtu.be/Rcmn0-golIg?t=2409) **Iceberg branching pull requests**
+
+Kent asked again for reviews of Stefan's Iceberg branching pull requests, [Use
+table schema when reading Iceberg
+branches](https://github.com/trinodb/trino/pull/30977) and [Add branch
+management to Iceberg connector](https://github.com/trinodb/trino/pull/31135).
+They have been ready for review for three weeks without traction. Branching is
+a very high priority, because it is currently the only way to update an Iceberg
+table atomically. Toolkits for slowly changing dimension tables delete a time
+period and then write it, and a dataset built from the table during the delete
+sees incorrect data. Transactions for Iceberg were discussed earlier and not
+wanted, so branching is the other way. Manfred will follow up with the links
+in the notes and ping reviewers. Reviews are slower than everyone wants.
+
+[42:02](https://youtu.be/Rcmn0-golIg?t=2522) **Serialized Iceberg table
+commits**
+
+Tony has a related pull request, [Add option to serialize Iceberg table
+commits](https://github.com/trinodb/trino/pull/31593). Many concurrent queries
+collide in the compare-and-swap commit and cause retry storms with massive
+latency. Serializing the commits gives higher throughput and may help with
+Kent's problem in a roundabout way. Tony needs reviews and is patient, given
+how much is going on.
+
+[43:19](https://youtu.be/Rcmn0-golIg?t=2599) **Table-local staging directory
+for the Hive connector**
+
+Omer asked for input on [Add opt-in table-local staging for Hive inserts and
+CTAS](https://github.com/trinodb/trino/pull/31668). The staging directory in
+the Hive connector is a global path, and their file system cannot move
+directories between what it calls qual domains, which prevents using the
+staging directory and therefore ACID-like behavior for writes. The proposal
+makes the staging directory a subdirectory of the table directory, the same way
+Spark and Hive do it. It sounded simple, but operations like `CREATE TABLE AS`
+rely on the global staging directory, so the change alters the commit protocol
+for some operations. Omer opened a draft pull request, developed with Codex,
+and asked whether such a change would be accepted. Manfred cannot speak for
+the Hive connector internals and suggested a sanity check by maintainers who
+know it, such as David. Omer had already discussed the initial proposal with
+David, who found it reasonable before the extra complexity surfaced. Manfred
+suggested posting a general call in the `#core-dev` channel on Trino Slack and
+looking at the commit history of the Hive connector for other maintainers.
+
+[48:22](https://youtu.be/Rcmn0-golIg?t=2902) **Wrap up**
+
+The next call is planned for 2026-11-25, just before US Thanksgiving. Details
+are on the [Trino community events page](https://trino.io/community#events).
 
 # Trino contributor call 2026-09-30
 
