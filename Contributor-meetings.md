@@ -15,6 +15,19 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Minutes for 2026 call following
 * See also https://github.com/trinodb/trino/wiki/Contributor-meetings-2024 and https://github.com/trinodb/trino/wiki/Contributor-meetings-2025
 
+# Trino contributor call 2026-10-28
+
+**Attendees**
+
+**Topics**
+
+* [Trino 484](https://trino.io/docs/current/release/release-484.html)
+* [Trino Gateway 22](https://trinodb.github.io/trino-gateway/release-notes/#22)
+* [Trino Grafana plugin releases](https://github.com/trinodb/grafana-trino/releases) 
+* [Git connector 1.0](https://github.com/nineinchnick/trino-git/releases/tag/v1.0)
+* [Trino OpenAPI](https://github.com/nineinchnick/trino-openapi/releases/tag/v2.2)
+* [Trino go client 1.0.0 and beyond](https://github.com/trinodb/trino-go-client/releases) and [Trino Community Broadcast 79](https://trino.io/episodes/79)
+
 # Trino contributor call 2026-09-30
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/-6HmZ6GFJmA)
