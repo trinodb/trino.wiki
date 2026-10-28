@@ -27,6 +27,8 @@ The Trino project organizes regular meetings with contributors to improve collab
 * [Git connector 1.0](https://github.com/nineinchnick/trino-git/releases/tag/v1.0)
 * [Trino OpenAPI](https://github.com/nineinchnick/trino-openapi/releases/tag/v2.2)
 * [Trino go client 1.0.0 and beyond](https://github.com/trinodb/trino-go-client/releases) and [Trino Community Broadcast 79](https://trino.io/episodes/79)
+* New Trino user testimonial - [Wordfully](https://trino.io/users#wordfully)
+* New client tool - [Tabularis](https://trino.io/ecosystem/client-application#tabularis)
 
 # Trino contributor call 2026-09-30
 
