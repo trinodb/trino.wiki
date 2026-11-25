@@ -32,8 +32,7 @@ The Trino project organizes regular meetings with contributors to improve collab
    [trino-packages](https://github.com/trinodb/trino-packages/tree/484) now
    supports Trino 484 for the tarball, the RPM, and the custom Docker image.
 * **Trino and Trino Gateway release status** 
-   No new releases since the last call. Trino 484 from October 15 and Trino
-   Gateway 22 are still current.
+   No new releases since the last call.
 
 # Trino contributor call 2026-10-28
 
