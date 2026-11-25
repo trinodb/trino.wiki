@@ -17,8 +17,6 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino contributor call 2026-11-25
 
-[📹 Video recording on YouTube with timestamps](https://youtu.be/Rcmn0-golIg)
-
 **Attendees**
 
 * Manfred Moser ([mosabua](https://github.com/mosabua), host and organizer)
