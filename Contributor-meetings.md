@@ -24,12 +24,17 @@ The Trino project organizes regular meetings with contributors to improve collab
 **Topics**
 
 * [trino-go-client](https://github.com/trinodb/trino-go-client/releases) 1.5.0
-   shipped on November 8 and 1.6.0 on November 20.
+  shipped on November 8 and 1.6.0 on November 20.
 * [trino-packages](https://github.com/trinodb/trino-packages/tree/484) now
-   supports Trino 484 for the tarball, the RPM, and the custom Docker image.
+  supports Trino 484 for the tarball, the RPM, and the custom Docker image.
 * [grafana-trino](https://github.com/trinodb/grafana-trino/releases/tag/v1.5.0)
   1.5.0 shipped on November 25.
 * No new Trino and Trino Gateway release since last call.
+* [DBine](https://trino.io/ecosystem/client-application.html#dbine), an open
+  source desktop database manager, is a new client application on the website.
+* [ADBC](https://trino.io/ecosystem/client-driver.html#adbc), with the Trino
+  ADBC driver for Arrow-native access, is a new client driver on the website.
+* [Update of Trino docs theme](https://github.com/trinodb/trino/pull/323810 needs testing
 
 # Trino contributor call 2026-10-28
 
