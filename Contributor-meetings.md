@@ -30,9 +30,7 @@ The Trino project organizes regular meetings with contributors to improve collab
    shipped on November 8 and 1.6.0 on November 20.
 * **trino-packages updated to 484**
    [trino-packages](https://github.com/trinodb/trino-packages/tree/484) now
-   supports Trino 484 for the tarball, the RPM, and the custom Docker image. The
-   update also adds a Java 27 build to CI and updates Maven, the Provisio and
-   Takari plugins, and GitHub Actions.
+   supports Trino 484 for the tarball, the RPM, and the custom Docker image.
 * **Trino and Trino Gateway release status** 
    No new releases since the last call. Trino 484 from October 15 and Trino
    Gateway 22 are still current.
