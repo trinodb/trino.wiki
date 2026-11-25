@@ -15,6 +15,16 @@ The Trino project organizes regular meetings with contributors to improve collab
 * Minutes for 2026 call following
 * See also https://github.com/trinodb/trino/wiki/Contributor-meetings-2024 and https://github.com/trinodb/trino/wiki/Contributor-meetings-2025
 
+# Trino contributor call 2027-01-27
+
+**Attendees**
+
+* Manfred Moser ([mosabua](https://github.com/mosabua), host and organizer)
+
+**Topics**
+
+TBD
+
 # Trino contributor call 2026-11-25
 
 [📹 Video recording on YouTube with timestamps](https://youtu.be/dklvsfsxayM)
