@@ -17,24 +17,180 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 # Trino contributor call 2026-11-25
 
+[📹 Video recording on YouTube with timestamps](https://youtu.be/dklvsfsxayM)
+
 **Attendees**
 
 * Manfred Moser ([mosabua](https://github.com/mosabua), host and organizer)
+* Jan Waś ([nineinchnick](https://github.com/nineinchnick))
+* Mateusz Gajewski ([wendigo](https://github.com/wendigo))
+* Erik Anderson ([dprophet](https://github.com/dprophet))
+* Shoham Yamin ([shohamyamin](https://github.com/shohamyamin))
+* Daniel Widawski
+* Eden Kiknadze
+* Joey Wong
+* Khalef Ahmed Khalil ([KhalefAhmed](https://github.com/KhalefAhmed))
 
 **Topics**
 
-* [trino-go-client](https://github.com/trinodb/trino-go-client/releases) 1.5.0
-  shipped on November 8 and 1.6.0 on November 20.
-* [trino-packages](https://github.com/trinodb/trino-packages/tree/484) now
-  supports Trino 484 for the tarball, the RPM, and the custom Docker image.
-* [grafana-trino](https://github.com/trinodb/grafana-trino/releases/tag/v1.5.0)
-  1.5.0 shipped on November 25.
-* No new Trino and Trino Gateway release since last call.
-* [DBine](https://trino.io/ecosystem/client-application.html#dbine), an open
-  source desktop database manager, is a new client application on the website.
-* [ADBC](https://trino.io/ecosystem/client-driver.html#adbc), with the Trino
-  ADBC driver for Arrow-native access, is a new client driver on the website.
-* [Update of Trino docs theme](https://github.com/trinodb/trino/pull/323810 needs testing
+[00:00](https://youtu.be/dklvsfsxayM?t=0) **Welcome**
+
+Manfred opens the call on the day before Thanksgiving in the United States and
+welcomes a number of new attendees.
+
+[00:29](https://youtu.be/dklvsfsxayM?t=29) **trino-go-client 1.5.0 and 1.6.0**
+
+Two new releases of the
+[trino-go-client](https://github.com/trinodb/trino-go-client/releases) shipped,
+1.5.0 on November 8 and 1.6.0 on November 20. Jan continues to clear the
+backlog, with further pull requests still coming in from contributors.
+
+[01:13](https://youtu.be/dklvsfsxayM?t=73) **trino-packages for Trino 484**
+
+The [trino-packages](https://github.com/trinodb/trino-packages/tree/484)
+repository now supports Trino 484. It builds a custom tarball, an RPM, and a
+custom Docker image with only the plugins and the configuration you want.
+
+[01:35](https://youtu.be/dklvsfsxayM?t=95) **grafana-trino 1.5.0**
+
+[grafana-trino
+1.5.0](https://github.com/trinodb/grafana-trino/releases/tag/v1.5.0) shipped on
+the day of the call. Jan submitted it to Grafana for review, received three
+minor findings, and plans to resubmit the next day, so it should reach the
+Grafana catalog within the week. The release fixes a bug where the username was
+not sent with some requests. Anyone affected can install the plugin from the
+binaries on the releases page right away.
+
+[03:04](https://youtu.be/dklvsfsxayM?t=184) **Trino and Trino Gateway release
+status**
+
+There is no new release of Trino or Trino Gateway since the last call. Both
+projects updated the Java runtime because of the Java4Shell vulnerability
+[CVE-2026-114938](https://nvd.nist.gov/vuln/detail/cve-2026-114938), described
+in the [Java4Shell risks and mitigations
+post](https://www.paloaltonetworks.com/blog/cloud-security/java4shell-cve-2026-114938-risks-mitigations/).
+No immediate release follows, since the issue can be mitigated with JVM
+configuration. Both projects have large changes merged already. A Trino Gateway
+release is planned before the end of the year. The timing of the next Trino
+release is open.
+
+[04:19](https://youtu.be/dklvsfsxayM?t=259) **DBine and ADBC on the website**
+
+[DBine](https://trino.io/ecosystem/client-application.html#dbine), an open
+source desktop database manager with a Trino guide, is a new client application
+on the website. [ADBC](https://trino.io/ecosystem/client-driver.html#adbc) is a
+new client driver entry. Jan reviewed the Trino ADBC driver a few weeks ago. It
+wraps the Go client, uses the plain Trino client protocol, and implements the
+ADBC interface on the client side, so Trino does not transfer the data as
+Arrow.
+
+[05:56](https://youtu.be/dklvsfsxayM?t=356) **Documentation theme update with
+dark mode**
+
+The pull request [Switch documentation theme to sphinx-immaterial and add dark
+mode](https://github.com/trinodb/trino/pull/32381) from Jan, with help from
+Mateusz, updates the theme of the Trino documentation. It adds dark mode and
+improves the rendering of SQL. Manfred plans to review and test it, and asks
+whether the Docker image for the documentation build needs an update. Mateusz
+explains that the image was changed for the theme earlier already. Mateusz also
+has working experiments for a migration to Docusaurus and for embedded frames
+that run the sample SQL in the documentation. Both are massive changes, so the
+agreement is to merge the theme update first.
+
+[09:12](https://youtu.be/dklvsfsxayM?t=552) **Trino reports update**
+
+Jan updated the [Trino reports](https://trinodb.github.io/reports/reports/) in
+the [trinodb/reports](https://github.com/trinodb/reports) repository. The
+reports use the same GitHub data as before, including pull requests, issues,
+comments, reviews, and the statistics from GitHub Actions, and now read it with
+the new OpenAPI connector. The Git connector adds data from the Trino
+repository itself. New sections show who is working on what, and a page lists
+the pull requests that need attention because they received no response or
+stalled after a first review. The pages are plain markdown with ASCII charts,
+rendered with GitHub Pages. Each report links to the SQL query that powers it,
+which makes the reports a good place to learn advanced Trino SQL.
+
+[12:32](https://youtu.be/dklvsfsxayM?t=752) **Table-local staging for Hive
+inserts**
+
+Daniel queries HDFS data with the Hive connector and ran into problems with
+writes that involve tables from two quota domains, because Trino uses a single
+staging directory for the query. The pull request [Add opt-in table-local
+staging for Hive inserts and CTAS](https://github.com/trinodb/trino/pull/31668)
+from Omer Raifler ([OmerRaifler](https://github.com/OmerRaifler)) solves the
+problem. Daniel built an image from the pull request, and it works in his
+environment. He asks how to get it merged. Manfred asks him to post the test
+results as a review on the pull request, since public validation helps, and
+suggests the `#core-dev` channel on Trino Slack to find a maintainer. Manfred
+also brings the pull request up with the maintainers.
+
+[15:02](https://youtu.be/dklvsfsxayM?t=902) **Multiple Polaris principal roles
+in one Iceberg REST catalog**
+
+Eden presents the issue [Support multiple Polaris principal roles within a
+single Iceberg REST catalog](https://github.com/trinodb/trino/issues/32335). The
+Polaris principal role is set in the catalog configuration, so every query runs
+with the same role, no matter which Trino user sent it. A principal with several
+roles therefore needs duplicated catalogs. Mateusz points out that Yuya Ebihara
+([ebyhr](https://github.com/ebyhr)) is the best person to answer, but he is not
+on the call. Erik uses Polaris heavily and ran into similar problems. His team
+worked on a credential provider to exchange tokens between Trino and Polaris,
+and now moves the token exchange to the front of Trino to propagate the user
+identity through Polaris to the underlying storage. He offers to look at the
+issue. Manfred suggests to ping Yuya, who works on both Trino and Polaris, on
+the issue or in the `#core-dev` channel. A pull request from the reporters is
+the best way forward.
+
+[18:42](https://youtu.be/dklvsfsxayM?t=1122) **Inference connector**
+
+Shoham is developing an inference connector in the pull request [Add inference
+connector](https://github.com/trinodb/trino/pull/32348). It sends requests from
+Trino to machine learning models on serving engines such as KServe, following
+the Open Inference Protocol that most engines support. The connector uses a
+table function, so one request can contain many rows. He is looking for review
+and input. Mateusz does not consider table functions a good fit, since their
+planning is limited. He is about to merge a change that evaluates scalar
+functions on entire blocks of values, which allows a batch calling convention
+with distributed planning and better performance. Erik adds that table
+functions are blocked at his company, since they act as an escape hatch around
+the security model of Trino. Manfred recommends to keep maintaining the
+connector as a separate plugin in the meantime, as Jan does for several
+connectors, and to use trino-packages to build a custom tarball or Docker image
+that includes it.
+
+[20:18](https://youtu.be/dklvsfsxayM?t=1218) **Speed of reviews and use of AI**
+
+Shoham asks how contributions can move faster with less waiting for
+maintainers, for example with AI reviews that tag a risk level for each commit.
+Mateusz already does most of his reviews with AI, but the output still has to
+be read and understood. Pull requests keep getting larger, up to 5000 lines,
+and not every change is worth merging. Manfred points out that the small team
+of maintainers needs more help. The best path is to review and test the pull
+requests of others, show up in the community, and become a maintainer over
+time. Many users maintain their own fork in parallel. Erik confirms that AI
+reduced the cost of maintaining a fork a lot, and stresses that contributors
+have to own their code and not expect maintainers to work through large amounts
+of generated code that the author does not understand.
+
+[27:18](https://youtu.be/dklvsfsxayM?t=1638) **Native vector data type**
+
+Khalef raises the issue [Add Native Vector Data Type
+Support](https://github.com/trinodb/trino/issues/29214) in the chat. The use
+case is unclear to the maintainers. Trino has no vector type and maps a type
+such as the PostgreSQL vector to an array. A new type is a massive change that
+touches the engine and all connectors, estimated at 20000 lines or more. The
+existing `array(double)` type is a dense and efficient representation already.
+The only gap Mateusz sees is a half precision floating point type. The
+recommendation is to add a type mapping from the native vector type to an
+existing Trino type in each connector, such as the Elasticsearch connector.
+Further research into how consistent the vector formats of the underlying
+systems are, and whether a SQL standard exists, would help the request.
+
+[32:15](https://youtu.be/dklvsfsxayM?t=1935) **Wrap-up and next call**
+
+There is no call in December because of the holiday break, so the next call is
+probably in January. With many changes accumulated, the maintainers plan to
+discuss the next Trino release among themselves.
 
 # Trino contributor call 2026-10-28
 
