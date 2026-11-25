@@ -27,6 +27,8 @@ The Trino project organizes regular meetings with contributors to improve collab
    shipped on November 8 and 1.6.0 on November 20.
 * [trino-packages](https://github.com/trinodb/trino-packages/tree/484) now
    supports Trino 484 for the tarball, the RPM, and the custom Docker image.
+* [grafana-trino](https://github.com/trinodb/grafana-trino/releases/tag/v1.5.0)
+  1.5.0 shipped on November 25.
 * No new Trino and Trino Gateway release since last call.
 
 # Trino contributor call 2026-10-28
