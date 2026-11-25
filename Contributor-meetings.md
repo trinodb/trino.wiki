@@ -25,21 +25,16 @@ The Trino project organizes regular meetings with contributors to improve collab
 
 **Topics**
 
-**trino-go-client 1.5.0 and 1.6.0**
-
+* **trino-go-client 1.5.0 and 1.6.0**
 [trino-go-client](https://github.com/trinodb/trino-go-client/releases) 1.5.0
 shipped on November 8 and 1.6.0 on November 20.
 
-**trino-packages updated to 484**
-
-[trino-packages](https://github.com/trinodb/trino-packages/tree/484) now
+* **trino-packages updated to 484** [trino-packages](https://github.com/trinodb/trino-packages/tree/484) now
 supports Trino 484 for the tarball, the RPM, and the custom Docker image. The
 update also adds a Java 27 build to CI and updates Maven, the Provisio and
 Takari plugins, and GitHub Actions.
 
-**Trino and Trino Gateway release status**
-
-No new releases since the last call. Trino 484 from October 15 and Trino
+* **Trino and Trino Gateway release status** No new releases since the last call. Trino 484 from October 15 and Trino
 Gateway 22 are still current.
 
 # Trino contributor call 2026-10-28
